@@ -61,6 +61,30 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 .top nav a[aria-current]{color:var(--text);border-color:var(--accent)}
 @media(max-width:640px){.top .wrap{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:8px;align-items:center}.top nav{grid-row:2;grid-column:1/-1;margin:0 -16px;padding:0 6px}.top nav a{padding:12px 10px 10px}}
 </style>
+<style>
+/* The big picture behind the top of every tab except Home */
+body{position:relative}main{position:relative;z-index:1}footer{position:relative;z-index:1}
+#stage{position:absolute;z-index:0;top:0;left:0;right:0;height:min(680px,86svh);overflow:hidden;pointer-events:none}
+#stage svg,#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#stage img{opacity:0;transition:opacity .5s}#stage img.in{opacity:1}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 3%,color-mix(in oklab,var(--bg) 78%,transparent) 30%,color-mix(in oklab,var(--bg) 30%,transparent) 60%,transparent 78%),linear-gradient(90deg,color-mix(in oklab,var(--bg) 82%,transparent),transparent 66%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 86%,transparent),color-mix(in oklab,var(--bg) 55%,transparent) 60px,transparent 150px)}
+#st-c{display:flex;gap:7px;align-items:center;position:absolute;z-index:2;top:calc(var(--hh,57px) + 14px);right:max(16px,3vw,calc(50vw - 590px + 3vw));max-width:min(70vw,420px);white-space:nowrap;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:color-mix(in oklab,var(--bg) 66%,transparent);font-size:14px;font-weight:500}#st-c>span:first-child{overflow:hidden;text-overflow:ellipsis}#st-c .stars{flex:none}#st-c:hover{background:var(--bg)}
+main section.wrap{padding-top:clamp(150px,23vw,290px)}
+main section.wrap>h2,#l-all>h2,#l-t{font-size:clamp(46px,8vw,96px);line-height:.95;font-weight:900;font-stretch:112%;letter-spacing:-.022em;text-wrap:balance}#l-t{font-size:clamp(36px,6vw,72px);max-width:20ch}
+#analysis .say1{font-stretch:108%}#cinema>h2{font-size:clamp(30px,4vw,44px)}#cinema .next{padding-top:12px}#cinema .next b{font-size:clamp(46px,9vw,108px);font-weight:900;font-stretch:112%;overflow-wrap:break-word}
+.bar input,.bar select{background:color-mix(in oklab,var(--panel) 88%,transparent)}.svc button[aria-pressed=false]{background:color-mix(in oklab,var(--bg) 60%,transparent)}
+#stage~main .muted{color:oklch(.88 .03 var(--h))}
+#diary .band{background:none;color:var(--text)}#diary .band .wrap{padding-top:clamp(110px,15vw,190px)}
+#diary .band h2{color:var(--accent)}#diary .nav button,#diary .nav select{border:1px solid var(--line);background:color-mix(in oklab,var(--bg) 70%,transparent);color:var(--text)}#diary .nav button:not(:disabled):hover{background:var(--accent);color:var(--ink)}#diary .band :focus-visible{outline-color:var(--accent)}
+.wd{position:relative;display:block;width:100%;height:clamp(170px,18vw,220px);border:0;border-radius:8px;overflow:hidden;padding:0;text-align:left;background:radial-gradient(circle at 76% 34%,oklch(.8 .13 var(--a)) 0 21%,transparent 21.4%),linear-gradient(160deg,oklch(.36 .08 var(--h)),oklch(.56 .11 var(--h)))}
+.wd b{position:absolute;left:16px;right:30%;bottom:13px;font:900 26px/1 var(--show);color:#fff;text-wrap:balance}.wd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.wd:has(img) b{display:none}
+.top5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}.top5 article:first-child{grid-column:span 2}.top5 h3{font-size:21px;margin-top:14px}.top5 article:first-child h3{font:850 34px/1.05 var(--show)}.top5 p{margin-top:6px;max-width:60ch}
+@media(max-width:1000px){.top5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.top5{grid-template-columns:minmax(0,1fr)}.top5 article:first-child{grid-column:auto}.wd{height:52vw}#stage{height:520px}#stage::after{background:linear-gradient(0deg,var(--bg) 4%,color-mix(in oklab,var(--bg) 78%,transparent) 42%,color-mix(in oklab,var(--bg) 22%,transparent) 76%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 80%,transparent),transparent 140px)}main section.wrap{padding-top:190px}#diary .band .wrap{padding-top:170px}}
+.note .wd{height:auto;aspect-ratio:16/9;margin-top:14px}
+@media(prefers-reduced-motion:reduce){#stage img{transition:none}}
+</style>
+<div id="stage" aria-hidden="true" hidden></div><button type="button" id="st-c" hidden></button>
 <header class="top"><div class="wrap"><h1>Film Diary</h1>
 <nav aria-label="Sections"><a href="#home">Home</a><a href="#discover">Discover</a><a href="#cinema">Cinema</a><a href="#analysis">Analysis</a><a href="#diary">Diary</a><a href="#films">Films</a><a href="#reviews">Reviews</a><a href="#lists">Lists</a><a href="#watchlist">Watchlist</a><a href="#stats">Stats</a></nav><button class="btn small" id="tm">Posters</button></div></header>
 <main>
@@ -332,7 +356,30 @@ function toneOf(path,k){if(!path)return Promise.resolve(drawn(k));if(T[path])ret
 function tint(el,t){if(!Array.isArray(t)||t.some(x=>typeof x!=='number'))return;['--h','--c','--a'].forEach((v,i)=>el.style.setProperty(v,t[i]));if(el===document.documentElement){T.last=t;ls('film-diary-tones',JSON.stringify(T));requestAnimationFrame(()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;document.querySelector('meta[name=theme-color]').content=`rgb(${d[0]},${d[1]},${d[2]})`})}}
 let heroAt='';
 async function heroPic(e){const k=key(e.f,e.y),id=k+(TM.key()?1:0);if(heroAt===id)return;heroAt=id;const p=await wide(k,e.f,e.y);if(heroAt!==id)return;const b=$('bd');b.classList.remove('in');if(p){b.onload=()=>b.classList.add('in');b.srcset=`${IMG}w780${p} 780w, ${IMG}w1280${p} 1280w`;b.sizes='(max-aspect-ratio:16/9) 178vh, 100vw';b.src=IMG+'w1280'+p}else{b.removeAttribute('srcset');b.removeAttribute('src')}
-  tint(document.documentElement,await toneOf(p,k))}
+  const t=await toneOf(p,k);if(heroAt!==id)return;heroTone=t;if(S.v==='home')tint(document.documentElement,t)}
+/* one film per tab: its picture stands behind the top, its colours run through the page */
+let stAt='',heroTone=null;const dayPick=(a,n)=>a.length?a[(Math.floor(Date.now()/864e5)+n*7)%a.length]:null;
+const STAGE={
+  discover:()=>{const a=PK.picks.filter(x=>!known(x.f,x.y)&&!HD[key(x.f,x.y)]&&onOf(x)&&(!sv||onOf(x).includes(sv)));return a.find(x=>x.g==='top')||a[0]},
+  cinema:()=>nextUp()||CI.films[0],
+  analysis:()=>dayPick([...F.values()].filter(f=>f.r===5),1),
+  diary:()=>{const all=$('d-q').value||$('d-y').value||$('d-k').value;return all?null:D.filter(e=>e.w.startsWith(S.m)&&e.r!=null).sort((a,b)=>b.r-a.r||a.x-b.x)[0]},
+  films:()=>dayPick([...F.values()].filter(f=>f.r===4.5),2),
+  reviews:()=>dayPick(D.filter(e=>e.t&&e.r>=4).slice(2,26),5),
+  lists:()=>{const l=lists.find(x=>x.id===L);return l?l.items[0]:dayPick(lists,3)?.items[0]},
+  watchlist:()=>{const a=wl.filter(w=>!seen(w));return dayPick(a.filter(w=>w.why),4)||a[0]},
+  stats:()=>[...F.values()].sort((a,b)=>b.n-a.n||b.r-a.r)[0]};
+async function stage(){const st=$('stage'),c=$('st-c'),home=S.v==='home';st.hidden=home;if(home){c.hidden=true;stAt='';if(heroTone)tint(document.documentElement,heroTone);return}
+  if(!st.firstChild){const v=document.querySelector('.hero svg').cloneNode(true);v.innerHTML=v.innerHTML.replace(/\b(sky|sun)\b(?=["')&])/g,'$1-2');st.append(v)}
+  let x=null;try{x=STAGE[S.v]?.()}catch{}if(!x&&S.v==='diary')x=D[0];if(!x){c.hidden=true;return}
+  const k=key(x.f,x.y),id=k+(TM.key()?1:0);const f=F.get(k);c.hidden=false;c.innerHTML=`<span>${E(x.f)}</span>`+(f?.r?` <span class="stars">${star(f.r)}</span>`:'');c.dataset.film=k;c.dataset.f=x.f;c.dataset.y=x.y;c.setAttribute('aria-label','Picture: '+x.f+'. Open film');
+  if(stAt===id)return;stAt=id;const q=okPath(P[k]?.[3]);if(q&&T[q])tint(document.documentElement,T[q]);else if(!online())tint(document.documentElement,drawn(k));
+  const p=await wide(k,x.f,x.y);if(stAt!==id)return;const old=[...st.querySelectorAll('img')];
+  if(p){const i=new Image();i.alt='';i.onload=()=>{if(stAt!==id){i.remove();return}i.classList.add('in');setTimeout(()=>old.forEach(o=>o.remove()),600)};i.onerror=()=>{i.remove();old.forEach(o=>o.remove())};i.srcset=`${IMG}w780${p} 780w, ${IMG}w1280${p} 1280w`;i.sizes='(max-aspect-ratio:16/9) 150vh, 100vw';i.src=IMG+'w1280'+p;st.append(i)}else old.forEach(o=>o.remove());
+  const t=await toneOf(p,k);if(stAt===id)tint(document.documentElement,t)}
+/* wide pictures inside a page */
+const wd=(f,y)=>{const k=key(f,y),t=drawn(k),p=okPath(P[k]?.[3]);return`<button type="button" class="wd" data-film="${E(k)}" data-f="${E(f)}" data-y="${E(y)}" data-w="${p?'':1}" aria-label="${E(f)} ${E(y)}" style="--h:${t[0]};--a:${t[2]}"><b>${E(f)}</b>${p?`<img src="${IMG}w780${p}" alt="" loading="lazy">`:''}</button>`};
+async function wides(box){if(!online())return;for(const b of $(box).querySelectorAll('.wd[data-w="1"]')){b.dataset.w='';wide(b.dataset.film,b.dataset.f,b.dataset.y).then(p=>{if(p&&!b.querySelector('img'))b.insertAdjacentHTML('beforeend',`<img src="${IMG}w780${p}" alt="">`)}).catch(()=>{})}}
 const Q=[],busy=new Map();let run=0;
 const stale=k=>!P[k]||(!P[k][0]&&Date.now()-(P[k][1]||0)>14*864e5);
 function paint(k){document.querySelectorAll('.post[data-k="'+CSS.escape(k)+'"]').forEach(e=>{e.querySelector('img')?.remove();e.insertAdjacentHTML('beforeend',pic(k,e.dataset.z))})}
@@ -351,7 +398,7 @@ async function choose(k,f,y){const b=$('opt');b.textContent='Looking…';try{con
 function keyUi(msg){const k=TM.key(),sh=TM.shared();$('ask').hidden=!!k&&!TM.bad;$('k-in').hidden=!!k&&!TM.bad;$('k-all').hidden=$('k-no').hidden=!k||!!TM.bad;$('k-no').textContent=sh?'Stop using it here':'Forget key';
   $('k-s').textContent=TM.bad||(k?(sh?'Connected with the key you saved in Series Diary.':'Connected. Posters load as you browse.'):'Add your own TMDB key once and the drawn posters are replaced by the real ones.');$('k-m').textContent=msg||''}
 $('tm').onclick=$('ask-b').onclick=()=>{keyUi();$('kd').showModal()};$('kx').onclick=()=>$('kd').close();$('kd').addEventListener('click',e=>{if(e.target===$('kd'))$('kd').close()});
-$('k-save').onclick=async()=>{const k=$('k-k').value.trim();if(!k)return keyUi('Paste your key first.');keyUi('Checking…');try{await TM.get('/configuration',{},k)}catch(e){$('k-m').textContent=e.message;return}TM.bad='';ls(LSK,k);$('k-k').value='';keyUi('The key works.');again();if(D[0])heroPic(D[0]);if(['discover','cinema','analysis'].includes(S.v))draw[S.v]()};
+$('k-save').onclick=async()=>{const k=$('k-k').value.trim();if(!k)return keyUi('Paste your key first.');keyUi('Checking…');try{await TM.get('/configuration',{},k)}catch(e){$('k-m').textContent=e.message;return}TM.bad='';ls(LSK,k);$('k-k').value='';keyUi('The key works.');again();if(D[0])heroPic(D[0]);if(['discover','cinema','analysis'].includes(S.v))draw[S.v]();stAt='';stage()};
 $('k-k').addEventListener('keydown',e=>{if(e.key==='Enter')$('k-save').click()});
 $('k-no').onclick=()=>{ls(LSK,ls('series-diary-tmdb-key')?'off':null);keyUi('Posters that were already found stay.')};
 $('k-all').onclick=async()=>{const a=new Map();[...F.values(),...wl,...lists.flatMap(l=>l.items)].forEach(x=>{const k=key(x.f,x.y);if(stale(k))a.set(k,x)});const n=a.size;let d=0;if(!n)return keyUi('All posters are already here.');
@@ -467,7 +514,7 @@ const card=(x,o)=>`<article>${post(x.f,x.y)}<div><h3>${E(x.f)} <span class="mute
 let wAll=0,liveRun=0,liveMsg='';
 draw.discover=()=>{const pass=o=>o&&(!sv||o.includes(sv)),hid=x=>HD[key(x.f,x.y)],open_=PK.picks.filter(x=>!known(x.f,x.y)&&!hid(x)),pk=open_.map(x=>({x,o:onOf(x)}));
   $('v-s').innerHTML=[['','All four'],...Object.entries(SV)].map(([i,n])=>`<button type="button" data-sv="${i}" aria-pressed="${sv===i}">${n}</button>`).join('');
-  $('v-p').innerHTML=PK.groups.map(g=>{const a=pk.filter(p=>p.x.g===g.id&&pass(p.o));return a.length?`<h3 class="sh">${E(g.name)}</h3><div class="${g.id==='top'?'big':'prow'}">${a.map(p=>card(p.x,p.o)).join('')}</div>`:''}).join('')||'<p class="muted" style="margin-top:28px">None of my picks are on this service right now.</p>';
+  $('v-p').innerHTML=PK.groups.map(g=>{const a=pk.filter(p=>p.x.g===g.id&&pass(p.o));return a.length?`<h3 class="sh">${E(g.name)}</h3><div class="${g.id==='top'?'top5':'prow'}">${a.map(p=>g.id==='top'?`<article>${wd(p.x.f,p.x.y)}<h3>${E(p.x.f)} <span class="muted small">${E(p.x.y)}</span></h3><span class="on">${E(names(p.o))}</span><p>${E(p.x.why)}</p>${refs(p.x.b)}</article>`:card(p.x,p.o)).join('')}</div>`:''}).join('')||'<p class="muted" style="margin-top:28px">None of my picks are on this service right now.</p>';
   const off=pk.filter(p=>!p.o).length;
   $('v-n').innerHTML=online()?E(liveMsg||'Checked for you in the last three days.')+(off?' '+N(off)+(off===1?' pick is':' picks are')+' not on your services at the moment and will appear when that changes.':''):`Checked on ${E(nice(PK.updated||'2026-12-24'))}. ${off?N(off)+' more picks wait for a live check. ':''}Add your TMDB key under <button type="button" class="link" id="v-k">Posters</button> and this page checks your services itself, searches your whole watchlist and finds more films like your favourites.`;
   if($('v-k'))$('v-k').onclick=()=>$('tm').click();
@@ -476,7 +523,7 @@ draw.discover=()=>{const pass=o=>o&&(!sv||o.includes(sv)),hid=x=>HD[key(x.f,x.y)
   const r=(RC?.a||[]).filter(x=>!known(x.f,x.y)&&!hid(x)&&pass(W[key(x.f,x.y)]?.[1])).slice(0,24);
   $('v-r').innerHTML=r.length?`<h3 class="sh">More like your favourites</h3><p class="muted">Films that people who love the same films as you also watch. This list is worked out by TMDB, not picked by me.</p><div class="prow">${r.map(x=>card({...x,why:'',b:x.b},W[key(x.f,x.y)][1])).join('')}</div>`:'';
   const h=Object.keys(HD).length;$('v-h').hidden=!h;$('v-h').innerHTML=`${N(h)} hidden. <button type="button" class="link" id="v-u">Show them again</button>`;if(h)$('v-u').onclick=()=>{for(const k in HD)delete HD[k];ls('film-diary-hide',null);draw.discover()};
-  if(online()&&!liveRun)check()};
+  wides('v-p');if(online()&&!liveRun)check()};
 async function check(){const old=x=>{const c=W[key(x.f,x.y)];return !c||Date.now()-c[0]>3*DAY},redo=()=>{if(S.v==='discover')draw.discover()};
   const a=PK.picks.filter(x=>!known(x.f,x.y)&&old(x)),b=wl.filter(x=>!known(x.f,x.y)&&old(x)),needR=!RC||Date.now()-RC.t>14*DAY;if(!a.length&&!b.length&&!needR)return;liveRun=1;
   try{liveMsg='Checking what is on your services…';$('v-n').textContent=liveMsg;await pool(a,5,x=>where(key(x.f,x.y),x.f,x.y));redo();
@@ -494,8 +541,9 @@ async function recs(){const seeds=[...F.values()].filter(f=>f.r>=4.5||(f.r>=4&&f
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},gap=w=>Math.round((new Date(w+'T12:00')-new Date(today()+'T12:00'))/DAY);
 const VD={go:'Worth the ticket',maybe:'Could go either way',wait:'Wait for streaming'};
 let dateRun=0;
-draw.cinema=()=>{const a=CI.films.map(x=>{const l=MD[key(x.f,x.y)];return l&&l[1]?{...x,d:l[1],soft:0}:x}).filter(x=>!known(x.f,x.y)&&(x.d?gap(x.d)>-42:!x.till||x.till>=today())).sort((p,q)=>(p.d||'0')<(q.d||'0')?-1:1);
-  const n=a.find(x=>x.v==='go'&&x.d&&gap(x.d)>=0);$('m-x').innerHTML=n?(g=>`<p class="muted">Next on your radar</p><b>${E(n.f)}</b><p class="lead" style="margin-top:8px">${g===0?'Starts today.':g===1?'Starts tomorrow.':'Starts in '+g+' days, on '+E(DAYS[new Date(n.d+'T12:00').getDay()])+' '+(+n.d.slice(8))+' '+MON[+n.d.slice(5,7)-1]+'.'}</p>`)(gap(n.d)):'';
+const cin=()=>CI.films.map(x=>{const l=MD[key(x.f,x.y)];return l&&l[1]?{...x,d:l[1],soft:0}:x}).filter(x=>!known(x.f,x.y)&&(x.d?gap(x.d)>-42:!x.till||x.till>=today())).sort((p,q)=>(p.d||'0')<(q.d||'0')?-1:1),nextUp=()=>cin().find(x=>x.v==='go'&&x.d&&gap(x.d)>=0);
+draw.cinema=()=>{const a=cin();
+  const n=nextUp();$('m-x').innerHTML=n?(g=>`<p class="muted">Next on your radar</p><b>${E(n.f)}</b><p class="lead" style="margin-top:8px">${g===0?'Starts today.':g===1?'Starts tomorrow.':'Starts in '+g+' days, on '+E(DAYS[new Date(n.d+'T12:00').getDay()])+' '+(+n.d.slice(8))+' '+MON[+n.d.slice(5,7)-1]+'.'}</p>`)(gap(n.d)):'';
   $('m-s').innerHTML=[['','All'],...Object.entries(VD)].map(([i,t])=>`<button type="button" data-mv="${i}" aria-pressed="${mv===i}">${t}</button>`).join('');
   $('m-l').innerHTML=a.filter(x=>!mv||x.v===mv).map(x=>{const now=!x.d||gap(x.d)<=0;return`<article class="soon"><div class="d">${now?'Now<span>in cinemas</span>':+x.d.slice(8)+' '+MON[+x.d.slice(5,7)-1].slice(0,3)+`<span>${x.d.slice(0,4)}${x.soft?', not fixed yet':''}</span>`}</div>${post(x.f,x.y)}<div><span class="say v-${x.v}">${VD[x.v]||''}</span><h3>${E(x.f)}</h3>${x.de?`<span class="muted small">In Germany: ${E(x.de)}</span>`:''}<p>${E(x.why)}</p>${refs(x.b)}</div></article>`}).join('')||'<p class="muted">Nothing here at the moment.</p>';
   $('m-n').textContent='German cinema dates, list last updated '+nice(CI.updated||'2026-12-24')+'. Dates can move.';
@@ -510,7 +558,7 @@ draw.analysis=()=>{const all=mean(),v={all:all.a.toFixed(1)};for(const k in VR){
   $('a-tn').textContent=`Average stars when a review mentions something, compared with ${all.a.toFixed(2)}, the average of all ${N(all.n)} reviewed viewings. The small number is how many reviews mention it.`;
   const t=TH.map(([n,rx])=>{const q=mean(rx);return{n,c:q.n,a:q.a}}).filter(x=>x.c>7).sort((a,b)=>b.a-a.a),mx=Math.max(...t.map(x=>Math.abs(x.a-all.a)),.1);
   $('a-t').innerHTML=t.map(x=>{const d=x.a-all.a;return`<div><span>${E(x.n)} <small>${N(x.c)}</small></span><i><u class="${d>=0?'up':'dn'}" style="width:${(50*Math.abs(d)/mx).toFixed(1)}%"></u></i><b>${x.a.toFixed(1)}</b></div>`}).join('');
-  $('a-f').innerHTML=AN.found.map(x=>`<article class="note"><h3>${E(x.h)}</h3><div><p>${put(x.p)}</p>${refs(x.b)}</div></article>`).join('');
+  $('a-f').innerHTML=AN.found.map(x=>`<article class="note"><div><h3>${E(x.h)}</h3>${x.b?.[0]?wd(...x.b[0]):''}</div><div><p>${put(x.p)}</p>${refs(x.b)}</div></article>`).join('');
   const y={};for(const e of D)if(!e.x&&!IMDB(e.w)&&e.r!=null)(y[e.w.slice(0,4)]??=[]).push(e.r);const c=Object.keys(y).sort().filter(k=>y[k].length>19).map(k=>({k,s:y[k].filter(r=>r>=4).length/y[k].length,n:y[k].length})),m=Math.max(...c.map(x=>x.s)),best=c.find(x=>x.s===m);
   $('a-yn').textContent=best?`The share of first watches that got four stars or more. ${best.k} is your best year so far, with ${Math.round(100*m)} in 100.`:'';
   $('a-y').innerHTML=c.map(x=>`<div class="c">${Math.round(100*x.s)}%<u style="height:${Math.round(150*x.s/(m||1))}px"></u>’${x.k.slice(2)}<span>${N(x.n)}</span></div>`).join('');
@@ -518,7 +566,7 @@ draw.analysis=()=>{const all=mean(),v={all:all.a.toFixed(1)};for(const k in VR){
   $('a-rn').textContent=`In ${N(g.length)} rewatches the score went up ${pc(g.filter(z=>z[1]>0).length)} times in 100 and down ${pc(g.filter(z=>z[1]<0).length)} times. Films you had given two and a half or less gained ${avg(low.map(z=>z[1])).toFixed(1)} stars on average, although you probably only return to those you suspect you were wrong about. These could be next:`;
   $('a-r').innerHTML=AN.second.filter(([f,yr])=>{const q=F.get(key(f,yr));return q&&q.n<2}).map(([f,yr,w])=>`<article>${post(f,yr)}<div><h3>${E(f)} <span class="muted small">${E(yr)}</span></h3><span class="stars">${star(F.get(key(f,yr)).r)}</span><p>${E(w)}</p></div></article>`).join('');
   $('a-s').innerHTML=AN.scale.map(([a,b])=>`<b>${E(a)}</b><span>${E(b)}</span>`).join('');
-  $('a-w').textContent=`I wrote the texts on ${nice(AN.written||'2026-12-24')}. The numbers are counted fresh every time you open this page. A review that mentions something is not proof that it caused the score, so read them as hints.`;crew()};
+  $('a-w').textContent=`I wrote the texts on ${nice(AN.written||'2026-12-24')}. The numbers are counted fresh every time you open this page. A review that mentions something is not proof that it caused the score, so read them as hints.`;wides('a-f');crew()};
 /* cast, crew and genres of every film, asked once from TMDB and kept in this browser */
 let CR=null,crRun=0;const store=()=>caches.open('filmdiary-people');
 async function crLoad(){if(CR)return CR;try{const r=await (await store()).match('/people.json');CR=r?await r.json():{}}catch{CR={}}return CR}
@@ -542,15 +590,15 @@ function extraFor(k,name,yr){const p=PK.picks.find(x=>key(x.f,x.y)===k),c=CI.fil
 function extraRun(k,name,yr){if($('d-hide'))$('d-hide').onclick=()=>{if(HD[k])delete HD[k];else HD[k]=1;ls('film-diary-hide',JSON.stringify(HD));$('d-hide').textContent=HD[k]?'Hidden from Discover. Show it again':'Seen it or not for me: hide it from Discover';if(S.v==='discover')draw.discover()};
   const p=PK.picks.find(x=>key(x.f,x.y)===k),say=(s,l)=>{if(openAt===k&&$('d-on'))$('d-on').innerHTML=s?`Streaming on <b>${E(names(s))}</b>${l?` (<a href="${E(l)}">details</a>)`:''}`:''};
   if(p?.on&&!W[k])say(p.on);where(k,name,yr).then(c=>{if(!c)return;if(c[1])say(c[1],c[2]);else if(openAt===k&&$('d-on'))$('d-on').innerHTML='<span class="muted">Not on your four services right now.</span>'}).catch(()=>{})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sv],[data-mv]');if(!b)return;const a='sv' in b.dataset;if(a)sv=b.dataset.sv;else mv=b.dataset.mv;draw[a?'discover':'cinema']();document.querySelector(a?`[data-sv="${sv}"]`:`[data-mv="${mv}"]`)?.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sv],[data-mv]');if(!b)return;const a='sv' in b.dataset;if(a)sv=b.dataset.sv;else mv=b.dataset.mv;draw[a?'discover':'cinema']();if(a)stage();document.querySelector(a?`[data-sv="${sv}"]`:`[data-mv="${mv}"]`)?.focus()});
 
 const VIEWS=['home','discover','cinema','analysis','diary','films','reviews','lists','watchlist','stats'],FIELDS=['d-q','d-y','d-k','f-q','f-r','f-d','f-s','r-q','r-y','r-s','w-q','w-d','w-s'];
 function save(){const o={};FIELDS.forEach(i=>o[i]=$(i).value);try{localStorage.setItem('film-diary-ui',JSON.stringify(o))}catch{}return o}
-const over=()=>document.querySelector('.top').classList.toggle('over',S.v==='home'&&scrollY<60);addEventListener('scroll',over,{passive:true});
+const over=()=>document.querySelector('.top').classList.toggle('over',scrollY<60);addEventListener('scroll',over,{passive:true});
 const hh=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px'));hh.observe(document.querySelector('.top'));
-const step=n=>{const [y,m]=S.m.split('-').map(Number),d=new Date(y,m-1+n,1);S.m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');S.d=60;draw.diary()};
-$('c-p').onclick=()=>step(-1);$('c-x').onclick=()=>step(1);$('c-mo').onchange=$('c-yr').onchange=()=>{const w=$('c-yr').value+'-'+$('c-mo').value.padStart(2,'0'),now=new Date(),hi=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');S.m=w>hi?hi:w;S.d=60;draw.diary()};
-function show(v,top){S.v=VIEWS.includes(v)?v:'home';VIEWS.forEach(x=>$(x).hidden=x!==S.v);document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+S.v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});draw[S.v]();if(top)scrollTo(0,0);over()}
+const step=n=>{const [y,m]=S.m.split('-').map(Number),d=new Date(y,m-1+n,1);S.m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');S.d=60;draw.diary();stage()};
+$('c-p').onclick=()=>step(-1);$('c-x').onclick=()=>step(1);$('c-mo').onchange=$('c-yr').onchange=()=>{const w=$('c-yr').value+'-'+$('c-mo').value.padStart(2,'0'),now=new Date(),hi=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');S.m=w>hi?hi:w;S.d=60;draw.diary();stage()};
+function show(v,top){S.v=VIEWS.includes(v)?v:'home';VIEWS.forEach(x=>$(x).hidden=x!==S.v);document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+S.v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});draw[S.v]();stage();if(top)scrollTo(0,0);over()}
 function fill(){if(!S.m)S.m=D[0].w.slice(0,7);const ys=[...new Set(D.map(e=>e.w.slice(0,4)))].sort().reverse(),cy=String(new Date().getFullYear());$('c-mo').innerHTML=MON.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');$('c-yr').innerHTML=[...new Set([cy,...ys])].sort().reverse().map(x=>`<option>${E(x)}</option>`).join('');const ds=a=>[...new Set(a.map(x=>dec(x.y)).filter(Boolean))].sort((a,b)=>b-a).map(d=>[d,d+'s']);
   opts('d-y','All years',ys);opts('r-y','All years',[...new Set(D.filter(e=>e.t).map(e=>e.w.slice(0,4)))].sort().reverse());opts('f-r','All ratings',[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(r=>[r,star(r)]));opts('f-d','All decades',ds([...F.values()]));opts('w-d','All decades',ds(wl))}
 function status(s){if(!s)return;const t=new Date(s.checkedAt);if(isNaN(t))return;const d=new Date(),day=x=>x.toDateString(),y=new Date(d);y.setDate(d.getDate()-1);
@@ -571,7 +619,7 @@ document.querySelector('.top nav').addEventListener('click',e=>{if(e.target.hash
 addEventListener('hashchange',()=>show(location.hash.slice(1),1));
 
 const fresh=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
-async function live(){const [a,s]=await Promise.allSettled([fresh('new.json'),fresh('sync.json')]);if(a.status==='fulfilled'&&Array.isArray(a.value)){extra=a.value;merge();fill();draw[S.v]()}if(s.status==='fulfilled')status(s.value)}
+async function live(){const [a,s]=await Promise.allSettled([fresh('new.json'),fresh('sync.json')]);if(a.status==='fulfilled'&&Array.isArray(a.value)){extra=a.value;merge();fill();draw[S.v]();stage()}if(s.status==='fulfilled')status(s.value)}
 async function boot(){
   try{[base,lists,wl,rated]=await Promise.all(['entries.json','lists.json','watchlist.json','rated.json'].map(fresh))}
   catch{$('wait').textContent='Your diary could not be loaded. Reload the page to try again.';return}

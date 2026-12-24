@@ -15,6 +15,7 @@ Installed, it opens in its own window and works offline. It updates itself the n
 ## What's in it
 
 - **Home** - the last film I watched fills the top of the page, and the whole app takes its colours from that picture; my shortest reviews, the year month by month, this day in earlier years, and a pick from the watchlist
+- **Pictures everywhere** - every tab opens with a wide picture from a film that fits it, and takes its colours from that picture
 - **Discover** - films I haven't logged, picked from my ratings and reviews, that I can stream in Germany on Netflix, HBO Max, Disney+ or Prime Video; plus my watchlist checked against those services
 - **Cinema** - what's coming to German cinemas and whether it's worth the ticket for me
 - **Analysis** - what my reviews say about my taste, what moves my stars, and my directors, actors and genres
