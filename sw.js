@@ -1,6 +1,6 @@
 // Film Diary offline helper: keeps a copy of the app and its data so it opens without internet.
 // Network first, so a new version or a new film on GitHub is picked up whenever you're online.
-const CACHE = "film-diary-shell-v1";
+const CACHE = "film-diary-shell-v2";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
   "./entries.json", "./new.json", "./lists.json", "./watchlist.json", "./rated.json", "./sync.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png",

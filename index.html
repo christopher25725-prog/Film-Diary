@@ -12,13 +12,14 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Film Diary">
 <meta name="theme-color" content="#17101a">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#17101a;--panel:#221826;--line:#3c2b41;--text:#f6eef1;--muted:#b9a7b4;--accent:#ff5a6e;--ink:#17101a;
---sans:Inter,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;--show:"Big Shoulders Display","Arial Narrow",sans-serif}
+/* Every colour comes from three numbers: --h the film's main hue, --c how strong it is, --a the accent hue. They are set from the picture of the last film. */
+:root,.tone{--bg:oklch(.255 var(--c) var(--h));--panel:oklch(.315 calc(var(--c)*1.15) var(--h));--line:oklch(.43 calc(var(--c)*1.2) var(--h));--text:oklch(.98 .008 var(--h));--muted:oklch(.84 .03 var(--h));--bar:oklch(.64 calc(var(--c)*2) var(--h));--accent:oklch(.79 .135 var(--a));--ink:oklch(.2 .045 var(--a))}
+:root{color-scheme:dark;--h:208;--c:.046;--a:45;--sans:Archivo,"Helvetica Neue",Arial,sans-serif;--show:Archivo,"Arial Narrow",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);overflow-x:clip}
-h1,h2,h3,p{margin:0}h2{font:800 34px/1.05 var(--show);letter-spacing:.2px}h3{font:600 17px/1.3 var(--sans)}
+h1,h2,h3,p{margin:0}h2{font:850 34px/1.02 var(--show);font-stretch:108%;letter-spacing:-.01em}h3{font:600 17px/1.3 var(--sans)}
 a{color:var(--accent)}button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
@@ -40,7 +41,7 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 .p4::before{width:62%;aspect-ratio:1;border-radius:50%;left:30%;top:8%;background:none;border:10cqi solid var(--b)}
 .p5::before{inset:0 0 50% 0;background:linear-gradient(var(--b) 0 0) 0 0/100% 46% no-repeat,linear-gradient(var(--b) 0 0) 0 64%/100% 13% no-repeat,linear-gradient(var(--b) 0 0) 0 91%/100% 6% no-repeat}
 .p6::before{left:50%;top:0;width:60%;height:48%;clip-path:polygon(0 0,100% 0,60% 100%)}
-.post b{position:absolute;left:8cqi;right:6cqi;bottom:7cqi;font:800 var(--s)/.92 var(--show);overflow-wrap:break-word;text-wrap:balance}
+.post b{position:absolute;left:8cqi;right:6cqi;bottom:7cqi;font:850 var(--s)/.95 var(--show);font-stretch:80%;overflow-wrap:break-word;text-wrap:balance}
 .post i{position:absolute;left:6cqi;top:6cqi;background:var(--a);padding:1.5cqi 2.5cqi;border-radius:2px;font:600 max(11px,9cqi)/1 var(--show);font-style:normal}
 .post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--a)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 14px}
@@ -50,9 +51,10 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .2s}
+.top.over{background:none;border-color:transparent}.top.over nav a{color:var(--text)}.top.over #tm{background:color-mix(in oklab,var(--bg) 55%,transparent)}
 .top .wrap{display:flex;align-items:center;gap:26px}
-.top h1{font:800 26px/1 var(--show);white-space:nowrap}
+.top h1{font:850 23px/1 var(--show);font-stretch:116%;white-space:nowrap}
 .top nav{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}
 .top #tm{margin-left:auto;flex:none;padding:0 14px;min-height:44px}
 .top nav a{flex:none;color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;padding:16px 11px 13px;border-bottom:3px solid transparent}
@@ -65,58 +67,99 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 <p id="wait" class="wrap muted" style="padding-top:40px" role="status">Opening your diary…</p>
 
 <style>
-#home{padding-top:0}
-.hero{background:#2b1630;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;padding-top:clamp(22px,4vw,48px);padding-bottom:clamp(22px,4vw,48px)}
-.hero h2{font-size:clamp(34px,5.4vw,62px);line-height:.98;margin:8px 0 10px;text-wrap:balance}
-.hero .stars{font-size:26px}
-.quote{font:400 18px/1.6 var(--serif);margin-top:16px;max-width:62ch;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
-.hero .btn{margin-top:18px;background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
-@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,118px) minmax(0,1fr);align-items:start}.hero h2{font-size:30px}.hero .stars{font-size:20px}.quote{font-size:16px;grid-column:1/-1}.hero .q{grid-column:1/-1}}
-@media(min-width:641px){.hero .q{grid-column:2;margin-top:-28px}.hero .pic{grid-row:span 2}.hero .hd{align-self:end}.hero .q{align-self:start}}
-.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-@media(max-width:640px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.blk{margin-top:44px}.blk h2{margin-bottom:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.hero{position:relative;margin-top:calc(var(--hh,57px)*-1);min-height:min(720px,92svh);display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.hero svg,.hero .bd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero .bd{opacity:0;transition:opacity .5s}.hero .bd.in{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 6%,color-mix(in oklab,var(--bg) 62%,transparent) 26%,transparent 56%),linear-gradient(90deg,color-mix(in oklab,var(--bg) 88%,transparent),transparent 68%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 70%,transparent),transparent 120px)}
+.hero .wrap{position:relative;z-index:1;width:100%;margin-top:auto;padding-top:150px;padding-bottom:124px}
+.hero h2{font-size:clamp(42px,7.2vw,92px);line-height:.93;font-weight:900;font-stretch:112%;letter-spacing:-.022em;margin:12px 0 14px;max-width:13ch;text-wrap:balance}
+.hero .stars{font-size:32px;line-height:1.1}.when{font-weight:600}
+.quote{font:400 19px/1.5 var(--sans);margin-top:12px;max-width:54ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.hero .btn{margin-top:20px;background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;position:relative;z-index:1;margin-top:-84px}
+.row .post{box-shadow:0 18px 38px #0007}
+.row .cell .small{font-size:15px}
+.blk{margin-top:60px}.blk h2{margin-bottom:18px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:clamp(36px,5vw,68px)}.two.even{grid-template-columns:1fr 1fr}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lines button{border:0;border-radius:10px;padding:22px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;text-align:left}
+.lines button b{font:900 clamp(23px,2.6vw,33px)/1.02 var(--show);overflow-wrap:anywhere}.lines button span{font-size:15px;font-weight:600}
+.lines button:nth-child(4n+1){background:var(--accent);color:var(--ink)}.lines button:nth-child(4n+2){background:oklch(.93 .035 var(--h));color:oklch(.27 .05 var(--h))}
+.lines button:nth-child(4n+3){background:oklch(.47 calc(var(--c)*2) var(--h));color:#fff}.lines button:nth-child(4n){background:oklch(.89 .055 var(--a));color:oklch(.27 .06 var(--a))}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pick{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start}
-.pick .btn{margin-top:14px}
-.line{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;align-items:baseline}
+.pick{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}.pick .btn{margin-top:14px}
+.line{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;width:100%;min-height:48px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;align-items:baseline}
 .line:hover h3{color:var(--accent)}
-.sync{display:flex;gap:10px;align-items:center;padding:12px 0;font-size:14px;color:var(--muted)}
-.ask{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 16px;margin-bottom:18px;font-size:15px}.ask .link{padding:8px 0 8px 6px}
+.sync{display:flex;gap:10px;align-items:center;padding:26px 0 0;font-size:14px;color:var(--muted)}
 .sync::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 16px;margin-top:16px;font-size:15px}.ask .link{padding:8px 0 8px 6px}
+.mon u{background:var(--bar)}.mon .on u{background:var(--accent)}
+@media(max-width:860px){.lines{grid-template-columns:1fr 1fr}.two,.two.even{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero{min-height:560px}.hero .wrap{padding-bottom:104px}.hero::after{background:linear-gradient(0deg,var(--bg) 12%,color-mix(in oklab,var(--bg) 74%,transparent) 48%,transparent 82%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 80%,transparent),transparent 130px)}
+.quote{font-size:17px}.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-top:-76px}.lines{gap:12px}.lines button{padding:16px;min-height:140px}.blk{margin-top:48px}}
 </style>
 <section id="home" hidden>
-  <div class="hero"><div class="wrap" id="hero"></div></div>
-  <div class="wrap">
-    <p class="sync" id="sync">New films come over from Letterboxd every morning.</p>
-    <p class="ask" id="ask" hidden>These posters are drawn from the titles. With your TMDB key you get the real ones. <button class="link" id="ask-b">Add the key</button></p>
+  <div class="hero"><svg aria-hidden="true" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:oklch(.42 calc(var(--c)*1.7) var(--h))"/><stop offset=".55" style="stop-color:oklch(.6 calc(var(--c)*2) var(--h))"/><stop offset="1" style="stop-color:oklch(.82 .1 var(--a))"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:oklch(.96 .04 var(--a))"/><stop offset="1" style="stop-color:oklch(.74 .16 var(--a))"/></linearGradient></defs>
+  <rect width="1280" height="700" fill="url(#sky)"/><circle cx="905" cy="330" r="205" fill="url(#sun)"/>
+  <path d="M1130 60l12 26-22 14zM1180 128l20 8-12 20zM1072 96l9 6-8 9zM1218 84l8 14-15 3zM720 92l14 5-9 13z" style="fill:oklch(.33 var(--c) var(--h))"/>
+  <path d="M0 520C190 452 380 520 520 470C610 420 660 452 730 418C800 384 850 432 925 404C1010 372 1080 424 1160 396C1210 380 1250 398 1280 388V700H0z" style="fill:oklch(.51 calc(var(--c)*1.8) var(--h))" opacity=".75"/>
+  <path d="M0 612C130 570 270 610 380 560C500 500 590 540 690 498C770 464 830 520 930 486C1040 448 1130 512 1280 462V700H0z" style="fill:oklch(.4 calc(var(--c)*1.5) var(--h))"/>
+  <path d="M700 700C760 610 850 596 905 556C930 538 950 540 978 560C1040 604 1150 602 1280 566V700z" style="fill:oklch(.31 var(--c) var(--h))"/>
+  <path d="M934 548c-5-22-3-52 4-66c-5-8-3-20 6-21c10 0 13 11 8 20c12 6 15 30 13 46l-5-3c1 8 3 18 3 27zM936 500l-30 44 4 4 32-36z" style="fill:oklch(.2 .03 var(--h))"/></svg>
+  <img class="bd" id="bd" alt=""><div class="wrap" id="hero"></div></div>
+  <div class="wrap" style="padding-bottom:20px">
     <div class="row" id="recent"></div>
+    <p class="sync" id="sync">New films come over from Letterboxd every morning.</p>
+    <p class="ask" id="ask" hidden>These posters are drawn from the titles. With your TMDB key you get the real ones, and a picture from the film up here. <button class="link" id="ask-b">Add the key</button></p>
+    <div class="blk" id="one"><h2>You in one line</h2><div class="lines" id="lines"></div></div>
     <div class="blk two">
-      <div><h2>On this day</h2><div id="day"></div></div>
-      <div><h2>From the watchlist</h2><div class="pick" id="pick"></div></div>
+      <div><h2 id="yrh" style="margin-bottom:6px">This year</h2><p class="muted" id="yrs"></p><div class="cols mon" id="yr"></div></div>
+      <div><h2 id="dayh">On this day</h2><div id="day"></div></div>
     </div>
-    <div class="blk two">
+    <div class="blk two even">
+      <div><h2>From the watchlist</h2><div class="pick" id="pick"></div></div>
       <div><h2>Your four favourites</h2><div class="four" id="favs"></div></div>
-      <div><h2 id="yrh">This year</h2><div id="yr"></div></div>
     </div>
   </div>
 </section>
 
 <style>
-.month{font:800 24px/1 var(--show);margin:34px 0 6px}
+.month{font:850 24px/1 var(--show);margin:34px 0 6px}
 .ent{display:grid;grid-template-columns:40px 46px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
-.ent .n{font:600 26px/1 var(--show);color:var(--muted)}.ent:hover h3{color:var(--accent)}
+.ent .n{font:800 24px/1 var(--show);color:var(--muted)}.ent:hover h3{color:var(--accent)}
 .ent .post b{display:none}.ent .post{border-radius:2px}
 .ent p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .ent .r{text-align:right}
 @media(max-width:520px){.ent{grid-template-columns:28px 38px minmax(0,1fr) auto;gap:10px}.ent .n{font-size:21px}.ent .stars{font-size:14px}}
 </style>
-<section id="diary" class="wrap" hidden><h2>Diary</h2>
+<style>
+#diary{padding-top:0!important}
+.band{background:var(--accent);color:var(--ink);overflow:hidden}
+.band .wrap{padding-top:22px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.nav p{font-weight:700;font-size:18px;margin-right:auto}
+.nav button,.nav select{min-height:44px;min-width:44px;border:2px solid var(--ink);border-radius:6px;background:none;color:var(--ink);font-weight:700;padding:0 12px}
+.nav select option{color:#111;background:#fff}.nav button:disabled{opacity:.35;cursor:default}.nav button:not(:disabled):hover{background:var(--ink);color:var(--accent)}
+.band :focus-visible{outline-color:var(--ink)}
+.band h2{font:900 clamp(58px,17.5vw,224px)/.84 var(--show);font-stretch:100%;letter-spacing:-.05em;color:var(--bg);margin:20px 0 -.115em -.04em;white-space:nowrap}
+.band h2.long{font-size:clamp(50px,15vw,192px)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal.wk{font-weight:700;font-size:15px;padding:24px 0 8px}
+.day{position:relative;aspect-ratio:1/1.14;background:var(--panel);overflow:hidden;container-type:inline-size;border-radius:3px}
+.day.off{background:none}.day.fut{background:color-mix(in oklab,var(--panel) 45%,var(--bg))}.day.now{outline:2px solid var(--accent);outline-offset:-2px}
+.day>span{position:absolute;left:0;top:0;z-index:2;font:900 clamp(13px,17cqi,28px)/1 var(--show);padding:6cqi 7cqi;pointer-events:none}
+.day.has>span{background:var(--bg);border-radius:0 0 4px 0;padding:4cqi 6cqi}.day.fut>span,.day:not(.has)>span{color:var(--muted)}
+.day .in{position:absolute;inset:0;display:flex;gap:2px}.day .post{flex:1 1 0;width:auto;height:100%;aspect-ratio:auto;border-radius:0}.day .post b,.day .post i{display:none}.day .post img{object-position:50% 20%}
+button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightness(1.12)}
+.day .lab{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding:18cqi 6cqi 5cqi;background:linear-gradient(0deg,var(--bg) 35%,color-mix(in oklab,var(--bg) 70%,transparent) 70%,transparent);font-size:14px;line-height:1.15;font-weight:700}
+.day .lab .stars{display:block;font-size:clamp(9px,11cqi,16px);letter-spacing:0;margin-top:2px;line-height:1.1}
+.day .many{position:absolute;inset:0;border:0;background:var(--bar);color:#fff;font:900 clamp(12px,15cqi,24px)/1 var(--show);padding:0}
+@media(max-width:700px){.nav p{flex:1 0 100%}.nav select{flex:1 1 auto}.day{aspect-ratio:2/3}.cal{gap:4px}.day .lab b{display:none}.day .lab{padding:14cqi 4cqi 5cqi}.cal.wk{font-size:13px}}
+</style>
+<section id="diary" hidden>
+  <div id="c-all"><div class="band"><div class="wrap"><div class="nav"><p id="c-n"></p><button id="c-p" aria-label="Earlier month">←</button><select id="c-mo" aria-label="Month"></select><select id="c-yr" aria-label="Year"></select><button id="c-x" aria-label="Later month">→</button></div><h2 id="c-t"></h2></div></div>
+  <div class="wrap"><div class="cal wk" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="cal" id="c-g"></div></div></div>
+  <div class="wrap" id="d-w" style="padding-top:34px;padding-bottom:72px"><h2 id="d-h">Every entry</h2>
   <div class="bar"><input id="d-q" type="search" placeholder="Search a title" aria-label="Search the diary"><select id="d-y" aria-label="Year watched"></select><select id="d-k" aria-label="Which entries"><option value="">Everything</option><option value="new">First watches</option><option value="re">Rewatches</option></select></div>
-  <p class="muted small" id="d-n"></p><div id="d-l"></div><button class="btn more" id="d-m">Show more</button></section>
+  <p class="muted small" id="d-n"></p><div id="d-l"></div><button class="btn more" id="d-m">Show more</button></div></section>
 
 <section id="films" class="wrap" hidden><h2>Films</h2>
   <div class="bar"><input id="f-q" type="search" placeholder="Search a title" aria-label="Search films"><select id="f-r" aria-label="Rating"></select><select id="f-d" aria-label="Decade"></select><select id="f-s" aria-label="Sort"><option value="r">Highest rated</option><option value="lo">Lowest rated</option><option value="w">Recently watched</option><option value="y">Newest release</option><option value="o">Oldest release</option><option value="v">Most viewings</option><option value="a">Title A to Z</option></select></div>
@@ -124,8 +167,8 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 
 <style>
 .rev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
-.rev h3{font:800 26px/1.05 var(--show)}.rev h3 span,.dlg h2 span{font-weight:600;color:var(--muted)}
-.text{font:400 17px/1.65 var(--serif);white-space:pre-line;max-width:66ch;margin-top:10px;overflow-wrap:anywhere}
+.rev h3{font:850 27px/1.05 var(--show);font-stretch:104%}.rev h3 span,.dlg h2 span{font-weight:600;color:var(--muted)}
+.text{font:400 17px/1.6 var(--sans);white-space:pre-line;max-width:66ch;margin-top:10px;overflow-wrap:anywhere}
 .clamp{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .link{border:0;background:none;color:var(--accent);padding:10px 0;font-weight:500}
 @media(max-width:520px){.rev{grid-template-columns:64px minmax(0,1fr);gap:14px}.text{font-size:16px}}
@@ -154,7 +197,7 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 @media(max-width:600px){.figs{grid-template-columns:1fr 1fr}}
 .cols{display:flex;align-items:flex-end;gap:clamp(3px,1vw,10px);margin-top:18px}
 .cols button,.cols div.c{flex:1 1 0;border:0;background:none;padding:0;text-align:center;font-size:13px;color:var(--text)}
-.cols u{display:block;background:var(--accent);border-radius:3px 3px 0 0;margin:4px 0 6px;min-height:2px}.cols button:hover u{background:var(--text)}
+.cols u{display:block;background:var(--bar);border-radius:3px 3px 0 0;margin:4px 0 6px;min-height:2px}.cols button:hover u{background:var(--accent)}
 .cols span{display:block;color:var(--muted);white-space:nowrap}
 </style>
 <section id="stats" class="wrap" hidden><h2>Stats</h2><div class="figs" id="s-f"></div>
@@ -166,6 +209,7 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 
 <style>
 .dlg{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:0;overflow:auto}
+.dlg .shot{position:relative;height:clamp(150px,34vw,270px);margin-bottom:-70px;overflow:hidden}.dlg .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}.dlg .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 75%)}.dlg .shot+.in{position:relative}
 .dlg::backdrop{background:#0a060cd9}
 .dlg .in{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:26px;padding:26px}
 .dlg h2{font-size:38px;padding-right:40px}.dlg .x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;padding:0;font-size:22px}
@@ -173,7 +217,7 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 @media(max-width:600px){.dlg .in{grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:16px;padding:18px}.dlg .vs{grid-column:1/-1}.dlg h2{font-size:28px}}
 @media(min-width:601px){.dlg .pic{grid-row:span 2}}
 </style>
-<dialog class="dlg" id="dlg" aria-label="Film"><button class="btn x" id="dx" aria-label="Close">×</button><div class="in" id="din"></div></dialog>
+<dialog class="dlg tone" id="dlg" aria-label="Film"><button class="btn x" id="dx" aria-label="Close">×</button><div class="in" id="din"></div></dialog>
 <style>
 .key{padding:26px}.key h2{font-size:32px;margin-bottom:10px}.key p{margin-bottom:12px;max-width:60ch}
 .key label{display:block;font-weight:500;margin:18px 0 6px}.key input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 12px}
@@ -197,12 +241,13 @@ const star=r=>r==null?'':'★'.repeat(Math.floor(r))+(r%1?'½':'');
 const N=n=>n.toLocaleString('en-GB'), avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const nice=w=>+w.slice(8)+' '+MON[+w.slice(5,7)-1].slice(0,3)+' '+w.slice(0,4);
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const IMDB=w=>w==='2017-01-03'||w==='2017-01-14';
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const PAL=[['#e4472f','#ffd9a8','#1d0f12'],['#123f52','#f2b8a0','#fff4ea'],['#f0d9c4','#b3273e','#2a1018'],['#41265c','#ff8f7a','#fff0ee'],['#0f5a4c','#f4e3c1','#fffaf0'],['#c9d6df','#233a63','#101a2e'],['#7b1e3b','#f3a6b5','#fff1f3'],['#26262b','#d9d2c9','#ffffff'],['#f3b3c2','#5a1f4e','#34102c'],['#29406f','#9fd0e6','#ffffff'],['#d8c7ea','#6a35a5','#241038'],['#8c3b1f','#f6c9a4','#fff5ec']];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.codePointAt(0))>>>0;return h};
 function post(f,y,o={}){const h=hash(f+y),p=PAL[h%PAL.length],long=Math.max(...f.split(/[\s–-]+/).map(w=>w.length)),n=f.length;
-  const s=Math.min(n<9?30:n<16?22:n<26?17:n<42?13.5:11,134/long);
+  const s=Math.min(n<9?30:n<16?22:n<26?17:n<42?13.5:11,128/long);
   const t=o.plain?'div':'button',at=o.plain?'aria-hidden="true"':`type="button" data-film="${E(key(f,y))}" data-f="${E(f)}" data-y="${E(y)}" aria-label="${E(f)} ${E(y)}"`;
   const k=key(f,y);return `<${t} class="post p${(h>>>5)%7}" data-k="${E(k)}" data-t="${E(f)}" data-yr="${E(y)}" data-z="${o.z||'w342'}" ${at} style="--a:${p[0]};--b:${p[1]};--c:${p[2]};--s:${s.toFixed(1)}cqi"><i>${E(y)}</i><b>${E(f)}</b>${pic(k,o.z||'w342')}</${t}>`}
 function rich(s){let out='',re=/<(\/?)(i|b|em|strong)>|<a\s+href\s*=\s*"\s*([^"]*)"\s*>|<\/a>/gi,i=0,open=[],m;
@@ -237,11 +282,24 @@ async function look(f,y){const n=nt(f),same=r=>[r.title,r.original_title,r.name,
   if(mv[0])return mv[0];if(tv[0])return tv[0];
   const near=r=>{const d=+(r.release_date||r.first_air_date||'').slice(0,4);return !y||Math.abs(d-y)<=1};
   return best(tag('movie',has(await TM.get('/search/movie',{query:f}))).filter(r=>same(r)&&near(r)))||best(tag('tv',has(await TM.get('/search/tv',{query:f}))).filter(same))||null}
-const Q=[],busy=new Set();let run=0;
+/* the wide picture of a film, and the colours that go with it */
+async function wide(k,f,y){await want(k,f,y);const c=P[k];if(!c||!c[0])return'';if(c[3]==null&&TM.key()&&!TM.bad){try{const r=await TM.get('/'+(c[1]==='tv'?'tv':'movie')+'/'+(+c[2]));c[3]=r.backdrop_path||'';keep()}catch{}}return okPath(c[3])}
+let T={};try{T=JSON.parse(ls('film-diary-tones')||'{}')||{}}catch{}
+const drawn=k=>{const x=hash(k)%360;return[x,.046,(x+197)%360]};
+function lab(r,g,b){const l=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};r=l(r);g=l(g);b=l(b);const a=Math.cbrt(.4122*r+.5363*g+.0515*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.2817*g+.63*b);return[.2105*a+.7936*m-.0041*s,1.978*a-2.4286*m+.4506*s,.0259*a+.7828*m-.8087*s]}
+function tones(px){const w=Array(24).fill(0);let all=0;for(let i=0;i<px.length;i+=4){const [L,a,b]=lab(px[i],px[i+1],px[i+2]),c=Math.hypot(a,b);if(L<.12||L>.96||c<.02)continue;const q=c*(L>.3?1:.6);w[Math.floor(((Math.atan2(b,a)*180/Math.PI+360)%360)/15)%24]+=q;all+=q}
+  const n=px.length/4;if(all/n<.008)return[255,.012,70];const s=w.map((v,i)=>v+.6*(w[(i+1)%24]+w[(i+23)%24])),m=s.indexOf(Math.max(...s)),far=i=>{const d=Math.abs(i-m)%24;return Math.min(d,24-d)>=5};let a=-1;s.forEach((v,i)=>{if(far(i)&&v>all*.1&&(a<0||v>s[a]))a=i});
+  const h=m*15+7;return[h,+Math.min(.06,Math.max(.022,all/n*.75)).toFixed(3),a<0?(h+185)%360:a*15+7]}
+function toneOf(path,k){if(!path)return Promise.resolve(drawn(k));if(T[path])return Promise.resolve(T[path]);return new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{try{const c=document.createElement('canvas');c.width=48;c.height=27;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,48,27);T[path]=tones(x.getImageData(0,0,48,27).data);ls('film-diary-tones',JSON.stringify(T));ok(T[path])}catch{ok(drawn(k))}};i.onerror=()=>ok(drawn(k));i.src=IMG+'w300'+path})}
+function tint(el,t){if(!Array.isArray(t)||t.some(x=>typeof x!=='number'))return;['--h','--c','--a'].forEach((v,i)=>el.style.setProperty(v,t[i]));if(el===document.documentElement){T.last=t;ls('film-diary-tones',JSON.stringify(T));requestAnimationFrame(()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;document.querySelector('meta[name=theme-color]').content=`rgb(${d[0]},${d[1]},${d[2]})`})}}
+let heroAt='';
+async function heroPic(e){const k=key(e.f,e.y),id=k+(TM.key()?1:0);if(heroAt===id)return;heroAt=id;const p=await wide(k,e.f,e.y);if(heroAt!==id)return;const b=$('bd');b.classList.remove('in');if(p){b.onload=()=>b.classList.add('in');b.srcset=`${IMG}w780${p} 780w, ${IMG}w1280${p} 1280w`;b.sizes='(max-aspect-ratio:16/9) 178vh, 100vw';b.src=IMG+'w1280'+p}else{b.removeAttribute('srcset');b.removeAttribute('src')}
+  tint(document.documentElement,await toneOf(p,k))}
+const Q=[],busy=new Map();let run=0;
 const stale=k=>!P[k]||(!P[k][0]&&Date.now()-(P[k][1]||0)>14*864e5);
 function paint(k){document.querySelectorAll('.post[data-k="'+CSS.escape(k)+'"]').forEach(e=>{e.querySelector('img')?.remove();e.insertAdjacentHTML('beforeend',pic(k,e.dataset.z))})}
-function want(k,f,y){if(!f||busy.has(k)||!stale(k)||!TM.key()||TM.bad)return Promise.resolve();busy.add(k);return new Promise(done=>{Q.push({k,f,y,done});pump()})}
-function pump(){while(run<5&&Q.length){const j=Q.shift();run++;(TM.bad?Promise.reject():look(j.f,j.y)).then(r=>{P[j.k]=r?[r.poster_path,r.t,r.id]:['',Date.now()];keep();if(r)paint(j.k)}).catch(()=>{}).finally(()=>{busy.delete(j.k);run--;j.done();pump()})}}
+function want(k,f,y){if(busy.has(k))return busy.get(k);if(!f||!stale(k)||!TM.key()||TM.bad)return Promise.resolve();const w=new Promise(done=>{Q.push({k,f,y,done})});busy.set(k,w);pump();return w}
+function pump(){while(run<5&&Q.length){const j=Q.shift();run++;(TM.bad?Promise.reject():look(j.f,j.y)).then(r=>{P[j.k]=r?[r.poster_path,r.t,r.id,r.backdrop_path||'']:['',Date.now()];keep();if(r)paint(j.k)}).catch(()=>{}).finally(()=>{busy.delete(j.k);run--;j.done();pump()})}}
 const eye=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){eye.unobserve(x.target);const d=x.target.dataset;want(d.k,d.t,d.yr)}}),{rootMargin:'400px'});
 const scan=()=>{if(TM.key()&&!TM.bad)document.querySelectorAll('.post[data-k]:not(:has(img)):not([data-o])').forEach(e=>{e.dataset.o=1;eye.observe(e)})};
 let st=0;const later=new MutationObserver(()=>{if(!st)st=requestAnimationFrame(()=>{st=0;scan()})});later.observe(document.body,{childList:true,subtree:true});
@@ -251,11 +309,11 @@ async function choose(k,f,y){const b=$('opt');b.textContent='Looking…';try{con
     const im=c?.[2]?await TM.get('/'+(c[1]==='tv'?'tv':'movie')+'/'+(+c[2])+'/images',{include_image_language:'en,de,null'}).catch(()=>({})):{};
     const a=[...(im.posters||[]).slice(0,16).map(r=>[r.file_path,c[1],c[2]]),...(m.results||[]).slice(0,12).map(r=>[r.poster_path,'movie',r.id]),...(t.results||[]).slice(0,6).map(r=>[r.poster_path,'tv',r.id])].filter((x,i,z)=>okPath(x[0])&&z.findIndex(q=>q[0]===x[0])===i);
     b.innerHTML=a.map((x,i)=>`<button type="button" data-i="${i}" aria-label="Use this poster, ${i+1} of ${a.length}"><img src="${IMG}w154${x[0]}" alt="" loading="lazy"></button>`).join('')||'Nothing found on TMDB.';
-    b.onclick=e=>{const q=e.target.closest('[data-i]');if(!q)return;P[k]=a[+q.dataset.i];keep();paint(k);b.textContent='Poster changed on this device.'}}catch(e){b.textContent=e.message}}
+    b.onclick=e=>{const q=e.target.closest('[data-i]');if(!q)return;const o=P[k],n=a[+q.dataset.i];P[k]=o&&o[2]===n[2]&&o[3]!=null?[...n,o[3]]:n;keep();paint(k);b.textContent='Poster changed on this device.'}}catch(e){b.textContent=e.message}}
 function keyUi(msg){const k=TM.key(),sh=TM.shared();$('ask').hidden=!!k&&!TM.bad;$('k-in').hidden=!!k&&!TM.bad;$('k-all').hidden=$('k-no').hidden=!k||!!TM.bad;$('k-no').textContent=sh?'Stop using it here':'Forget key';
   $('k-s').textContent=TM.bad||(k?(sh?'Connected with the key you saved in Series Diary.':'Connected. Posters load as you browse.'):'Add your own TMDB key once and the drawn posters are replaced by the real ones.');$('k-m').textContent=msg||''}
 $('tm').onclick=$('ask-b').onclick=()=>{keyUi();$('kd').showModal()};$('kx').onclick=()=>$('kd').close();$('kd').addEventListener('click',e=>{if(e.target===$('kd'))$('kd').close()});
-$('k-save').onclick=async()=>{const k=$('k-k').value.trim();if(!k)return keyUi('Paste your key first.');keyUi('Checking…');try{await TM.get('/configuration',{},k)}catch(e){$('k-m').textContent=e.message;return}TM.bad='';ls(LSK,k);$('k-k').value='';keyUi('The key works.');again()};
+$('k-save').onclick=async()=>{const k=$('k-k').value.trim();if(!k)return keyUi('Paste your key first.');keyUi('Checking…');try{await TM.get('/configuration',{},k)}catch(e){$('k-m').textContent=e.message;return}TM.bad='';ls(LSK,k);$('k-k').value='';keyUi('The key works.');again();if(D[0])heroPic(D[0])};
 $('k-k').addEventListener('keydown',e=>{if(e.key==='Enter')$('k-save').click()});
 $('k-no').onclick=()=>{ls(LSK,ls('series-diary-tmdb-key')?'off':null);keyUi('Posters that were already found stay.')};
 $('k-all').onclick=async()=>{const a=new Map();[...F.values(),...wl,...lists.flatMap(l=>l.items)].forEach(x=>{const k=key(x.f,x.y);if(stale(k))a.set(k,x)});const n=a.size;let d=0;if(!n)return keyUi('All posters are already here.');
@@ -264,7 +322,7 @@ $('k-all').onclick=async()=>{const a=new Map();[...F.values(),...wl,...lists.fla
 const strip=s=>String(s||'').replace(/<\/?(i|b|em|strong|a)\b[^>]*>/gi,'');
 
 let base=[],rated=[],extra=[],lists=[],wl=[],D=[],F=new Map(),pickAt=0,L=null;
-const S={v:'home',d:60,f:60,r:20,w:60};
+const S={v:'home',m:'',d:60,f:60,r:20,w:60};
 const FAV=[['Perfect Blue','1997'],['Marty Supreme','2025'],['Spider-Man: Brand New Day','2026'],['The Devils','1971']];
 
 function merge(){
@@ -287,21 +345,28 @@ const entry=e=>`<button type="button" class="ent" data-film="${E(key(e.f,e.y))}"
 const line=(a,f,b)=>`<button type="button" class="line" data-film="${E(key(f.f,f.y))}"><span class="muted">${E(a)}</span><h3>${E(f.f)}</h3><span class="stars">${E(b)}</span></button>`;
 
 const draw={
-home(){const e=D[0];if(!e)return;
-  $('hero').innerHTML=`<div class="pic">${post(e.f,e.y,{z:'w500'})}</div><div class="hd"><p class="muted">Last watched, ${E(nice(e.w))}${e.x?', a rewatch':''}</p><h2>${E(e.f)}</h2><span class="stars">${star(e.r)}</span></div><div class="q">${e.t?`<p class="quote">${E(strip(e.t))}</p>`:''}<button class="btn" data-film="${E(key(e.f,e.y))}">Open film</button></div>`;
-  $('recent').innerHTML=D.slice(1,7).map(x=>cell(x,x.r,nice(x.w))).join('');
+home(){const e=D[0];if(!e)return;const k=key(e.f,e.y);
+  $('hero').innerHTML=`<p class="when">${E(DAYS[new Date(e.w+'T12:00').getDay()])} ${+e.w.slice(8)} ${MON[+e.w.slice(5,7)-1]}${e.x?', a rewatch':''}</p><h2>${E(e.f)}</h2><span class="stars">${star(e.r)}</span>${e.t?`<p class="quote">${E(strip(e.t))}</p>`:''}<button class="btn" data-film="${E(k)}">Open film</button>`;heroPic(e);
+  $('recent').innerHTML=D.slice(1,7).map(x=>cell(x,x.r,nice(x.w).slice(0,-5))).join('');
+  const seenF=new Set(),one=D.filter(x=>{const t=strip(x.t).trim();if(!t||t.split(/\s+/).length>4||t.length>34)return false;const q=key(x.f,x.y);return !seenF.has(q)&&seenF.add(q)}).slice(0,4);
+  $('one').hidden=one.length<2;$('lines').innerHTML=one.map(x=>`<button type="button" data-film="${E(key(x.f,x.y))}"><b>${E(strip(x.t).trim())}</b><span>${E(x.f)}<br>${star(x.r)}</span></button>`).join('');
   const now=new Date(),md=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),yr=String(now.getFullYear());
-  const od=D.filter(x=>x.w.slice(5)===md&&x.w.slice(0,4)!==yr&&!IMDB(x.w)).slice(0,6);
-  $('day').innerHTML=od.length?od.map(x=>line(x.w.slice(0,4),x,star(x.r))).join(''):`<p class="muted">Nothing in the diary for ${now.getDate()} ${MON[now.getMonth()]} yet.</p>`;
-  drawPick();
-  $('favs').innerHTML=FAV.map(([f,y])=>post(f,y)).join('');
-  const t=D.filter(x=>x.w.startsWith(yr)),y=t.length?yr:D[0].w.slice(0,4),q=t.length?t:D.filter(x=>x.w.startsWith(y)),rs=q.map(x=>x.r).filter(r=>r!=null);
-  $('yrh').textContent=y+' so far';
-  $('yr').innerHTML=`<div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0"><div><b>${N(q.length)}</b><span class="muted small">entries</span></div><div><b>${avg(rs).toFixed(2)}</b><span class="muted small">average stars</span></div><div><b>${N(q.filter(x=>x.x).length)}</b><span class="muted small">rewatches</span></div></div>`},
-diary(){const q=key($('d-q').value,'').slice(0,-1),y=$('d-y').value,k=$('d-k').value;
-  const a=D.filter(e=>(!q||key(e.f,'').includes(q))&&(!y||e.w.startsWith(y))&&(!k||(k==='re')===!!e.x));
-  $('d-n').textContent=N(a.length)+(a.length===1?' entry':' entries');let h='',m='';
-  for(const e of a.slice(0,S.d)){const c=e.w.slice(0,7);if(c!==m){m=c;h+=`<h3 class="month">${MON[+c.slice(5)-1]} ${c.slice(0,4)}</h3>`;if(c==='2017-01')h+='<p class="muted small">3 and 14 January 2017 are the days your IMDb films were moved over.</p>'}h+=entry(e)}
+  const od=D.filter(x=>x.w.slice(5)===md&&x.w.slice(0,4)!==yr&&!IMDB(x.w)).slice(0,6);$('dayh').textContent='On '+now.getDate()+' '+MON[now.getMonth()];
+  $('day').innerHTML=od.length?od.map(x=>line(x.w.slice(0,4),x,star(x.r))).join(''):'<p class="muted">Nothing on this day in earlier years.</p>';
+  drawPick();$('favs').innerHTML=FAV.map(([f,y])=>post(f,y)).join('');
+  const y=D.some(x=>x.w.startsWith(yr))?yr:D[0].w.slice(0,4),q=D.filter(x=>x.w.startsWith(y)),m=MON.map((_,i)=>q.filter(x=>+x.w.slice(5,7)===i+1).length),mx=Math.max(...m),b=m.indexOf(mx),re=q.filter(x=>x.x).length;
+  $('yrh').textContent=N(q.length)+(q.length===1?' film in ':' films in ')+y;$('yrs').textContent=`${avg(q.map(x=>x.r).filter(r=>r!=null)).toFixed(2)} stars on average, ${N(re)} of them rewatches. ${MON[b]} was the busiest month.`;
+  $('yr').innerHTML=m.map((n,i)=>`<button type="button" class="${i===b?'on':''}" data-month="${y}-${String(i+1).padStart(2,'0')}" aria-label="${MON[i]}, ${n} ${n===1?'film':'films'}">${n||''}<u style="height:${Math.round(165*n/mx)}px"></u><span>${MON[i][0]}</span></button>`).join('')},
+cal(){const [y,m]=S.m.split('-').map(Number),a=D.filter(e=>e.w.startsWith(S.m)),n=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=new Date(),td=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),re=a.filter(e=>e.x).length;
+  $('c-t').textContent=MON[m-1];$('c-t').className=MON[m-1].length>8?'long':'';$('c-n').textContent=!a.length?'No films this month':N(a.length)+(a.length===1?' film':' films')+(re?`, ${N(a.length-re)} new and ${N(re)} seen before`:'');
+  $('c-mo').value=String(m);$('c-yr').value=String(y);const lo=D.at(-1).w.slice(0,7),hi=[td.slice(0,7),D[0].w.slice(0,7)].sort().at(-1);$('c-p').disabled=S.m<=lo;$('c-x').disabled=S.m>=hi;
+  let o='<div class="day off"></div>'.repeat(lead);for(let d=1;d<=n;d++){const w=S.m+'-'+String(d).padStart(2,'0'),f=a.filter(e=>e.w===w).reverse(),u=f.filter((e,i)=>f.findIndex(x=>x.f===e.f&&x.y===e.y)===i);
+    o+=`<div class="day${u.length?' has':''}${w>td?' fut':''}${w===td?' now':''}">`+(u.length>3?`<button type="button" class="many" data-jump aria-label="${N(u.length)} films on ${d} ${MON[m-1]}, see the list">${N(u.length)} films</button>`:u.length?`<div class="in">${u.map(e=>post(e.f,e.y,{z:'w342'})).join('')}</div><div class="lab"><b>${u.map(e=>E(e.f)).join(' + ')}</b>${u.map(e=>`<span class="stars">${star(e.r)}</span>`).join('')}</div>`:'')+`<span>${d}</span></div>`}
+  $('c-g').innerHTML=o},
+diary(){const q=key($('d-q').value,'').slice(0,-1),y=$('d-y').value,k=$('d-k').value,all=q||y||k;$('c-all').hidden=!!all;$('d-w').style.paddingTop=all?'32px':'44px';if(!all)draw.cal();
+  const a=D.filter(e=>(all||e.w.startsWith(S.m))&&(!q||key(e.f,'').includes(q))&&(!y||e.w.startsWith(y))&&(!k||(k==='re')===!!e.x));
+  $('d-h').textContent=all?'Diary':MON[+S.m.slice(5)-1]+', film by film';$('d-n').textContent=all?N(a.length)+(a.length===1?' entry':' entries'):'Search or pick a year to look through the whole diary.';let h='',m='';
+  for(const e of a.slice(0,S.d)){const c=e.w.slice(0,7);if(c!==m){m=c;if(all)h+=`<h3 class="month">${MON[+c.slice(5)-1]} ${c.slice(0,4)}</h3>`;if(c==='2017-01')h+='<p class="muted small">3 and 14 January 2017 are the days your IMDb films were moved over.</p>'}h+=entry(e)}
   $('d-l').innerHTML=h;$('d-m').hidden=a.length<=S.d},
 films(){const q=key($('f-q').value,'').slice(0,-1),r=$('f-r').value,d=$('f-d').value,s=$('f-s').value;
   const a=[...F.values()].filter(f=>(!q||f.k.includes(q))&&(!r||f.r===+r)&&(!d||dec(f.y)===+d)),lw=x=>x.v[0]?.w||'',w=(x,y)=>lw(x)<lw(y)?1:lw(x)>lw(y)?-1:0;
@@ -337,22 +402,30 @@ function drawPick(){const a=wl.filter(w=>!seen(w)),p=a.filter(w=>w.why),o=p.conc
   const w=o[pickAt%o.length];$('pick').innerHTML=`${post(w.f,w.y)}<div><h3>${E(w.f)}</h3><p class="muted">${E(w.y)}</p><p style="margin-top:8px">${E(w.why||'On your list since '+nice(w.d)+'.')}</p><button class="btn" id="again">Another one</button></div>`;
   $('again').onclick=()=>{pickAt=pickAt<p.length-1?pickAt+1:Math.floor(Math.random()*o.length);drawPick();$('again').focus()}}
 
+let openAt='';
 function open(k,f0,y0){const f=F.get(k),w=wl.find(x=>key(x.f,x.y)===k),name=f?.f||w?.f||f0||'',yr=f?.y||w?.y||y0||'',inl=lists.filter(l=>l.items.some(i=>key(i.f,i.y)===k));
   const link=safeUrl(f?.v[0]?.l||f?.l||w?.l);
+  $('dlg').querySelector('.shot')?.remove();tint($('dlg'),drawn(k));const tk=openAt=k;wide(k,name,yr).then(async p=>{if(openAt!==tk)return;if(p)$('din').insertAdjacentHTML('beforebegin',`<div class="shot"><img src="${IMG}w780${p}" alt=""></div>`);const t=await toneOf(p,k);if(openAt===tk)tint($('dlg'),t)});
   $('din').innerHTML=`<div class="pic">${post(name,yr,{plain:1,z:'w500'})}</div><div><h2>${E(name)} <span>${E(yr)}</span></h2>${f?`<p class="stars" style="font-size:24px">${star(f.r)}</p><p class="muted small">${!f.n?'Rated, without a date':f.n===1?'Seen once':'Seen on '+f.n+' days'}</p>`:`<p class="muted" style="margin-top:8px">Not in your diary yet.${w?' On your watchlist since '+E(nice(w.d))+'.':''}</p>${w?.why?`<p style="margin-top:8px">${E(w.why)}</p>`:''}`}${inl.length?`<div class="tags">${inl.map(l=>`<button data-list="${E(l.id)}">${E(l.name)}, #${l.items.findIndex(i=>key(i.f,i.y)===k)+1}</button>`).join('')}</div>`:''}${link?`<p class="small" style="margin-top:14px"><a href="${E(link)}">See it on Letterboxd</a></p>`:''}${TM.key()?`<button class="link small" id="chg">Change poster</button><div class="opts" id="opt"></div>`:''}</div><div class="vs">${(f?.v||[]).map(e=>`<div class="view"><p class="small"><span class="stars">${star(e.r)}</span> <span class="muted">${IMDB(e.w)?'Moved over from IMDb':(e.x?'Rewatched ':'Watched ')+E(nice(e.w))}</span></p>${e.t?`<div class="text">${rich(e.t)}</div>`:''}</div>`).join('')}</div>`;
   if($('chg'))$('chg').onclick=()=>choose(k,name,yr);if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 
 const VIEWS=['home','diary','films','reviews','lists','watchlist','stats'],FIELDS=['d-q','d-y','d-k','f-q','f-r','f-d','f-s','r-q','r-y','r-s','w-q','w-d','w-s'];
 function save(){const o={};FIELDS.forEach(i=>o[i]=$(i).value);try{localStorage.setItem('film-diary-ui',JSON.stringify(o))}catch{}return o}
-function show(v,top){S.v=VIEWS.includes(v)?v:'home';VIEWS.forEach(x=>$(x).hidden=x!==S.v);document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+S.v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});draw[S.v]();if(top)scrollTo(0,0)}
-function fill(){const ys=[...new Set(D.map(e=>e.w.slice(0,4)))].sort().reverse(),ds=a=>[...new Set(a.map(x=>dec(x.y)).filter(Boolean))].sort((a,b)=>b-a).map(d=>[d,d+'s']);
+const over=()=>document.querySelector('.top').classList.toggle('over',S.v==='home'&&scrollY<60);addEventListener('scroll',over,{passive:true});
+const hh=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px'));hh.observe(document.querySelector('.top'));
+const step=n=>{const [y,m]=S.m.split('-').map(Number),d=new Date(y,m-1+n,1);S.m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');S.d=60;draw.diary()};
+$('c-p').onclick=()=>step(-1);$('c-x').onclick=()=>step(1);$('c-mo').onchange=$('c-yr').onchange=()=>{const w=$('c-yr').value+'-'+$('c-mo').value.padStart(2,'0'),now=new Date(),hi=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');S.m=w>hi?hi:w;S.d=60;draw.diary()};
+function show(v,top){S.v=VIEWS.includes(v)?v:'home';VIEWS.forEach(x=>$(x).hidden=x!==S.v);document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+S.v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});draw[S.v]();if(top)scrollTo(0,0);over()}
+function fill(){if(!S.m)S.m=D[0].w.slice(0,7);const ys=[...new Set(D.map(e=>e.w.slice(0,4)))].sort().reverse(),cy=String(new Date().getFullYear());$('c-mo').innerHTML=MON.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');$('c-yr').innerHTML=[...new Set([cy,...ys])].sort().reverse().map(x=>`<option>${E(x)}</option>`).join('');const ds=a=>[...new Set(a.map(x=>dec(x.y)).filter(Boolean))].sort((a,b)=>b-a).map(d=>[d,d+'s']);
   opts('d-y','All years',ys);opts('r-y','All years',[...new Set(D.filter(e=>e.t).map(e=>e.w.slice(0,4)))].sort().reverse());opts('f-r','All ratings',[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(r=>[r,star(r)]));opts('f-d','All decades',ds([...F.values()]));opts('w-d','All decades',ds(wl))}
 function status(s){if(!s)return;const t=new Date(s.checkedAt);if(isNaN(t))return;const d=new Date(),day=x=>x.toDateString(),y=new Date(d);y.setDate(d.getDate()-1);
   const when=(day(t)===day(d)?'today':day(t)===day(y)?'yesterday':t.getDate()+' '+MON[t.getMonth()])+' at '+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   $('sync').textContent=s.ok===false?`The last check, ${when}, could not read Letterboxd. It tries again the next morning.`:`Letterboxd checked ${when}. ${s.added>0?s.added+(s.added===1?' new entry':' new entries')+' added.':'Nothing new.'}`}
 
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-film],[data-list],[data-rate],[data-all]');if(!b)return;
-  if(b.dataset.film)open(b.dataset.film,b.dataset.f,b.dataset.y);
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-film],[data-list],[data-rate],[data-all],[data-month],[data-jump]');if(!b)return;
+  if(b.dataset.month){S.m=b.dataset.month;S.d=60;for(const i of ['d-q','d-y','d-k'])$(i).value='';save();location.hash='diary'}
+  else if('jump' in b.dataset)$('d-w').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  else if(b.dataset.film)open(b.dataset.film,b.dataset.f,b.dataset.y);
   else if(b.dataset.list){L=b.dataset.list;$('dlg').close();if(S.v==='lists')show('lists',1);else location.hash='lists'}
   else if(b.dataset.rate){$('f-r').value=b.dataset.rate;$('f-q').value='';$('f-d').value='';S.f=60;save();location.hash='films'}
   else{b.previousElementSibling.classList.remove('clamp');b.remove()}});
@@ -367,7 +440,7 @@ async function live(){const [a,s]=await Promise.allSettled([fresh('new.json'),fr
 async function boot(){
   try{[base,lists,wl,rated]=await Promise.all(['entries.json','lists.json','watchlist.json','rated.json'].map(fresh))}
   catch{$('wait').textContent='Your diary could not be loaded. Reload the page to try again.';return}
-  merge();fill();let u={};try{u=JSON.parse(localStorage.getItem('film-diary-ui')||'{}')}catch{}
+  tint(document.documentElement,T.last);merge();fill();let u={};try{u=JSON.parse(localStorage.getItem('film-diary-ui')||'{}')}catch{}
   FIELDS.forEach(i=>{if(typeof u[i]==='string'){const o=$(i).value;$(i).value=u[i];if($(i).selectedIndex===-1)$(i).value=o}});
   $('wait').hidden=true;keyUi();show(location.hash.slice(1)||'home');live().catch(()=>{})}
 boot();

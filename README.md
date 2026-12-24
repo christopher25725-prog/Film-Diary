@@ -14,8 +14,8 @@ Installed, it opens in its own window and works offline. It updates itself the n
 
 ## What's in it
 
-- **Home** - the last film I watched, what I watched on this day in earlier years, and a pick from the watchlist
-- **Diary** - every entry by month, first watches and rewatches
+- **Home** - the last film I watched fills the top of the page, and the whole app takes its colours from that picture; my shortest reviews, the year month by month, this day in earlier years, and a pick from the watchlist
+- **Diary** - a big calendar with each film's poster on the day I watched it, month by month back to 2017, plus a search through everything
 - **Films** - all films as posters, by rating, decade or number of viewings
 - **Reviews** - every review in full, searchable
 - **Lists** - my ranked lists with notes
