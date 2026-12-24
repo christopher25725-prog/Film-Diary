@@ -151,6 +151,7 @@ main section{padding-bottom:72px}main section.wrap{padding-top:32px;padding-bott
 button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightness(1.12)}
 .day .lab{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding:18cqi 6cqi 5cqi;background:linear-gradient(0deg,var(--bg) 35%,color-mix(in oklab,var(--bg) 70%,transparent) 70%,transparent);font-size:14px;line-height:1.15;font-weight:700}
 .day .lab .stars{display:block;font-size:clamp(9px,11cqi,16px);letter-spacing:0;margin-top:2px;line-height:1.1}
+.day .lab b{font-stretch:82%;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.day:has(img) .lab b{display:none}.day:has(img) .lab{padding-top:12cqi}
 .day .many{position:absolute;inset:0;border:0;background:var(--bar);color:#fff;font:900 clamp(12px,15cqi,24px)/1 var(--show);padding:0}
 @media(max-width:700px){.nav p{flex:1 0 100%}.nav select{flex:1 1 auto}.day{aspect-ratio:2/3}.cal{gap:4px}.day .lab b{display:none}.day .lab{padding:14cqi 4cqi 5cqi}.cal.wk{font-size:13px}}
 </style>
@@ -442,7 +443,7 @@ async function boot(){
   catch{$('wait').textContent='Your diary could not be loaded. Reload the page to try again.';return}
   tint(document.documentElement,T.last);merge();fill();let u={};try{u=JSON.parse(localStorage.getItem('film-diary-ui')||'{}')}catch{}
   FIELDS.forEach(i=>{if(typeof u[i]==='string'){const o=$(i).value;$(i).value=u[i];if($(i).selectedIndex===-1)$(i).value=o}});
-  $('wait').hidden=true;keyUi();show(location.hash.slice(1)||'home');live().catch(()=>{})}
+  $('wait').hidden=true;keyUi();heroPic(D[0]);show(location.hash.slice(1)||'home');live().catch(()=>{})}
 boot();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.length)live().catch(()=>{})});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
