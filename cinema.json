@@ -1,0 +1,329 @@
+{
+ "updated": "2026-12-24",
+ "films": [
+  {
+   "f": "Dune: Part Three",
+   "y": "2026",
+   "d": "",
+   "v": "go",
+   "why": "You gave both earlier parts four stars and it is not in your diary yet. If any film deserves the big screen this winter, it is this one.",
+   "b": [
+    [
+     "Dune",
+     "2021"
+    ],
+    [
+     "Dune: Part Two",
+     "2024"
+    ]
+   ],
+   "till": "2027-02-07"
+  },
+  {
+   "f": "Werwulf",
+   "y": "2026",
+   "d": "2027-01-07",
+   "v": "go",
+   "why": "You have complained for years that nobody makes a good werewolf film. Now Robert Eggers has. First reactions call it bleak, brutal and his darkest. It is on your watchlist already.",
+   "b": [
+    [
+     "The Witch",
+     "2015"
+    ],
+    [
+     "The Northman",
+     "2022"
+    ],
+    [
+     "Werewolves",
+     "2024"
+    ]
+   ]
+  },
+  {
+   "f": "Witch on the Holy Night",
+   "y": "2026",
+   "d": "2027-01-26",
+   "v": "go",
+   "why": "Made by ufotable, the studio you put miles above all others, from the same writer as The Garden of Sinners. Anime films often run for only a few days, so book early.",
+   "b": [
+    [
+     "The Garden of Sinners: Overlooking View",
+     "2007"
+    ],
+    [
+     "Chainsaw Man – The Movie: Reze Arc",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "f": "Remain",
+   "y": "2027",
+   "d": "2027-02-04",
+   "v": "maybe",
+   "why": "No Shyamalan film in your diary has more than three and a half stars. But it stars Jake Gyllenhaal, and he has rarely let you down.",
+   "b": [
+    [
+     "Split",
+     "2016"
+    ],
+    [
+     "Signs",
+     "2002"
+    ],
+    [
+     "End of Watch",
+     "2012"
+    ]
+   ],
+   "de": "Remain – Was von uns bleibt"
+  },
+  {
+   "f": "Wicker",
+   "y": "2026",
+   "d": "2027-02-11",
+   "v": "maybe",
+   "why": "A fisherwoman orders a husband woven from wicker. Odd enough to be your next Howard the Duck, or an art film that bores you.",
+   "b": [
+    [
+     "The Lobster",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "f": "Narnia: The Magician’s Nephew",
+   "y": "2027",
+   "d": "2027-02-11",
+   "v": "wait",
+   "why": "The first Narnia film mostly made you want to rewatch The Lord of the Rings, and the second got two stars.",
+   "b": [
+    [
+     "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+     "2005"
+    ],
+    [
+     "The Chronicles of Narnia: Prince Caspian",
+     "2008"
+    ]
+   ],
+   "de": "Das Wunder von Narnia"
+  },
+  {
+   "f": "The Thomas Crown Affair",
+   "y": "2027",
+   "d": "2027-03-04",
+   "v": "maybe",
+   "why": "A glossy heist romance with Michael B. Jordan, whom you like. A remake, so the question is whether it has a reason to exist.",
+   "b": [
+    [
+     "Creed III",
+     "2023"
+    ],
+    [
+     "Sinners",
+     "2025"
+    ]
+   ],
+   "soft": 1
+  },
+  {
+   "f": "The Exorcist: Martyrs",
+   "y": "2027",
+   "d": "2027-03-11",
+   "v": "maybe",
+   "why": "Mike Flanagan directs, and with him you swing: four stars for Doctor Sleep, but two and a half for Hush and one and a half for Gerald’s Game.",
+   "b": [
+    [
+     "Doctor Sleep",
+     "2019"
+    ],
+    [
+     "Hush",
+     "2016"
+    ],
+    [
+     "Gerald's Game",
+     "2017"
+    ]
+   ],
+   "de": "Der Exorzist: Märtyrer"
+  },
+  {
+   "f": "Sonic the Hedgehog 4",
+   "y": "2027",
+   "d": "2027-03-18",
+   "v": "wait",
+   "why": "You had a good time with the first two and gave both three stars. That is a sofa evening, not a cinema ticket.",
+   "b": [
+    [
+     "Sonic the Hedgehog",
+     "2020"
+    ],
+    [
+     "Sonic the Hedgehog 2",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "Godzilla x Kong: Supernova",
+   "y": "2027",
+   "d": "2027-03-25",
+   "v": "wait",
+   "why": "Godzilla vs. Kong got one and a half stars, because Godzilla looked like a toy. Watch Godzilla Minus One on Netflix first.",
+   "b": [
+    [
+     "Godzilla vs. Kong",
+     "2021"
+    ],
+    [
+     "Kong: Skull Island",
+     "2017"
+    ]
+   ]
+  },
+  {
+   "f": "Panic Carefully",
+   "y": "2027",
+   "d": "2027-04-08",
+   "v": "go",
+   "why": "A paranoid conspiracy thriller by Sam Esmail, whose Leave the World Behind is on your watchlist. Exactly the genre you keep calling dead.",
+   "b": [
+    [
+     "JFK",
+     "1991"
+    ],
+    [
+     "Enemy of the State",
+     "1998"
+    ]
+   ],
+   "soft": 1
+  },
+  {
+   "f": "Spaceballs: The New One",
+   "y": "2027",
+   "d": "2027-04-22",
+   "v": "maybe",
+   "why": "Spaceballs is what you compare good silly comedies to, but it dropped to three stars on your rewatch. And Manitou’s Canoe showed how late sequels go.",
+   "b": [
+    [
+     "Spaceballs",
+     "1987"
+    ],
+    [
+     "Manitou's Canoe",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "f": "Star Wars: Starfighter",
+   "y": "2027",
+   "d": "2027-05-26",
+   "v": "maybe",
+   "why": "A film that stands on its own, with Ryan Gosling. The only other time Star Wars did that well, you gave it four and a half.",
+   "b": [
+    [
+     "Rogue One: A Star Wars Story",
+     "2016"
+    ],
+    [
+     "Crazy, Stupid, Love.",
+     "2011"
+    ]
+   ]
+  },
+  {
+   "f": "Skeletons",
+   "y": "2027",
+   "d": "2027-06-03",
+   "v": "go",
+   "why": "A boy finds out what his mother really is. By JT Mollner, who wrote The Long Walk and directed Strange Darling, which is on your watchlist.",
+   "b": [
+    [
+     "The Long Walk",
+     "2025"
+    ]
+   ],
+   "soft": 1
+  },
+  {
+   "f": "Possession",
+   "y": "2027",
+   "d": "2027-06-10",
+   "v": "maybe",
+   "why": "A remake of a film that is on your watchlist. See the 1981 original first, then decide.",
+   "b": [
+    [
+     "The Devils",
+     "1971"
+    ]
+   ],
+   "soft": 1
+  },
+  {
+   "f": "Spider-Man: Beyond the Spider-Verse",
+   "y": "2027",
+   "d": "2027-06-17",
+   "v": "maybe",
+   "why": "You gave the first one only three stars, but Brand New Day is your best Spider-Man so far. See Across the Spider-Verse before this.",
+   "b": [
+    [
+     "Spider-Man: Into the Spider-Verse",
+     "2018"
+    ],
+    [
+     "Spider-Man: Brand New Day",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "f": "Man of Tomorrow",
+   "y": "2027",
+   "d": "2027-07-08",
+   "v": "maybe",
+   "why": "Superman was a three for you, but you loved Nicholas Hoult as Lex Luthor, and he is back.",
+   "b": [
+    [
+     "Superman",
+     "2025"
+    ],
+    [
+     "The Suicide Squad",
+     "2021"
+    ]
+   ]
+  },
+  {
+   "f": "Avengers: Secret Wars",
+   "y": "2027",
+   "d": "2027-12-15",
+   "v": "wait",
+   "why": "You liked half of Doomsday. Wait for the reviews of the other half.",
+   "b": [
+    [
+     "Avengers: Doomsday",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "f": "The Lord of the Rings: The Hunt for Gollum",
+   "y": "2027",
+   "d": "2027-12-16",
+   "v": "go",
+   "why": "Three five-star films, watched again this spring. You also called Rings of Power soulless, so go in with low hopes. That works best for you anyway.",
+   "b": [
+    [
+     "The Lord of the Rings: The Return of the King",
+     "2003"
+    ]
+   ],
+   "de": "Der Herr der Ringe: Die Jagd nach Gollum"
+  }
+ ]
+}

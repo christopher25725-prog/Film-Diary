@@ -1,0 +1,187 @@
+{
+ "written": "2026-12-24",
+ "reviews": 0,
+ "lead": [
+  "You forgive almost anything except boredom.",
+  "I went through the reviews you have written since 2023, next to your ratings. A silly film, a cheap film or a film with a hole in the plot can still get a good score from you. A dull one cannot. On Jurassic Domination you put it yourself: “boring bad. That’s the worst kind of bad.”"
+ ],
+ "found": [
+  {
+   "h": "Low hopes are your best friend",
+   "p": "When you write that a film was better than you expected, it averages {surprise} stars. When you write about disappointment or high expectations, it averages {hyped}. This year Nuremberg, Palestine 36, The Invite and Paprika all got four stars with a line like “way better than I expected”. Sinners, Furiosa and Backrooms had your hopes up and paid for it. Trailers may be costing you stars.",
+   "b": [
+    [
+     "Nuremberg",
+     "2025"
+    ],
+    [
+     "The Invite",
+     "2026"
+    ],
+    [
+     "Sinners",
+     "2025"
+    ],
+    [
+     "Furiosa: A Mad Max Saga",
+     "2024"
+    ]
+   ]
+  },
+  {
+   "h": "“Not my kind of film” means nothing",
+   "p": "You wrote that you are not a fan, or not the target audience, in {notmine_n} reviews. Those films average {notmine}, and all your reviewed films average {all}. Your warning does not predict the score. Top Gun: Maverick, The Wrestler, Calle Malaga and The Sheep Detectives were all supposed to be wrong for you. The one warning you should trust is about German films: they average {german}.",
+   "b": [
+    [
+     "Top Gun: Maverick",
+     "2022"
+    ],
+    [
+     "The Wrestler",
+     "2008"
+    ],
+    [
+     "Calle Malaga",
+     "2025"
+    ],
+    [
+     "The Sheep Detectives",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "h": "You want a character drama in a costume",
+   "p": "The costume can be boxing, space war or a haunted farm. What you praise underneath is people: the teen drama inside Starship Troopers, the charming idiot in Marty Supreme, the friendship in End of Watch, the family that comes together in Badlands. And when you take stars away from a good film, it is often because it had too many people and gave each too little, as with Palestine 36.",
+   "b": [
+    [
+     "Starship Troopers",
+     "1997"
+    ],
+    [
+     "Marty Supreme",
+     "2025"
+    ],
+    [
+     "End of Watch",
+     "2012"
+    ],
+    [
+     "Pearl",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "h": "Talk in a tight space works on you",
+   "p": "Reviews where you mention dialogue or a single location average {room}, well above your usual. 12 Angry Men is one of only eight films with five stars. Rope, The Invite and Blue Moon follow the same recipe. You rarely go looking for this kind of film, and you should.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ],
+    [
+     "Rope",
+     "1948"
+    ],
+    [
+     "The Invite",
+     "2026"
+    ],
+    [
+     "Blue Moon",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "h": "You follow series, and you punish laziness",
+   "p": "You will watch every part of anything. A sequel that tries something new gets your best scores: Army of Darkness, Terminator 2, Creep 2, Predator: Badlands. One that sells you your own memories gets your harshest words, and “soulless” is the one that keeps coming back. Scream went from four and a half stars to one and a half.",
+   "b": [
+    [
+     "Army of Darkness",
+     "1992"
+    ],
+    [
+     "Terminator 2: Judgment Day",
+     "1991"
+    ],
+    [
+     "Scream",
+     "1996"
+    ],
+    [
+     "Scream 7",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "h": "Nostalgia sells you the ticket, not the stars",
+   "p": "You mention your childhood or nostalgia in {nostalgia_n} reviews, and those films average {nostalgia}, about the same as everything else. Films you describe as very 90s or very 2000s even do slightly worse, at {aesthetic}. You love the look. You still notice when that is all there is.",
+   "b": [
+    [
+     "Underworld",
+     "2003"
+    ],
+    [
+     "Digimon Adventure",
+     "1999"
+    ],
+    [
+     "Jingle All the Way",
+     "1996"
+    ]
+   ]
+  }
+ ],
+ "scale": [
+  [
+   "5",
+   "Perfect, or part of your life. Only eight films."
+  ],
+  [
+   "4",
+   "You are happy to call it great, even a “very weak 8/10”."
+  ],
+  [
+   "3",
+   "Decent. Your most common verdict, and often said with a shrug."
+  ],
+  [
+   "1",
+   "No redeeming qualities, or hardly any."
+  ],
+  [
+   "½",
+   "It made you angry. You say so yourself: it “pissed me off on a personal level”."
+  ]
+ ],
+ "second": [
+  [
+   "Inglourious Basterds",
+   "2009",
+   "Two stars from your IMDb days. It is built out of long, tense conversations, and you now know you love those."
+  ],
+  [
+   "Moneyball",
+   "2011",
+   "Two and a half in 2017. A sports film that is really a character drama is what you ask for today."
+  ],
+  [
+   "Children of Men",
+   "2006",
+   "Three stars in 2017. Few films of its decade have more of the atmosphere you praise elsewhere."
+  ],
+  [
+   "Oldboy",
+   "2003",
+   "Two and a half from your IMDb days. Since then you have liked Parasite and Train to Busan a lot more."
+  ],
+  [
+   "Unbreakable",
+   "2000",
+   "Two and a half in 2017. A quiet superhero film might land better now that most Marvel films bore you."
+  ]
+ ]
+}

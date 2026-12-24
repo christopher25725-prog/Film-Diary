@@ -15,6 +15,9 @@ Installed, it opens in its own window and works offline. It updates itself the n
 ## What's in it
 
 - **Home** - the last film I watched fills the top of the page, and the whole app takes its colours from that picture; my shortest reviews, the year month by month, this day in earlier years, and a pick from the watchlist
+- **Discover** - films I haven't logged, picked from my ratings and reviews, that I can stream in Germany on Netflix, HBO Max, Disney+ or Prime Video; plus my watchlist checked against those services
+- **Cinema** - what's coming to German cinemas and whether it's worth the ticket for me
+- **Analysis** - what my reviews say about my taste, what moves my stars, and my directors, actors and genres
 - **Diary** - a big calendar with each film's poster on the day I watched it, month by month back to 2017, plus a search through everything
 - **Films** - all films as posters, by rating, decade or number of viewings
 - **Reviews** - every review in full, searchable
@@ -27,6 +30,7 @@ Installed, it opens in its own window and works offline. It updates itself the n
 
 - `entries.json`, `rated.json`, `lists.json` and `watchlist.json` come from my Letterboxd export of 24 December 2026.
 - `new.json` holds what I've logged since; it's checked against my public Letterboxd diary once a day. `sync.json` says when.
-- The app has no accounts and sends nothing anywhere, except film titles to TMDB to find posters. The TMDB key is never in this repo.
+- `picks.json`, `cinema.json` and `analysis.json` are written by Claude from my diary. Streaming availability comes from JustWatch through TMDB.
+- The app has no accounts and sends nothing anywhere, except film titles to TMDB, to find posters, streaming services, cast and dates. The TMDB key is never in this repo.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.

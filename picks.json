@@ -1,0 +1,961 @@
+{
+ "updated": "2026-12-24",
+ "groups": [
+  {
+   "id": "top",
+   "name": "Start with these"
+  },
+  {
+   "id": "thriller",
+   "name": "The grim thriller you keep missing"
+  },
+  {
+   "id": "horror",
+   "name": "Horror with an idea"
+  },
+  {
+   "id": "rooms",
+   "name": "Small rooms, long conversations"
+  },
+  {
+   "id": "worlds",
+   "name": "Other worlds, other centuries"
+  },
+  {
+   "id": "anim",
+   "name": "Animation"
+  },
+  {
+   "id": "fun",
+   "name": "Fun, nothing to prove"
+  },
+  {
+   "id": "lane",
+   "name": "Not your usual, probably a hit"
+  }
+ ],
+ "picks": [
+  {
+   "f": "Ready or Not: Here I Come",
+   "y": "2026",
+   "on": "d",
+   "g": "top",
+   "why": "The sequel to the film you call your most rewatched of recent years. More families, more hunting, and the same mean sense of fun.",
+   "b": [
+    [
+     "Ready or Not",
+     "2019"
+    ]
+   ]
+  },
+  {
+   "f": "Wind River",
+   "y": "2017",
+   "on": "hp",
+   "g": "top",
+   "why": "You keep saying nothing good and grimy came out after Prisoners. This did, four years later: a murder on a snowbound reservation, few words, real weight.",
+   "b": [
+    [
+     "Prisoners",
+     "2013"
+    ],
+    [
+     "Sicario",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "f": "Weapons",
+   "y": "2025",
+   "on": "h",
+   "g": "top",
+   "why": "A whole class of children vanishes one night. Small-town mystery, your favourite setting, from the director of Barbarian.",
+   "b": [
+    [
+     "Barbarian",
+     "2022"
+    ],
+    [
+     "Get Out",
+     "2017"
+    ]
+   ]
+  },
+  {
+   "f": "A Few Good Men",
+   "y": "1992",
+   "on": "h",
+   "g": "top",
+   "why": "People in rooms, arguing, until someone breaks. The closest thing on your services to what you loved about 12 Angry Men.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ]
+   ]
+  },
+  {
+   "f": "Godzilla Minus One",
+   "y": "2023",
+   "on": "n",
+   "g": "top",
+   "why": "You like giant monsters, but none of the American Godzillas got past three stars. Here the people matter as much as the monster. Already on your watchlist.",
+   "b": [
+    [
+     "Godzilla",
+     "2014"
+    ],
+    [
+     "Godzilla vs. Kong",
+     "2021"
+    ]
+   ]
+  },
+  {
+   "f": "Heat",
+   "y": "1995",
+   "on": "p",
+   "g": "thriller",
+   "why": "The great 90s crime film: a thief and a cop who understand each other better than anyone at home does.",
+   "b": [
+    [
+     "The Departed",
+     "2006"
+    ],
+    [
+     "Strange Days",
+     "1995"
+    ]
+   ]
+  },
+  {
+   "f": "Dead of Winter",
+   "y": "2025",
+   "on": "h",
+   "g": "thriller",
+   "why": "A widow at a frozen lake stumbles on a kidnapping. Emma Thompson in a lean, cold thriller.",
+   "b": [
+    [
+     "Prisoners",
+     "2013"
+    ]
+   ]
+  },
+  {
+   "f": "No Other Choice",
+   "y": "2025",
+   "on": "h",
+   "g": "thriller",
+   "why": "A laid-off man starts removing the other applicants. Park Chan-wook, black comedy, and you were on board with Falling Down.",
+   "b": [
+    [
+     "Falling Down",
+     "1993"
+    ],
+    [
+     "Oldboy",
+     "2003"
+    ]
+   ]
+  },
+  {
+   "f": "Crime 101",
+   "y": "2026",
+   "on": "p",
+   "g": "thriller",
+   "why": "A careful jewel thief along the Californian coast and the detective who sees the pattern. Made for people who miss 90s thrillers.",
+   "b": [
+    [
+     "Drive",
+     "2011"
+    ]
+   ]
+  },
+  {
+   "f": "Devil in a Blue Dress",
+   "y": "1995",
+   "on": "n",
+   "g": "thriller",
+   "why": "A 90s neo-noir hardly anyone mentions: Denzel Washington as an accidental detective in 1948 Los Angeles.",
+   "b": [
+    [
+     "Cape Fear",
+     "1991"
+    ]
+   ]
+  },
+  {
+   "f": "Minority Report",
+   "y": "2002",
+   "on": "d",
+   "g": "thriller",
+   "why": "Early 2000s, a chase, a good idea about knowing the future. It should sit right next to Looper for you.",
+   "b": [
+    [
+     "Looper",
+     "2012"
+    ]
+   ]
+  },
+  {
+   "f": "Memories of Murder",
+   "y": "2003",
+   "on": "",
+   "g": "thriller",
+   "why": "The rural murder case behind half of the grim thrillers you like. Parasite director, better film.",
+   "b": [
+    [
+     "Parasite",
+     "2019"
+    ],
+    [
+     "Se7en",
+     "1995"
+    ]
+   ]
+  },
+  {
+   "f": "Primal Fear",
+   "y": "1996",
+   "on": "",
+   "g": "thriller",
+   "why": "A 90s courtroom thriller built around one performance. Go in without reading anything.",
+   "b": [
+    [
+     "Cape Fear",
+     "1991"
+    ],
+    [
+     "The Usual Suspects",
+     "1995"
+    ]
+   ]
+  },
+  {
+   "f": "The Chaser",
+   "y": "2008",
+   "on": "",
+   "g": "thriller",
+   "why": "On your watchlist. Korean, relentless, and not the gore show that put you off Project Wolf Hunting.",
+   "b": [
+    [
+     "Prisoners",
+     "2013"
+    ]
+   ]
+  },
+  {
+   "f": "It Follows",
+   "y": "2014",
+   "on": "h",
+   "g": "horror",
+   "why": "One simple rule and dread that never lets go. Suburban, timeless, with a great synth score.",
+   "b": [
+    [
+     "Get Out",
+     "2017"
+    ],
+    [
+     "The Witch",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "f": "Krampus",
+   "y": "2015",
+   "on": "n",
+   "g": "horror",
+   "why": "A Christmas creature feature with practical monsters and proper gremlin energy.",
+   "b": [
+    [
+     "Gremlins",
+     "1984"
+    ]
+   ]
+  },
+  {
+   "f": "When Evil Lurks",
+   "y": "2023",
+   "on": "n",
+   "g": "horror",
+   "why": "Possession spreading through the Argentine countryside like a disease. Harsh in places, but it runs on its rules and not on gore.",
+   "b": [
+    [
+     "Barbarian",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "Longlegs",
+   "y": "2024",
+   "on": "n",
+   "g": "horror",
+   "why": "On your watchlist. The atmosphere of a 90s serial killer film with something occult under the floor.",
+   "b": [
+    [
+     "Se7en",
+     "1995"
+    ],
+    [
+     "Pearl",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "Companion",
+   "y": "2025",
+   "on": "n",
+   "g": "horror",
+   "why": "On your watchlist. A weekend house, a couple, and a turn that arrives early and keeps paying off.",
+   "b": [
+    [
+     "Ready or Not",
+     "2019"
+    ],
+    [
+     "Fresh",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "They Will Kill You",
+   "y": "2026",
+   "on": "h",
+   "g": "horror",
+   "why": "A housekeeper starts work in a tower block full of devil worshippers. Basically Ready or Not with more floors.",
+   "b": [
+    [
+     "Ready or Not",
+     "2019"
+    ]
+   ]
+  },
+  {
+   "f": "The Endless",
+   "y": "2017",
+   "on": "p",
+   "g": "horror",
+   "why": "Two brothers go back to the cult they escaped. Cheap, clever, and it uses time in a way 57 Seconds never managed.",
+   "b": [
+    [
+     "The Wicker Man",
+     "1973"
+    ],
+    [
+     "Looper",
+     "2012"
+    ]
+   ]
+  },
+  {
+   "f": "Under the Shadow",
+   "y": "2016",
+   "on": "n",
+   "g": "horror",
+   "why": "A mother and daughter in one Tehran flat during the war, and something else is in the building.",
+   "b": [
+    [
+     "The Witch",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "f": "Overlord",
+   "y": "2018",
+   "on": "d",
+   "g": "horror",
+   "why": "A war film that turns into a mad-scientist film halfway through. It plays both parts straight.",
+   "b": [
+    [
+     "Starship Troopers",
+     "1997"
+    ]
+   ]
+  },
+  {
+   "f": "Evil Dead",
+   "y": "2013",
+   "on": "h",
+   "g": "horror",
+   "why": "On your watchlist. No comedy this time, so expect the first film and not Army of Darkness.",
+   "b": [
+    [
+     "The Evil Dead",
+     "1981"
+    ],
+    [
+     "Army of Darkness",
+     "1992"
+    ]
+   ]
+  },
+  {
+   "f": "Nosferatu",
+   "y": "2024",
+   "on": "",
+   "g": "horror",
+   "why": "On your watchlist, and good preparation for Werwulf: same director, same cast, same mud.",
+   "b": [
+    [
+     "The Northman",
+     "2022"
+    ],
+    [
+     "The Witch",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "f": "Oddity",
+   "y": "2024",
+   "on": "",
+   "g": "horror",
+   "why": "On your watchlist. A blind medium, a wooden man at a table, one remote house.",
+   "b": [
+    [
+     "Creep 2",
+     "2017"
+    ]
+   ]
+  },
+  {
+   "f": "The Thing",
+   "y": "1982",
+   "on": "",
+   "g": "horror",
+   "why": "I cannot find it in your diary. If that is right, close the app and watch it.",
+   "b": [
+    [
+     "The Faculty",
+     "1998"
+    ],
+    [
+     "Alien",
+     "1979"
+    ]
+   ]
+  },
+  {
+   "f": "Hallow Road",
+   "y": "2025",
+   "on": "p",
+   "g": "rooms",
+   "why": "Two parents, one car, one phone call at night. Nearly the whole film is their faces and a voice.",
+   "b": [
+    [
+     "The Guilty",
+     "2018"
+    ],
+    [
+     "12 Angry Men",
+     "1957"
+    ]
+   ]
+  },
+  {
+   "f": "Black Bag",
+   "y": "2025",
+   "on": "p",
+   "g": "rooms",
+   "why": "Spies at a dinner table, trying to catch each other lying. Ninety minutes, and Pierce Brosnan is in it.",
+   "b": [
+    [
+     "GoldenEye",
+     "1995"
+    ],
+    [
+     "The Invite",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "f": "Anatomy of a Fall",
+   "y": "2023",
+   "on": "n",
+   "g": "rooms",
+   "why": "A courtroom takes a marriage apart. Sandra Hüller again, in a far better film than Rose.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ],
+    [
+     "Rose",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "f": "Locked",
+   "y": "2025",
+   "on": "p",
+   "g": "rooms",
+   "why": "On your watchlist. A car thief trapped in a car, Anthony Hopkins on the phone. A small film with a good hook.",
+   "b": [
+    [
+     "The Guilty",
+     "2018"
+    ]
+   ]
+  },
+  {
+   "f": "Conclave",
+   "y": "2024",
+   "on": "",
+   "g": "rooms",
+   "why": "Cardinals locked in to choose a pope. The church thriller that Manipulation wanted to be.",
+   "b": [
+    [
+     "Manipulation",
+     "2026"
+    ],
+    [
+     "12 Angry Men",
+     "1957"
+    ]
+   ]
+  },
+  {
+   "f": "Glengarry Glen Ross",
+   "y": "1992",
+   "on": "",
+   "g": "rooms",
+   "why": "Desperate salesmen in one office, tearing strips off each other. All dialogue.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ]
+   ]
+  },
+  {
+   "f": "The Name of the Rose",
+   "y": "1986",
+   "on": "h",
+   "g": "worlds",
+   "why": "Murders in a medieval abbey, with Sean Connery as the monk who thinks. After The Devils this is the natural next stop.",
+   "b": [
+    [
+     "The Devils",
+     "1971"
+    ],
+    [
+     "The Last Duel",
+     "2021"
+    ]
+   ]
+  },
+  {
+   "f": "The Death of Robin Hood",
+   "y": "2026",
+   "on": "h",
+   "g": "worlds",
+   "why": "Hugh Jackman as an old, guilty Robin Hood. You asked for more dark medieval films, and this is one.",
+   "b": [
+    [
+     "The Last Duel",
+     "2021"
+    ],
+    [
+     "The Northman",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "Annihilation",
+   "y": "2018",
+   "on": "d",
+   "g": "worlds",
+   "why": "Five women walk into a zone where nature has started copying itself. From the director of Ex Machina.",
+   "b": [
+    [
+     "Ex Machina",
+     "2015"
+    ]
+   ]
+  },
+  {
+   "f": "Sunshine",
+   "y": "2007",
+   "on": "d",
+   "g": "worlds",
+   "why": "On your watchlist. A tired crew flies a bomb into the dying sun. Expect a sharp turn in the last act.",
+   "b": [
+    [
+     "Project Hail Mary",
+     "2026"
+    ],
+    [
+     "Moon",
+     "2009"
+    ]
+   ]
+  },
+  {
+   "f": "Invasion of the Body Snatchers",
+   "y": "1978",
+   "on": "p",
+   "g": "worlds",
+   "why": "You have the 1956 version on your watchlist. This is the better one, and the one The Faculty borrowed from.",
+   "b": [
+    [
+     "The Faculty",
+     "1998"
+    ]
+   ]
+  },
+  {
+   "f": "Constantine",
+   "y": "2005",
+   "on": "h",
+   "g": "worlds",
+   "why": "Demons, chain-smoking and very 2005. If Underworld is a weak spot, this will be one too.",
+   "b": [
+    [
+     "Underworld",
+     "2003"
+    ]
+   ]
+  },
+  {
+   "f": "Civil War",
+   "y": "2024",
+   "on": "nh",
+   "g": "worlds",
+   "why": "War reporters cross an America that is falling apart. You praised the sound in Marty Supreme, and here it does half the work.",
+   "b": [
+    [
+     "Marty Supreme",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "f": "The Green Knight",
+   "y": "2021",
+   "on": "",
+   "g": "worlds",
+   "why": "Slow and strange, but few films look like it. Pick a night when you are awake.",
+   "b": [
+    [
+     "The Northman",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "Upgrade",
+   "y": "2018",
+   "on": "",
+   "g": "worlds",
+   "why": "On your watchlist. A cheap, nasty cyberpunk revenge film with fight scenes you have not seen before.",
+   "b": [
+    [
+     "RoboCop",
+     "1987"
+    ]
+   ]
+  },
+  {
+   "f": "Dark City",
+   "y": "1998",
+   "on": "",
+   "g": "worlds",
+   "why": "Noir, amnesia and a city that rearranges itself at midnight. The missing link between The Crow and Strange Days.",
+   "b": [
+    [
+     "Strange Days",
+     "1995"
+    ],
+    [
+     "The Crow",
+     "1994"
+    ]
+   ]
+  },
+  {
+   "f": "Ray Gunn",
+   "y": "2026",
+   "on": "n",
+   "g": "anim",
+   "why": "A private eye in a 1930s idea of the future, from the director of The Incredibles.",
+   "b": [
+    [
+     "The Incredibles",
+     "2004"
+    ]
+   ]
+  },
+  {
+   "f": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+   "y": "2025",
+   "on": "d",
+   "g": "anim",
+   "why": "You called ufotable miles above every other studio, and this is them at full power. It starts in the middle of the story, so only if you know the series.",
+   "b": [
+    [
+     "The Garden of Sinners: Overlooking View",
+     "2007"
+    ],
+    [
+     "Chainsaw Man – The Movie: Reze Arc",
+     "2025"
+    ]
+   ]
+  },
+  {
+   "f": "Millennium Actress",
+   "y": "2001",
+   "on": "",
+   "g": "anim",
+   "why": "You saw Perfect Blue and Paprika this year and gave both four stars. This is the one in between, and the warmest.",
+   "b": [
+    [
+     "Perfect Blue",
+     "1997"
+    ],
+    [
+     "Paprika",
+     "2006"
+    ]
+   ]
+  },
+  {
+   "f": "Tokyo Godfathers",
+   "y": "2003",
+   "on": "",
+   "g": "anim",
+   "why": "Satoshi Kon again: three homeless people find a baby at Christmas. Found family, which gets you every time.",
+   "b": [
+    [
+     "Perfect Blue",
+     "1997"
+    ],
+    [
+     "Digimon Adventure",
+     "1999"
+    ]
+   ]
+  },
+  {
+   "f": "Ghost in the Shell",
+   "y": "1995",
+   "on": "",
+   "g": "anim",
+   "why": "Your diary only has the 2017 remake. That has to be fixed.",
+   "b": [
+    [
+     "Ghost in the Shell",
+     "2017"
+    ],
+    [
+     "Redline",
+     "2009"
+    ]
+   ]
+  },
+  {
+   "f": "Akira",
+   "y": "1988",
+   "on": "",
+   "g": "anim",
+   "why": "Motorbikes, psychic teenagers and hand-drawn everything. The other end of the line that leads to Redline.",
+   "b": [
+    [
+     "Redline",
+     "2009"
+    ]
+   ]
+  },
+  {
+   "f": "Mars Express",
+   "y": "2023",
+   "on": "",
+   "g": "anim",
+   "why": "On your watchlist. A French detective story on Mars that trusts you to keep up.",
+   "b": [
+    [
+     "Blade Runner 2049",
+     "2017"
+    ]
+   ]
+  },
+  {
+   "f": "Send Help",
+   "y": "2026",
+   "on": "d",
+   "g": "fun",
+   "why": "Sam Raimi strands an employee and her awful boss on an island. Mean and silly, by the man who made Army of Darkness.",
+   "b": [
+    [
+     "Army of Darkness",
+     "1992"
+    ]
+   ]
+  },
+  {
+   "f": "Hot Fuzz",
+   "y": "2007",
+   "on": "n",
+   "g": "fun",
+   "why": "A supercop in a village that is far too peaceful. It is a small-town mystery and a buddy cop film at once.",
+   "b": [
+    [
+     "End of Watch",
+     "2012"
+    ],
+    [
+     "Shaun of the Dead",
+     "2004"
+    ]
+   ]
+  },
+  {
+   "f": "Normal",
+   "y": "2026",
+   "on": "h",
+   "g": "fun",
+   "why": "Bob Odenkirk as a stand-in sheriff in a town that hides something. Small, violent and dry.",
+   "b": [
+    [
+     "The Nice Guys",
+     "2016"
+    ]
+   ]
+  },
+  {
+   "f": "Nobody",
+   "y": "2021",
+   "on": "np",
+   "g": "fun",
+   "why": "A bored family man turns out to have a past. Ninety minutes, great bus fight, no ambitions beyond that.",
+   "b": [
+    [
+     "The Suicide Squad",
+     "2021"
+    ]
+   ]
+  },
+  {
+   "f": "Hard Boiled",
+   "y": "1992",
+   "on": "h",
+   "g": "fun",
+   "why": "On your watchlist. The last half hour is a gunfight through a hospital, and it still has no equal.",
+   "b": [
+    [
+     "RoboCop",
+     "1987"
+    ]
+   ]
+  },
+  {
+   "f": "Death of a Unicorn",
+   "y": "2025",
+   "on": "p",
+   "g": "fun",
+   "why": "On your watchlist. Rich people, a dead unicorn, angry relatives. Do not expect more than fun.",
+   "b": [
+    [
+     "The Menu",
+     "2022"
+    ]
+   ]
+  },
+  {
+   "f": "Palm Springs",
+   "y": "2020",
+   "on": "",
+   "g": "fun",
+   "why": "A time loop with a second person in it. You said even mediocre Groundhog Day films are a good time, and this one is not mediocre.",
+   "b": [
+    [
+     "Edge of Tomorrow",
+     "2014"
+    ]
+   ]
+  },
+  {
+   "f": "Rental Family",
+   "y": "2025",
+   "on": "d",
+   "g": "lane",
+   "why": "Brendan Fraser plays stand-in relatives for strangers in Tokyo. Wholesome in the way I Swear was.",
+   "b": [
+    [
+     "I Swear",
+     "2025"
+    ],
+    [
+     "Tampopo",
+     "1985"
+    ]
+   ]
+  },
+  {
+   "f": "Monster",
+   "y": "2023",
+   "on": "p",
+   "g": "lane",
+   "why": "A school incident told three times, each time from someone else. The last part is worth everything before it.",
+   "b": [
+    [
+     "Past Lives",
+     "2023"
+    ]
+   ]
+  },
+  {
+   "f": "The Bikeriders",
+   "y": "2023",
+   "on": "p",
+   "g": "lane",
+   "why": "On your watchlist. Less plot than you would like, but all character and atmosphere.",
+   "b": [
+    [
+     "End of Watch",
+     "2012"
+    ]
+   ]
+  },
+  {
+   "f": "A Monster Calls",
+   "y": "2016",
+   "on": "n",
+   "g": "lane",
+   "why": "A boy, a tree and a truth he cannot say. Looks like a children’s film and is not one.",
+   "b": [
+    [
+     "Watership Down",
+     "1978"
+    ]
+   ]
+  },
+  {
+   "f": "Challengers",
+   "y": "2024",
+   "on": "",
+   "g": "lane",
+   "why": "Tennis as a weapon between three people. You said sports films are the best setup for character drama.",
+   "b": [
+    [
+     "Marty Supreme",
+     "2025"
+    ],
+    [
+     "Warrior",
+     "2011"
+    ]
+   ]
+  }
+ ]
+}
