@@ -116,7 +116,7 @@ main section.wrap>h2,#l-all>h2,#l-t{font-size:clamp(46px,8vw,96px);line-height:.
 .line:hover h3{color:var(--accent)}
 .sync{display:flex;gap:10px;align-items:center;padding:26px 0 0;font-size:14px;color:var(--muted)}
 .sync::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
-.ask{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 16px;margin-top:16px;font-size:15px}.ask .link{padding:8px 0 8px 6px}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 16px;margin-top:16px;font-size:15px}
 .mon u{background:var(--bar)}.mon .on u{background:var(--accent)}
 @media(max-width:860px){.lines{grid-template-columns:1fr 1fr}.two,.two.even{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.hero{min-height:560px}.hero .wrap{padding-bottom:104px}.hero::after{background:linear-gradient(0deg,var(--bg) 12%,color-mix(in oklab,var(--bg) 74%,transparent) 48%,transparent 82%),linear-gradient(180deg,color-mix(in oklab,var(--bg) 80%,transparent),transparent 130px)}
@@ -183,11 +183,11 @@ button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightn
   <div id="c-all"><div class="band"><div class="wrap"><div class="nav"><p id="c-n"></p><button id="c-p" aria-label="Earlier month">←</button><select id="c-mo" aria-label="Month"></select><select id="c-yr" aria-label="Year"></select><button id="c-x" aria-label="Later month">→</button></div><h2 id="c-t"></h2></div></div>
   <div class="wrap"><div class="cal wk" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="cal" id="c-g"></div></div></div>
   <div class="wrap" id="d-w" style="padding-top:34px;padding-bottom:72px"><h2 id="d-h">Every entry</h2>
-  <div class="bar"><input id="d-q" type="search" placeholder="Search a title" aria-label="Search the diary"><select id="d-y" aria-label="Year watched"></select><select id="d-k" aria-label="Which entries"><option value="">Everything</option><option value="new">First watches</option><option value="re">Rewatches</option></select></div>
+  <div class="bar"><input id="d-q" type="search" placeholder="Search a title" aria-label="Search the diary"><select id="d-y" aria-label="Year watched"></select><select id="d-k" aria-label="Which entries"><option value="">Everything</option><option value="new">First watches</option><option value="re">Rewatches</option></select><button type="button" class="btn" id="d-c" hidden>Back to the calendar</button></div>
   <p class="muted small" id="d-n"></p><div id="d-l"></div><button class="btn more" id="d-m">Show more</button></div></section>
 
 <section id="films" class="wrap" hidden><h2>Films</h2>
-  <div class="bar"><input id="f-q" type="search" placeholder="Search a title" aria-label="Search films"><select id="f-r" aria-label="Rating"></select><select id="f-d" aria-label="Decade"></select><select id="f-s" aria-label="Sort"><option value="r">Highest rated</option><option value="lo">Lowest rated</option><option value="w">Recently watched</option><option value="y">Newest release</option><option value="o">Oldest release</option><option value="v">Most viewings</option><option value="a">Title A to Z</option></select></div>
+  <div class="bar"><input id="f-q" type="search" placeholder="Search a title" aria-label="Search films"><select id="f-r" aria-label="Rating"></select><select id="f-d" aria-label="Decade"></select><select id="f-s" aria-label="Sort"><option value="r">Highest rated</option><option value="lo">Lowest rated</option><option value="w">Recently watched</option><option value="y">Newest release</option><option value="o">Oldest release</option><option value="v">Most viewings</option><option value="a">Title A to Z</option></select><button type="button" class="btn" id="f-c" hidden>Clear</button></div>
   <p class="muted small" id="f-n" style="margin-bottom:14px"></p><div class="grid" id="f-l"></div><button class="btn more" id="f-m">Show more</button></section>
 
 <style>
@@ -195,11 +195,12 @@ button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightn
 .rev h3{font:850 27px/1.05 var(--show);font-stretch:104%}.rev h3 span,.dlg h2 span{font-weight:600;color:var(--muted)}
 .text{font:400 17px/1.6 var(--sans);white-space:pre-line;max-width:66ch;margin-top:10px;overflow-wrap:anywhere}
 .clamp{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
-.link{border:0;background:none;color:var(--accent);padding:10px 0;font-weight:500}
+.link{border:0;background:none;color:var(--accent);padding:10px 0;font-weight:500}p .link{margin:-10px 0}.ask .link{padding-left:6px}
+h3[data-film]{cursor:pointer}h3[data-film]:hover{color:var(--accent)}::placeholder{color:var(--muted);opacity:.85}
 @media(max-width:520px){.rev{grid-template-columns:64px minmax(0,1fr);gap:14px}.text{font-size:16px}}
 </style>
 <section id="reviews" class="wrap" hidden><h2>Reviews</h2>
-  <div class="bar"><input id="r-q" type="search" placeholder="Search titles and review text" aria-label="Search reviews"><select id="r-y" aria-label="Year"></select><select id="r-s" aria-label="Sort"><option value="n">Newest</option><option value="o">Oldest</option><option value="h">Highest rated</option><option value="l">Lowest rated</option><option value="w">Longest</option></select></div>
+  <div class="bar"><input id="r-q" type="search" placeholder="Search titles and review text" aria-label="Search reviews"><select id="r-y" aria-label="Year"></select><select id="r-s" aria-label="Sort"><option value="n">Newest</option><option value="o">Oldest</option><option value="h">Highest rated</option><option value="l">Lowest rated</option><option value="w">Longest</option></select><button type="button" class="btn" id="r-c" hidden>Clear</button></div>
   <p class="muted small" id="r-n"></p><div id="r-l"></div><button class="btn more" id="r-m">Show more</button></section>
 
 <style>
@@ -214,7 +215,7 @@ button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightn
 </section>
 
 <section id="watchlist" class="wrap" hidden><h2>Watchlist</h2>
-  <div class="bar"><input id="w-q" type="search" placeholder="Search a title" aria-label="Search the watchlist"><select id="w-d" aria-label="Decade"></select><select id="w-s" aria-label="Sort"><option value="p">Ten picks first</option><option value="n">Recently added</option><option value="o">Waiting longest</option><option value="y">Newest release</option><option value="z">Oldest release</option></select></div>
+  <div class="bar"><input id="w-q" type="search" placeholder="Search a title" aria-label="Search the watchlist"><select id="w-d" aria-label="Decade"></select><select id="w-s" aria-label="Sort"><option value="p">Ten picks first</option><option value="n">Recently added</option><option value="o">Waiting longest</option><option value="y">Newest release</option><option value="z">Oldest release</option></select><button type="button" class="btn" id="w-c" hidden>Clear</button></div>
   <p class="muted small" id="w-n" style="margin-bottom:14px"></p><div class="grid" id="w-l"></div><button class="btn more" id="w-m">Show more</button></section>
 
 <style>
@@ -259,7 +260,7 @@ button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightn
 @media(max-width:600px){.figs{grid-template-columns:1fr 1fr}}
 .cols{display:flex;align-items:flex-end;gap:clamp(3px,1vw,10px);margin-top:18px}
 .cols button,.cols div.c{flex:1 1 0;border:0;background:none;padding:0;text-align:center;font-size:13px;color:var(--text)}
-.cols u{display:block;background:var(--bar);border-radius:3px 3px 0 0;margin:4px 0 6px;min-height:2px}.cols button:hover u{background:var(--accent)}
+.cols u{display:block;background:var(--bar);border-radius:3px 3px 0 0;margin:4px 0 6px;min-height:2px}.cols button:disabled{cursor:default}.cols button:not(:disabled):hover u{background:var(--accent)}
 .cols span{display:block;color:var(--muted);white-space:nowrap}
 </style>
 <section id="stats" class="wrap" hidden><h2>Stats</h2><div class="figs" id="s-f"></div>
@@ -270,7 +271,7 @@ button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightn
 <footer class="wrap muted small" style="padding-bottom:28px">Posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 
 <style>
-.dlg{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:0;overflow:auto}
+.dlg{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:0;overflow:auto;overscroll-behavior:contain}
 .dlg .shot{position:relative;height:clamp(150px,34vw,270px);margin-bottom:-70px;overflow:hidden}.dlg .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}.dlg .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--panel),transparent 75%)}.dlg .shot+.in{position:relative}
 .dlg::backdrop{background:#0a060cd9}
 .dlg .in{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:26px;padding:26px}
@@ -285,7 +286,7 @@ button.post:hover{z-index:1}.day button.post:hover{transform:none;filter:brightn
 .key label{display:block;font-weight:500;margin:18px 0 6px}.key input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 12px}
 .key .bar{margin:14px 0 6px}.go{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
 .track{height:8px;border-radius:4px;background:var(--bg);overflow:hidden;margin:12px 0 6px}.track i{display:block;height:100%;width:0;background:var(--accent)}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}.opts button{border:2px solid transparent;border-radius:5px;padding:0;background:none;overflow:hidden;aspect-ratio:2/3}.opts button:hover{border-color:var(--accent)}.opts img{display:block;width:100%;height:100%;object-fit:cover}
+.opts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}.opts:empty{display:none}.opts button{border:2px solid transparent;border-radius:5px;padding:0;background:none;overflow:hidden;aspect-ratio:2/3}.opts button:hover{border-color:var(--accent)}.opts img{display:block;width:100%;height:100%;object-fit:cover}
 </style>
 <dialog class="dlg" id="kd" aria-label="Posters from TMDB"><button class="btn x" id="kx" aria-label="Close">×</button><div class="key"><h2>Posters from TMDB</h2>
 <p class="muted" id="k-s"></p>
@@ -302,7 +303,10 @@ const key=(f,y)=>String(f).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}
 const star=r=>r==null?'':'★'.repeat(Math.floor(r))+(r%1?'½':'');
 const N=n=>n.toLocaleString('en-GB'), avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const nice=w=>+w.slice(8)+' '+MON[+w.slice(5,7)-1].slice(0,3)+' '+w.slice(0,4);
+const isDay=w=>/^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(w||''),nice=w=>isDay(w)?+w.slice(8)+' '+MON[+w.slice(5,7)-1].slice(0,3)+' '+w.slice(0,4):'an unknown date';
+/* searching: accents and the kind of apostrophe do not matter, and a year can be part of the search */
+const fold=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/['’‘´`]/g,'').toLowerCase(),words=s=>fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean),hit=(q,f,y)=>{const h=words(f).join(' ')+' '+(y||'');return q.every(w=>h.includes(w))||(q.length&&h.replace(/ /g,'').includes(q.join('')))}; // 'spiderman' finds Spider-Man too
+const at=(f,y)=>`data-film="${E(key(f,y))}" data-f="${E(f)}" data-y="${E(y)}"`;
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const IMDB=w=>w==='2017-01-03'||w==='2017-01-14';
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
@@ -315,7 +319,7 @@ function post(f,y,o={}){const h=hash(f+y),p=PAL[h%PAL.length],long=Math.max(...f
 function rich(s){let out='',re=/<(\/?)(i|b|em|strong)>|<a\s+href\s*=\s*"\s*([^"]*)"\s*>|<\/a>/gi,i=0,open=[],m;
   while(m=re.exec(s)){out+=E(s.slice(i,m.index));i=re.lastIndex;
     if(m[2]){const t=m[2].toLowerCase();if(!m[1]){out+='<'+t+'>';open.push(t)}else if(open.at(-1)===t){out+='</'+t+'>';open.pop()}}
-    else if(m[3]!=null){const u=safeUrl(m[3].trim());if(u){out+=`<a href="${E(u)}">`;open.push('a')}}
+    else if(m[3]!=null){const u=safeUrl(m[3].trim());if(u){out+=`<a href="${E(u)}" target="_blank" rel="noopener">`;open.push('a')}}
     else if(open.at(-1)==='a'){out+='</a>';open.pop()}}
   return out+E(s.slice(i))+open.reverse().map(t=>'</'+t+'>').join('')}
 
@@ -333,7 +337,7 @@ const TM={bad:'',
     if(/^eyJ/.test(k))headers.Authorization='Bearer '+k;else u.searchParams.set('api_key',k);
     for(let n=0;;n++){let r;try{r=await fetch(u,{headers})}catch{throw Error('Could not reach TMDB. Are you online?')}
       if(r.status===429&&n<4){await new Promise(z=>setTimeout(z,1500*(n+1)));continue}
-      if(r.status===401){this.bad='TMDB did not accept the key.';throw Error(this.bad)}
+      if(r.status===401){this.bad='TMDB did not accept the key.';keyUi();throw Error(this.bad)}
       if(!r.ok)throw Error('TMDB answered with error '+r.status+'.');return r.json()}}};
 const nt=s=>key(String(s||'').replace(/&/g,'and'),'').slice(0,-1).replace(/^the /,'');
 async function look(f,y){const n=nt(f),same=r=>[r.title,r.original_title,r.name,r.original_name].some(t=>t&&nt(t)===n),has=a=>(a.results||[]).filter(r=>okPath(r.poster_path)),best=a=>a.sort((x,z)=>(z.vote_count||0)-(x.vote_count||0))[0];
@@ -400,10 +404,10 @@ function keyUi(msg){const k=TM.key(),sh=TM.shared();$('ask').hidden=!!k&&!TM.bad
 $('tm').onclick=$('ask-b').onclick=()=>{keyUi();$('kd').showModal()};$('kx').onclick=()=>$('kd').close();$('kd').addEventListener('click',e=>{if(e.target===$('kd'))$('kd').close()});
 $('k-save').onclick=async()=>{const k=$('k-k').value.trim();if(!k)return keyUi('Paste your key first.');keyUi('Checking…');try{await TM.get('/configuration',{},k)}catch(e){$('k-m').textContent=e.message;return}TM.bad='';ls(LSK,k);$('k-k').value='';keyUi('The key works.');again();if(D[0])heroPic(D[0]);if(['discover','cinema','analysis'].includes(S.v))draw[S.v]();stAt='';stage()};
 $('k-k').addEventListener('keydown',e=>{if(e.key==='Enter')$('k-save').click()});
-$('k-no').onclick=()=>{ls(LSK,ls('series-diary-tmdb-key')?'off':null);keyUi('Posters that were already found stay.')};
+$('k-no').onclick=()=>{if(!TM.shared()&&!confirm('Forget the TMDB key? You will have to paste it again to get new posters.'))return;ls(LSK,ls('series-diary-tmdb-key')?'off':null);keyUi('Posters that were already found stay.')};
 $('k-all').onclick=async()=>{const a=new Map();[...F.values(),...wl,...lists.flatMap(l=>l.items)].forEach(x=>{const k=key(x.f,x.y);if(stale(k))a.set(k,x)});const n=a.size;let d=0;if(!n)return keyUi('All posters are already here.');
   $('k-all').disabled=true;$('k-p').hidden=false;await Promise.all([...a].map(([k,x])=>want(k,x.f,x.y).then(()=>{d++;$('k-i').style.width=100*d/n+'%';$('k-m').textContent=N(d)+' of '+N(n)})));
-  $('k-all').disabled=false;const miss=Object.values(P).filter(x=>!x[0]).length;keyUi(TM.bad||'Done.'+(miss?' '+N(miss)+' films have no poster on TMDB and keep the drawn one.':''))};
+  $('k-all').disabled=false;const miss=Object.values(P).filter(x=>!x[0]).length,out=[...a.keys()].filter(k=>!P[k]).length;keyUi(TM.bad||(out?N(out)+' could not be looked up. Check your connection and press the button again.':'Done.')+(miss?' '+N(miss)+' films have no poster on TMDB and keep the drawn one.':''))};
 const strip=s=>String(s||'').replace(/<\/?(i|b|em|strong|a)\b[^>]*>/gi,'');
 
 let base=[],rated=[],extra=[],lists=[],wl=[],D=[],F=new Map(),pickAt=0,L=null;
@@ -412,17 +416,21 @@ const FAV=[['Perfect Blue','1997'],['Marty Supreme','2025'],['Spider-Man: Brand 
 
 function merge(){
   const all=base.map((e,i)=>({...e,i}));
-  extra.slice().sort((a,b)=>String(a.logged||'')<String(b.logged||'')?-1:1).forEach((x,n)=>{
+  extra.filter(Boolean).sort((a,b)=>String(a.logged||'')<String(b.logged||'')?-1:1).forEach((x,n)=>{
     if(!x||!x.film||!/^\d{4}-\d\d-\d\d$/.test(x.watched||''))return;
-    const e={f:String(x.film),y:String(x.year||''),w:x.watched,r:typeof x.rating==='number'?x.rating:null,l:safeUrl(x.url),t:x.review?String(x.review):'',x:x.rewatch?1:0};
+    const e={f:String(x.film),y:String(x.year||''),w:x.watched,r:+x.rating>0?+x.rating:null,l:safeUrl(x.url),t:x.review?String(x.review):'',x:x.rewatch?1:0};
+    /* Letterboxd sometimes moves a film to the year before or after: keep it the same film */
+    if(e.y&&!all.some(a=>key(a.f,a.y)===key(e.f,e.y))){const o=all.find(a=>(e.x||a.w===e.w)&&Math.abs(a.y-e.y)===1&&key(a.f,'')===key(e.f,''));if(o)e.y=o.y}
     const k=key(e.f,e.y);let at=-1;all.forEach((a,j)=>{if(a.w===e.w&&key(a.f,a.y)===k)at=j});
     if(at>=0)all[at]={...all[at],...e,f:all[at].f,t:e.t||all[at].t};else all.push({...e,i:base.length+n})});
   D=all.sort((a,b)=>a.w<b.w?1:a.w>b.w?-1:b.i-a.i);
-  F=new Map();for(const e of D){const k=key(e.f,e.y);let f=F.get(k);if(!f)F.set(k,f={k,f:e.f,y:e.y,r:e.r,v:[]});f.v.push(e)}
+  F=new Map();for(const e of D){const k=key(e.f,e.y);let f=F.get(k);if(!f)F.set(k,f={k,f:e.f,y:e.y,r:null,v:[]});f.r??=e.r;f.v.push(e)}
   for(const x of rated){const k=key(x.f,x.y);if(!F.has(k))F.set(k,{k,f:x.f,y:x.y,r:x.r,l:x.l,v:[]})}
   for(const f of F.values())f.n=new Set(f.v.map(e=>e.w)).size;
 }
-const seen=w=>{const f=F.get(key(w.f,w.y));return f&&(!f.v[0]||f.v[0].w>=w.d)};
+const seen=w=>{const f=F.get(key(w.f,w.y));return f&&(!f.v[0]||f.v[0].w>=(w.d||''))};
+/* 'Read all' shows only where the text really is cut off, and an opened review stays open */
+const wasRead=new Set(),fit=()=>document.querySelectorAll('#r-l .clamp').forEach(t=>{t.nextElementSibling.hidden=t.scrollHeight<=t.clientHeight+2});let fw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==fw&&S.v==='reviews'){fw=innerWidth;fit()}});document.fonts?.ready.then(()=>fit());
 const opts=(id,first,a)=>{const s=$(id),v=s.value;s.innerHTML=`<option value="">${first}</option>`+a.map(x=>Array.isArray(x)?`<option value="${E(x[0])}">${E(x[1])}</option>`:`<option>${E(x)}</option>`).join('');s.value=v;if(s.selectedIndex<0)s.value=''};
 const dec=y=>y?Math.floor(+y/10)*10:0;
 const cell=(f,r,sub,rank)=>`<div class="cell">${rank?`<span class="rank">${rank}</span>`:''}${post(f.f,f.y)}${r!=null?`<span class="stars">${star(r)}</span>`:''}${sub?`<span class="small">${E(sub)}</span>`:''}</div>`;
@@ -441,34 +449,34 @@ home(){const e=D[0];if(!e)return;const k=key(e.f,e.y);
   drawPick();$('favs').innerHTML=FAV.map(([f,y])=>post(f,y)).join('');
   const y=D.some(x=>x.w.startsWith(yr))?yr:D[0].w.slice(0,4),q=D.filter(x=>x.w.startsWith(y)),m=MON.map((_,i)=>q.filter(x=>+x.w.slice(5,7)===i+1).length),mx=Math.max(...m),b=m.indexOf(mx),re=q.filter(x=>x.x).length;
   $('yrh').textContent=N(q.length)+(q.length===1?' film in ':' films in ')+y;$('yrs').textContent=`${avg(q.map(x=>x.r).filter(r=>r!=null)).toFixed(2)} stars on average, ${N(re)} of them rewatches. ${MON[b]} was the busiest month.`;
-  $('yr').innerHTML=m.map((n,i)=>`<button type="button" class="${i===b?'on':''}" data-month="${y}-${String(i+1).padStart(2,'0')}" aria-label="${MON[i]}, ${n} ${n===1?'film':'films'}">${n||''}<u style="height:${Math.round(165*n/mx)}px"></u><span>${MON[i][0]}</span></button>`).join('')},
+  $('yr').innerHTML=m.map((n,i)=>`<button type="button" class="${i===b?'on':''}" data-month="${y}-${String(i+1).padStart(2,'0')}" ${n?'':'disabled '}aria-label="${MON[i]}, ${n} ${n===1?'film':'films'}">${n||''}<u style="height:${Math.round(165*n/mx)}px"></u><span>${MON[i][0]}</span></button>`).join('')},
 cal(){const [y,m]=S.m.split('-').map(Number),a=D.filter(e=>e.w.startsWith(S.m)),n=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,t=new Date(),td=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),re=a.filter(e=>e.x).length;
   $('c-t').textContent=MON[m-1];$('c-t').className=MON[m-1].length>8?'long':'';$('c-n').textContent=!a.length?'No films this month':N(a.length)+(a.length===1?' film':' films')+(re?`, ${N(a.length-re)} new and ${N(re)} seen before`:'');
   $('c-mo').value=String(m);$('c-yr').value=String(y);const lo=D.at(-1).w.slice(0,7),hi=[td.slice(0,7),D[0].w.slice(0,7)].sort().at(-1);$('c-p').disabled=S.m<=lo;$('c-x').disabled=S.m>=hi;
   let o='<div class="day off"></div>'.repeat(lead);for(let d=1;d<=n;d++){const w=S.m+'-'+String(d).padStart(2,'0'),f=a.filter(e=>e.w===w).reverse(),u=f.filter((e,i)=>f.findIndex(x=>x.f===e.f&&x.y===e.y)===i);
     o+=`<div class="day${u.length?' has':''}${w>td?' fut':''}${w===td?' now':''}">`+(u.length>3?`<button type="button" class="many" data-jump aria-label="${N(u.length)} films on ${d} ${MON[m-1]}, see the list">${N(u.length)} films</button>`:u.length?`<div class="in">${u.map(e=>post(e.f,e.y,{z:'w342'})).join('')}</div><div class="lab"><b>${u.map(e=>E(e.f)).join(' + ')}</b>${u.map(e=>`<span class="stars">${star(e.r)}</span>`).join('')}</div>`:'')+`<span>${d}</span></div>`}
   $('c-g').innerHTML=o},
-diary(){const q=key($('d-q').value,'').slice(0,-1),y=$('d-y').value,k=$('d-k').value,all=q||y||k;$('c-all').hidden=!!all;$('d-w').style.paddingTop=all?'32px':'44px';if(!all)draw.cal();
-  const a=D.filter(e=>(all||e.w.startsWith(S.m))&&(!q||key(e.f,'').includes(q))&&(!y||e.w.startsWith(y))&&(!k||(k==='re')===!!e.x));
+diary(){const q=words($('d-q').value),y=$('d-y').value,k=$('d-k').value,all=q.length||y||k;$('d-c').hidden=!all&&!$('d-q').value;$('c-all').hidden=!!all;$('d-w').style.paddingTop=all?'32px':'44px';if(!all)draw.cal();
+  const a=D.filter(e=>(all||e.w.startsWith(S.m))&&hit(q,e.f,e.y)&&(!y||e.w.startsWith(y))&&(!k||(k==='re')===!!e.x));
   $('d-h').textContent=all?'Diary':MON[+S.m.slice(5)-1]+', film by film';$('d-n').textContent=all?N(a.length)+(a.length===1?' entry':' entries'):'Search or pick a year to look through the whole diary.';let h='',m='';
   for(const e of a.slice(0,S.d)){const c=e.w.slice(0,7);if(c!==m){m=c;if(all)h+=`<h3 class="month">${MON[+c.slice(5)-1]} ${c.slice(0,4)}</h3>`;if(c==='2017-01')h+='<p class="muted small">3 and 14 January 2017 are the days your IMDb films were moved over.</p>'}h+=entry(e)}
   $('d-l').innerHTML=h;$('d-m').hidden=a.length<=S.d},
-films(){const q=key($('f-q').value,'').slice(0,-1),r=$('f-r').value,d=$('f-d').value,s=$('f-s').value;
-  const a=[...F.values()].filter(f=>(!q||f.k.includes(q))&&(!r||f.r===+r)&&(!d||dec(f.y)===+d)),lw=x=>x.v[0]?.w||'',w=(x,y)=>lw(x)<lw(y)?1:lw(x)>lw(y)?-1:0;
-  a.sort({r:(x,y)=>y.r-x.r||w(x,y),lo:(x,y)=>x.r-y.r||w(x,y),w,y:(x,y)=>y.y-x.y||w(x,y),o:(x,y)=>(x.y||9999)-(y.y||9999),v:(x,y)=>y.n-x.n||y.r-x.r,a:(x,y)=>x.f.localeCompare(y.f)}[s]);
+films(){const q=words($('f-q').value),r=$('f-r').value,d=$('f-d').value,s=$('f-s').value;$('f-c').hidden=!($('f-q').value||r||d);
+  const a=[...F.values()].filter(f=>hit(q,f.f,f.y)&&(!r||f.r===+r)&&(!d||dec(f.y)===+d)),lw=x=>x.v[0]?.w||'',w=(x,y)=>lw(x)<lw(y)?1:lw(x)>lw(y)?-1:0;
+  a.sort({r:(x,y)=>y.r-x.r||w(x,y),lo:(x,y)=>(x.r??9)-(y.r??9)||w(x,y),w,y:(x,y)=>y.y-x.y||w(x,y),o:(x,y)=>(x.y||9999)-(y.y||9999),v:(x,y)=>y.n-x.n||y.r-x.r,a:(x,y)=>x.f.localeCompare(y.f)}[s]);
   $('f-n').textContent=N(a.length)+(a.length===1?' film':' films');$('f-l').innerHTML=a.slice(0,S.f).map(f=>cell(f,f.r,s==='v'?f.n+(f.n===1?' viewing':' viewings'):'')).join('');$('f-m').hidden=a.length<=S.f},
-reviews(){const q=$('r-q').value.trim().toLowerCase(),y=$('r-y').value,s=$('r-s').value;
-  const a=D.filter(e=>e.t&&(!y||e.w.startsWith(y))&&(!q||(e.f+' '+strip(e.t)).toLowerCase().includes(q)));
-  if(s==='o')a.reverse();if(s==='h')a.sort((x,z)=>z.r-x.r);if(s==='l')a.sort((x,z)=>x.r-z.r);if(s==='w')a.sort((x,z)=>z.t.length-x.t.length);
+reviews(){const q=fold($('r-q').value).trim(),y=$('r-y').value,s=$('r-s').value;$('r-c').hidden=!($('r-q').value||y);
+  const a=D.filter(e=>e.t&&(!y||e.w.startsWith(y))&&(!q||fold(e.f+' '+e.y+' '+strip(e.t)).includes(q)));
+  if(s==='o')a.reverse();if(s==='h')a.sort((x,z)=>z.r-x.r);if(s==='l')a.sort((x,z)=>(x.r??9)-(z.r??9));if(s==='w')a.sort((x,z)=>z.t.length-x.t.length);
   $('r-n').textContent=N(a.length)+(a.length===1?' review':' reviews');
-  $('r-l').innerHTML=a.slice(0,S.r).map(e=>`<article class="rev"><div>${post(e.f,e.y)}</div><div><h3>${E(e.f)} <span>${E(e.y)}</span></h3><p class="small"><span class="stars">${star(e.r)}</span> <span class="muted">${e.x?'Rewatched':'Watched'} ${E(nice(e.w))}</span></p><div class="text clamp">${rich(e.t)}</div>${e.t.length>420?`<button class="link" data-all>Read all</button>`:''}</div></article>`).join('');$('r-m').hidden=a.length<=S.r},
+  $('r-l').innerHTML=a.slice(0,S.r).map(e=>`<article class="rev"><div>${post(e.f,e.y)}</div><div><h3 ${at(e.f,e.y)}>${E(e.f)} <span>${E(e.y)}</span></h3><p class="small"><span class="stars">${star(e.r)}</span> <span class="muted">${e.x?'Rewatched':'Watched'} ${E(nice(e.w))}</span></p><div class="text${wasRead.has(e.i)?'':' clamp'}">${rich(e.t)}</div><button type="button" class="link" data-all="${e.i}" hidden>Read all</button></div></article>`).join('');fit();$('r-m').hidden=a.length<=S.r},
 lists(){const l=lists.find(x=>x.id===L);$('l-all').hidden=!!l;$('l-one').hidden=!l;
   if(!l){$('l-c').innerHTML=lists.map(x=>`<button type="button" class="card" data-list="${E(x.id)}"><div class="fan">${x.items.slice(0,5).map(i=>post(i.f,i.y,{plain:1,z:'w185'})).join('')}</div><h3>${E(x.name)}</h3><p class="muted small">${N(x.items.length)} ${x.items.length===1?'film':'films'}</p></button>`).join('');return}
   $('l-t').textContent=l.name;$('l-d').innerHTML=rich(l.desc);const n=l.items.filter(i=>F.has(key(i.f,i.y))).length;
   $('l-n').textContent=N(l.items.length)+(l.items.length===1?' film':' films')+', '+N(n)+' in your diary';
   $('l-g').innerHTML=l.items.map((i,k)=>cell(i,F.get(key(i.f,i.y))?.r,i.n,k+1)).join('')},
-watchlist(){const q=key($('w-q').value,'').slice(0,-1),d=$('w-d').value,s=$('w-s').value;
-  const a=wl.filter(w=>!seen(w)&&(!q||key(w.f,'').includes(q))&&(!d||dec(w.y)===+d)),n=(x,y)=>x.d<y.d?1:x.d>y.d?-1:0;
+watchlist(){const q=words($('w-q').value),d=$('w-d').value,s=$('w-s').value;$('w-c').hidden=!($('w-q').value||d);
+  const a=wl.filter(w=>!seen(w)&&hit(q,w.f,w.y)&&(!d||dec(w.y)===+d)),n=(x,y)=>x.d<y.d?1:x.d>y.d?-1:0;
   a.sort({p:(x,y)=>!!y.why-!!x.why||n(x,y),n,o:(x,y)=>-n(x,y),y:(x,y)=>(y.y||9999)-(x.y||9999),z:(x,y)=>(x.y||9999)-(y.y||9999)}[s]);
   $('w-n').textContent=N(a.length)+(a.length===1?' film':' films')+' waiting. Anything you log leaves this list by itself.';
   $('w-l').innerHTML=a.slice(0,S.w).map(w=>cell(w,null,w.why||'Added '+nice(w.d))).join('');$('w-m').hidden=a.length<=S.w},
@@ -480,18 +488,18 @@ stats(){const f=[...F.values()],rs=f.filter(x=>x.r!=null),t=D.filter(e=>e.t),col
   const y={};for(const e of D)if(!e.x&&!IMDB(e.w)&&e.r!=null)(y[e.w.slice(0,4)]??=[]).push(e.r);
   $('s-y').innerHTML=col(Object.keys(y).sort().map(k=>({h:avg(y[k]),v:avg(y[k]).toFixed(1),l:"’"+k.slice(2),n:y[k].length})),5);
   $('s-v').innerHTML=f.slice().sort((a,b)=>b.n-a.n||b.r-a.r).slice(0,8).map(x=>line(x.n+'×',x,star(x.r))).join('');
-  const c=f.filter(x=>x.n>1).map(x=>{const w=x.v.at(-1).w,o=x.v.filter(e=>e.w===w).at(-1).r;return{x,o,c:x.r-o}}).sort((a,b)=>b.c-a.c||b.x.r-a.x.r).slice(0,8);
+  const c=f.filter(x=>x.n>1).map(x=>{const v=x.v.filter(e=>e.r!=null),w=v.at(-1)?.w,o=v.filter(e=>e.w===w).at(-1)?.r;return{x,o,c:x.r-o}}).filter(z=>z.c>0).sort((a,b)=>b.c-a.c||b.x.r-a.x.r).slice(0,8);
   $('s-g').innerHTML=c.map(z=>line('+'+z.c,z.x,star(z.o)+' → '+star(z.x.r))).join('')}
 };
 function drawPick(){const a=wl.filter(w=>!seen(w)),p=a.filter(w=>w.why),o=p.concat(a.filter(w=>!w.why));if(!o.length){$('pick').innerHTML='<p class="muted">The watchlist is empty.</p>';return}
-  const w=o[pickAt%o.length];$('pick').innerHTML=`${post(w.f,w.y)}<div><h3>${E(w.f)}</h3><p class="muted">${E(w.y)}</p><p style="margin-top:8px">${E(w.why||'On your list since '+nice(w.d)+'.')}</p><button class="btn" id="again">Another one</button></div>`;
+  const w=o[pickAt%o.length];$('pick').innerHTML=`${post(w.f,w.y)}<div><h3 ${at(w.f,w.y)}>${E(w.f)}</h3><p class="muted">${E(w.y)}</p><p style="margin-top:8px">${E(w.why||'On your list since '+nice(w.d)+'.')}</p><button class="btn" id="again">Another one</button></div>`;
   $('again').onclick=()=>{pickAt=pickAt<p.length-1?pickAt+1:Math.floor(Math.random()*o.length);drawPick();$('again').focus()}}
 
 let openAt='';
 function open(k,f0,y0){const f=F.get(k),w=wl.find(x=>key(x.f,x.y)===k),name=f?.f||w?.f||f0||'',yr=f?.y||w?.y||y0||'',inl=lists.filter(l=>l.items.some(i=>key(i.f,i.y)===k));
   const link=safeUrl(f?.v[0]?.l||f?.l||w?.l);
   $('dlg').querySelector('.shot')?.remove();tint($('dlg'),drawn(k));const tk=openAt=k;wide(k,name,yr).then(async p=>{if(openAt!==tk)return;if(p)$('din').insertAdjacentHTML('beforebegin',`<div class="shot"><img src="${IMG}w780${p}" alt=""></div>`);const t=await toneOf(p,k);if(openAt===tk)tint($('dlg'),t)});
-  $('din').innerHTML=`<div class="pic">${post(name,yr,{plain:1,z:'w500'})}</div><div><h2>${E(name)} <span>${E(yr)}</span></h2>${f?`<p class="stars" style="font-size:24px">${star(f.r)}</p><p class="muted small">${!f.n?'Rated, without a date':f.n===1?'Seen once':'Seen on '+f.n+' days'}</p>`:`<p class="muted" style="margin-top:8px">Not in your diary yet.${w?' On your watchlist since '+E(nice(w.d))+'.':''}</p>${w?.why&&!PK.picks.concat(CI.films).some(x=>key(x.f,x.y)===k)?`<p style="margin-top:8px">${E(w.why)}</p>`:''}`}${inl.length?`<div class="tags">${inl.map(l=>`<button data-list="${E(l.id)}">${E(l.name)}, #${l.items.findIndex(i=>key(i.f,i.y)===k)+1}</button>`).join('')}</div>`:''}${link?`<p class="small" style="margin-top:14px"><a href="${E(link)}">See it on Letterboxd</a></p>`:''}${extraFor(k,name,yr)}${TM.key()?`<button class="link small" id="chg">Change poster</button><div class="opts" id="opt"></div>`:''}</div><div class="vs">${(f?.v||[]).map(e=>`<div class="view"><p class="small"><span class="stars">${star(e.r)}</span> <span class="muted">${IMDB(e.w)?'Moved over from IMDb':(e.x?'Rewatched ':'Watched ')+E(nice(e.w))}</span></p>${e.t?`<div class="text">${rich(e.t)}</div>`:''}</div>`).join('')}</div>`;
+  $('din').innerHTML=`<div class="pic">${post(name,yr,{plain:1,z:'w500'})}</div><div><h2>${E(name)} <span>${E(yr)}</span></h2>${f?`<p class="stars" style="font-size:24px">${star(f.r)}</p><p class="muted small">${!f.n?'Rated, without a date':f.n===1?'Seen once':'Seen on '+f.n+' days'}</p>`:`<p class="muted" style="margin-top:8px">Not in your diary yet.${w?' On your watchlist since '+E(nice(w.d))+'.':''}</p>${w?.why&&!PK.picks.concat(CI.films).some(x=>key(x.f,x.y)===k)?`<p style="margin-top:8px">${E(w.why)}</p>`:''}`}${inl.length?`<div class="tags">${inl.map(l=>`<button data-list="${E(l.id)}">${E(l.name)}, #${l.items.findIndex(i=>key(i.f,i.y)===k)+1}</button>`).join('')}</div>`:''}${link?`<p class="small" style="margin-top:14px"><a href="${E(link)}" target="_blank" rel="noopener">See it on Letterboxd</a></p>`:''}${extraFor(k,name,yr)}${TM.key()?`<button class="link small" id="chg">Change poster</button>`:''}</div><div class="opts" id="opt"></div><div class="vs">${(f?.v||[]).map(e=>`<div class="view"><p class="small"><span class="stars">${star(e.r)}</span> <span class="muted">${IMDB(e.w)?'Moved over from IMDb':(e.x?'Rewatched ':'Watched ')+E(nice(e.w))}</span></p>${e.t?`<div class="text">${rich(e.t)}</div>`:''}</div>`).join('')}</div>`;
   extraRun(k,name,yr);if($('chg'))$('chg').onclick=()=>choose(k,name,yr);if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 
 /* Discover, Cinema, Analysis. The texts live in picks.json, cinema.json and analysis.json. Streaming is asked live from TMDB (JustWatch data, Germany). */
@@ -507,14 +515,14 @@ const known=(f,y)=>[0,1,-1].some(d=>F.has(key(f,y?+y+d:'')));
 async function where(k,f,y){const c=W[k];if(c&&Date.now()-c[0]<3*DAY)return c;if(!online())return c||null;await want(k,f,y);const p=P[k];if(!p||!p[2])return c||null;
   const r=(await TM.get('/'+(p[1]==='tv'?'tv':'movie')+'/'+(+p[2])+'/watch/providers')).results?.DE||{},s=[...new Set([...(r.flatrate||[]),...(r.free||[]),...(r.ads||[])].map(x=>svc(x.provider_name)))].filter(Boolean).join('');
   keepW();return W[k]=[Date.now(),s,safeUrl(r.link)]}
-const onOf=x=>{const c=W[key(x.f,x.y)];return c?c[1]:x.on||''};
+const onOf=x=>{const c=W[key(x.f,x.y)];return c&&(online()||c[0]>(Date.parse(PK.updated)||0))?c[1]:x.on||''};
 const names=s=>[...s].map(c=>SV[c]).filter(Boolean).join(', ');
 const refs=b=>{const a=(b||[]).filter(([f,y])=>F.has(key(f,y)));return a.length?`<div class="ref">${a.map(([f,y])=>`<button type="button" data-film="${E(key(f,y))}">${E(f)} <span class="stars">${star(F.get(key(f,y)).r)}</span></button>`).join('')}</div>`:''};
-const card=(x,o)=>`<article>${post(x.f,x.y)}<div><h3>${E(x.f)} <span class="muted small">${E(x.y)}</span></h3><span class="on">${E(names(o))}</span>${x.why?`<p>${E(x.why)}</p>`:''}${refs(x.b)}</div></article>`;
+const card=(x,o)=>`<article>${post(x.f,x.y)}<div><h3 ${at(x.f,x.y)}>${E(x.f)} <span class="muted small">${E(x.y)}</span></h3><span class="on">${E(names(o))}</span>${x.why?`<p>${E(x.why)}</p>`:''}${refs(x.b)}</div></article>`;
 let wAll=0,liveRun=0,liveMsg='';
 draw.discover=()=>{const pass=o=>o&&(!sv||o.includes(sv)),hid=x=>HD[key(x.f,x.y)],open_=PK.picks.filter(x=>!known(x.f,x.y)&&!hid(x)),pk=open_.map(x=>({x,o:onOf(x)}));
   $('v-s').innerHTML=[['','All four'],...Object.entries(SV)].map(([i,n])=>`<button type="button" data-sv="${i}" aria-pressed="${sv===i}">${n}</button>`).join('');
-  $('v-p').innerHTML=PK.groups.map(g=>{const a=pk.filter(p=>p.x.g===g.id&&pass(p.o));return a.length?`<h3 class="sh">${E(g.name)}</h3><div class="${g.id==='top'?'top5':'prow'}">${a.map(p=>g.id==='top'?`<article>${wd(p.x.f,p.x.y)}<h3>${E(p.x.f)} <span class="muted small">${E(p.x.y)}</span></h3><span class="on">${E(names(p.o))}</span><p>${E(p.x.why)}</p>${refs(p.x.b)}</article>`:card(p.x,p.o)).join('')}</div>`:''}).join('')||'<p class="muted" style="margin-top:28px">None of my picks are on this service right now.</p>';
+  $('v-p').innerHTML=PK.groups.map(g=>{const a=pk.filter(p=>p.x.g===g.id&&pass(p.o));return a.length?`<h3 class="sh">${E(g.name)}</h3><div class="${g.id==='top'?'top5':'prow'}">${a.map(p=>g.id==='top'?`<article>${wd(p.x.f,p.x.y)}<h3 ${at(p.x.f,p.x.y)}>${E(p.x.f)} <span class="muted small">${E(p.x.y)}</span></h3><span class="on">${E(names(p.o))}</span><p>${E(p.x.why)}</p>${refs(p.x.b)}</article>`:card(p.x,p.o)).join('')}</div>`:''}).join('')||'<p class="muted" style="margin-top:28px">None of my picks are on this service right now.</p>';
   const off=pk.filter(p=>!p.o).length;
   $('v-n').innerHTML=online()?E(liveMsg||'Checked for you in the last three days.')+(off?' '+N(off)+(off===1?' pick is':' picks are')+' not on your services at the moment and will appear when that changes.':''):`Checked on ${E(nice(PK.updated||'2026-12-24'))}. ${off?N(off)+' more picks wait for a live check. ':''}Add your TMDB key under <button type="button" class="link" id="v-k">Posters</button> and this page checks your services itself, searches your whole watchlist and finds more films like your favourites.`;
   if($('v-k'))$('v-k').onclick=()=>$('tm').click();
@@ -543,9 +551,9 @@ const VD={go:'Worth the ticket',maybe:'Could go either way',wait:'Wait for strea
 let dateRun=0;
 const cin=()=>CI.films.map(x=>{const l=MD[key(x.f,x.y)];return l&&l[1]?{...x,d:l[1],soft:0}:x}).filter(x=>!known(x.f,x.y)&&(x.d?gap(x.d)>-42:!x.till||x.till>=today())).sort((p,q)=>(p.d||'0')<(q.d||'0')?-1:1),nextUp=()=>cin().find(x=>x.v==='go'&&x.d&&gap(x.d)>=0);
 draw.cinema=()=>{const a=cin();
-  const n=nextUp();$('m-x').innerHTML=n?(g=>`<p class="muted">Next on your radar</p><b>${E(n.f)}</b><p class="lead" style="margin-top:8px">${g===0?'Starts today.':g===1?'Starts tomorrow.':'Starts in '+g+' days, on '+E(DAYS[new Date(n.d+'T12:00').getDay()])+' '+(+n.d.slice(8))+' '+MON[+n.d.slice(5,7)-1]+'.'}</p>`)(gap(n.d)):'';
+  const n=nextUp();$('m-x').innerHTML=n?(g=>`<p class="muted">Next on your radar</p><b>${E(n.f)}</b><p class="lead" style="margin-top:8px">${g===0?'Starts today.':g===1?'Starts tomorrow.':'Starts in '+g+' days, on '+E(DAYS[new Date(n.d+'T12:00').getDay()])+' '+(+n.d.slice(8))+' '+MON[+n.d.slice(5,7)-1]+'.'}${n.soft?' The date is not fixed yet.':''}</p>`)(gap(n.d)):'';
   $('m-s').innerHTML=[['','All'],...Object.entries(VD)].map(([i,t])=>`<button type="button" data-mv="${i}" aria-pressed="${mv===i}">${t}</button>`).join('');
-  $('m-l').innerHTML=a.filter(x=>!mv||x.v===mv).map(x=>{const now=!x.d||gap(x.d)<=0;return`<article class="soon"><div class="d">${now?'Now<span>in cinemas</span>':+x.d.slice(8)+' '+MON[+x.d.slice(5,7)-1].slice(0,3)+`<span>${x.d.slice(0,4)}${x.soft?', not fixed yet':''}</span>`}</div>${post(x.f,x.y)}<div><span class="say v-${x.v}">${VD[x.v]||''}</span><h3>${E(x.f)}</h3>${x.de?`<span class="muted small">In Germany: ${E(x.de)}</span>`:''}<p>${E(x.why)}</p>${refs(x.b)}</div></article>`}).join('')||'<p class="muted">Nothing here at the moment.</p>';
+  $('m-l').innerHTML=a.filter(x=>!mv||x.v===mv).map(x=>{const now=!x.d||(gap(x.d)<=0&&!x.soft);return`<article class="soon"><div class="d">${now?'Now<span>in cinemas</span>':+x.d.slice(8)+' '+MON[+x.d.slice(5,7)-1].slice(0,3)+`<span>${x.d.slice(0,4)}${x.soft?', not fixed yet':''}</span>`}</div>${post(x.f,x.y)}<div><span class="say v-${x.v}">${VD[x.v]||''}</span><h3 ${at(x.f,x.y)}>${E(x.f)}</h3>${x.de?`<span class="muted small">In Germany: ${E(x.de)}</span>`:''}<p>${E(x.why)}</p>${refs(x.b)}</div></article>`}).join('')||'<p class="muted">Nothing here at the moment.</p>';
   $('m-n').textContent='German cinema dates, list last updated '+nice(CI.updated||'2026-12-24')+'. Dates can move.';
   if(online()&&!dateRun){dateRun=1;const b=CI.films.filter(x=>x.d&&gap(x.d)>-42&&!(Date.now()-(MD[key(x.f,x.y)]?.[0]||0)<DAY));if(b.length)pool(b,4,async x=>{const k=key(x.f,x.y);await want(k,x.f,x.y);const p=P[k];if(!p||!p[2]||p[1]==='tv')return;
     const r=(await TM.get('/movie/'+(+p[2])+'/release_dates')).results?.find(z=>z.iso_3166_1==='DE')?.release_dates||[],w=r.filter(z=>z.type===3||z.type===2).map(z=>String(z.release_date).slice(0,10)).filter(z=>/^\d{4}-\d\d-\d\d$/.test(z)&&Math.abs(new Date(z)-new Date(x.d))<200*DAY).sort()[0];MD[k]=[Date.now(),w||'']}).then(()=>{ls('film-diary-dates',JSON.stringify(MD));if(S.v==='cinema')draw.cinema()})}};
@@ -560,23 +568,23 @@ draw.analysis=()=>{const all=mean(),v={all:all.a.toFixed(1)};for(const k in VR){
   $('a-t').innerHTML=t.map(x=>{const d=x.a-all.a;return`<div><span>${E(x.n)} <small>${N(x.c)}</small></span><i><u class="${d>=0?'up':'dn'}" style="width:${(50*Math.abs(d)/mx).toFixed(1)}%"></u></i><b>${x.a.toFixed(1)}</b></div>`}).join('');
   $('a-f').innerHTML=AN.found.map(x=>`<article class="note"><div><h3>${E(x.h)}</h3>${x.b?.[0]?wd(...x.b[0]):''}</div><div><p>${put(x.p)}</p>${refs(x.b)}</div></article>`).join('');
   const y={};for(const e of D)if(!e.x&&!IMDB(e.w)&&e.r!=null)(y[e.w.slice(0,4)]??=[]).push(e.r);const c=Object.keys(y).sort().filter(k=>y[k].length>19).map(k=>({k,s:y[k].filter(r=>r>=4).length/y[k].length,n:y[k].length})),m=Math.max(...c.map(x=>x.s)),best=c.find(x=>x.s===m);
-  $('a-yn').textContent=best?`The share of first watches that got four stars or more. ${best.k} is your best year so far, with ${Math.round(100*m)} in 100.`:'';
+  $('a-yn').textContent=best?`The share of first watches that got four stars or more. ${best.k} is your best year so far, with ${Math.round(100*m)} in 100. Years with fewer than 20 first watches are left out.`:'';
   $('a-y').innerHTML=c.map(x=>`<div class="c">${Math.round(100*x.s)}%<u style="height:${Math.round(150*x.s/(m||1))}px"></u>’${x.k.slice(2)}<span>${N(x.n)}</span></div>`).join('');
   const g=[];for(const f of F.values()){const o=f.v.slice().sort((a,b)=>a.w<b.w?-1:1);for(let i=1;i<o.length;i++)if(o[i].w!==o[i-1].w&&o[i].r!=null&&o[i-1].r!=null)g.push([o[i-1].r,o[i].r-o[i-1].r])}const pc=q=>Math.round(100*q/(g.length||1)),low=g.filter(z=>z[0]<=2.5);
   $('a-rn').textContent=`In ${N(g.length)} rewatches the score went up ${pc(g.filter(z=>z[1]>0).length)} times in 100 and down ${pc(g.filter(z=>z[1]<0).length)} times. Films you had given two and a half or less gained ${avg(low.map(z=>z[1])).toFixed(1)} stars on average, although you probably only return to those you suspect you were wrong about. These could be next:`;
-  $('a-r').innerHTML=AN.second.filter(([f,yr])=>{const q=F.get(key(f,yr));return q&&q.n<2}).map(([f,yr,w])=>`<article>${post(f,yr)}<div><h3>${E(f)} <span class="muted small">${E(yr)}</span></h3><span class="stars">${star(F.get(key(f,yr)).r)}</span><p>${E(w)}</p></div></article>`).join('');
+  $('a-r').innerHTML=AN.second.filter(([f,yr])=>{const q=F.get(key(f,yr));return q&&q.n<2}).map(([f,yr,w])=>`<article>${post(f,yr)}<div><h3 ${at(f,yr)}>${E(f)} <span class="muted small">${E(yr)}</span></h3><span class="stars">${star(F.get(key(f,yr)).r)}</span><p>${E(w)}</p></div></article>`).join('');
   $('a-s').innerHTML=AN.scale.map(([a,b])=>`<b>${E(a)}</b><span>${E(b)}</span>`).join('');
   $('a-w').textContent=`I wrote the texts on ${nice(AN.written||'2026-12-24')}. The numbers are counted fresh every time you open this page. A review that mentions something is not proof that it caused the score, so read them as hints.`;wides('a-f');crew()};
 /* cast, crew and genres of every film, asked once from TMDB and kept in this browser */
-let CR=null,crRun=0;const store=()=>caches.open('filmdiary-people');
+let CR=null,crRun=0;const crTried=new Set();const store=()=>caches.open('filmdiary-people');
 async function crLoad(){if(CR)return CR;try{const r=await (await store()).match('/people.json');CR=r?await r.json():{}}catch{CR={}}return CR}
 const crSave=async()=>{try{await (await store()).put('/people.json',new Response(JSON.stringify(CR)))}catch{}};
-async function crGet(){if(crRun)return;crRun=1;const a=[...F.values()].filter(f=>!CR[f.k]);let d=0;const say=()=>{if($('cr-m')){$('cr-m').textContent=N(d)+' of '+N(a.length)+' films';$('cr-i').style.width=100*d/a.length+'%'}};
-  await pool(a,6,async f=>{try{await want(f.k,f.f,f.y);const p=P[f.k];if(p&&p[2]&&p[1]!=='tv'){const r=await TM.get('/movie/'+(+p[2]),{append_to_response:'credits'});CR[f.k]=[(r.genres||[]).map(x=>x.name),(r.credits?.crew||[]).filter(x=>x.job==='Director').map(x=>x.name),(r.credits?.cast||[]).slice(0,6).map(x=>x.name),r.vote_count>=100?r.vote_average:0,r.runtime||0]}else if(p)CR[f.k]=0}finally{d++;if(d%10===0||d===a.length)say();if(d%150===0)crSave()}});await crSave();crRun=0;if(S.v==='analysis')crew()}
-async function crew(){await crLoad();const have=[...F.values()].filter(f=>CR[f.k]&&f.r!=null),left=[...F.values()].filter(f=>!(f.k in CR)).length,b=$('a-c');
+async function crGet(){if(crRun)return;crRun=1;const a=[...F.values()].filter(f=>!(f.k in CR)&&!crTried.has(f.k));let d=0;const say=()=>{if($('cr-m')){$('cr-m').textContent=N(d)+' of '+N(a.length)+' films';$('cr-i').style.width=100*d/a.length+'%'}};
+  await pool(a,6,async f=>{crTried.add(f.k);try{await want(f.k,f.f,f.y);const p=P[f.k];if(p&&p[2]&&p[1]!=='tv'){const r=await TM.get('/movie/'+(+p[2]),{append_to_response:'credits'});CR[f.k]=[(r.genres||[]).map(x=>x.name),(r.credits?.crew||[]).filter(x=>x.job==='Director').map(x=>x.name),(r.credits?.cast||[]).slice(0,6).map(x=>x.name),r.vote_count>=100?r.vote_average:0,r.runtime||0]}else if(p)CR[f.k]=0}finally{d++;if(d%10===0||d===a.length)say();if(d%150===0)crSave()}});await crSave();crRun=0;if(S.v==='analysis')crew()}
+async function crew(){await crLoad();const have=[...F.values()].filter(f=>CR[f.k]&&f.r!=null),left=[...F.values()].filter(f=>!(f.k in CR)&&!crTried.has(f.k)).length,b=$('a-c');
   if(crRun&&$('cr-m'))return;
   if(have.length<60||crRun){b.innerHTML=!online()?'<p class="muted">With your TMDB key this part shows which directors, actors and genres you really like, and where you disagree with everyone else.</p><p style="margin-top:12px"><button type="button" class="btn go" id="cr-k">Add the key</button></p>':`<p class="muted">I can look up who made and who plays in each of your ${N(F.size)} films. That takes a few minutes, once.</p><p style="margin-top:12px"><button type="button" class="btn go" id="cr-g"${crRun?' hidden':''}>Look them up</button></p><div class="track" style="background:var(--panel);max-width:420px"><i id="cr-i"></i></div><p class="small muted" id="cr-m" role="status"></p>`;
-    if($('cr-k'))$('cr-k').onclick=()=>$('tm').click();if($('cr-g'))$('cr-g').onclick=()=>{$('cr-g').hidden=true;$('cr-m').textContent='Starting…';crGet()};return}
+    if($('cr-k'))$('cr-k').onclick=()=>$('tm').click();if($('cr-g'))$('cr-g').onclick=()=>{$('cr-g').hidden=true;$('cr-m').textContent='Starting…';crTried.clear();crGet()};return}
   if(left&&left<120&&online())crGet();
   const M=avg(have.map(f=>f.r)),rank=(i,min,w)=>{const m={};for(const f of have)for(const n of new Set(CR[f.k][i]))(m[n]??=[]).push(f.r);return Object.entries(m).filter(x=>x[1].length>=min).map(([n,a])=>({n,c:a.length,a:avg(a),s:(a.reduce((p,q)=>p+q,0)+w*M)/(a.length+w)})).sort((p,q)=>q.s-p.s)};
   const ln=x=>`<div class="ln"><span>${E(x.n)}</span><span class="muted">${N(x.c)} films</span><b>${x.a.toFixed(1)}</b></div>`,blk=(h,p,t)=>t?`<div><h3>${h}</h3><p class="muted small" style="margin:2px 0 10px">${p}</p>${t}</div>`:'';
@@ -588,45 +596,63 @@ function extraFor(k,name,yr){const p=PK.picks.find(x=>key(x.f,x.y)===k),c=CI.fil
   if(!seenIt&&x)h+=`<p style="margin-top:12px">${E(x.why)}</p>${refs(x.b)}`;h+='<p class="small" id="d-on" style="margin-top:12px"></p>';
   if(!seenIt)h+=`<button type="button" class="link small" style="text-align:left" id="d-hide">${HD[k]?'Hidden from Discover. Show it again':'Seen it or not for me: hide it from Discover'}</button>`;return h}
 function extraRun(k,name,yr){if($('d-hide'))$('d-hide').onclick=()=>{if(HD[k])delete HD[k];else HD[k]=1;ls('film-diary-hide',JSON.stringify(HD));$('d-hide').textContent=HD[k]?'Hidden from Discover. Show it again':'Seen it or not for me: hide it from Discover';if(S.v==='discover')draw.discover()};
-  const p=PK.picks.find(x=>key(x.f,x.y)===k),say=(s,l)=>{if(openAt===k&&$('d-on'))$('d-on').innerHTML=s?`Streaming on <b>${E(names(s))}</b>${l?` (<a href="${E(l)}">details</a>)`:''}`:''};
+  const p=PK.picks.find(x=>key(x.f,x.y)===k),say=(s,l)=>{if(openAt===k&&$('d-on'))$('d-on').innerHTML=s?`Streaming on <b>${E(names(s))}</b>${l?` (<a href="${E(l)}" target="_blank" rel="noopener">details</a>)`:''}`:''};
   if(p?.on&&!W[k])say(p.on);where(k,name,yr).then(c=>{if(!c)return;if(c[1])say(c[1],c[2]);else if(openAt===k&&$('d-on'))$('d-on').innerHTML='<span class="muted">Not on your four services right now.</span>'}).catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv],[data-mv]');if(!b)return;const a='sv' in b.dataset;if(a)sv=b.dataset.sv;else mv=b.dataset.mv;draw[a?'discover':'cinema']();if(a)stage();document.querySelector(a?`[data-sv="${sv}"]`:`[data-mv="${mv}"]`)?.focus()});
 
 const VIEWS=['home','discover','cinema','analysis','diary','films','reviews','lists','watchlist','stats'],FIELDS=['d-q','d-y','d-k','f-q','f-r','f-d','f-s','r-q','r-y','r-s','w-q','w-d','w-s'];
-function save(){const o={};FIELDS.forEach(i=>o[i]=$(i).value);try{localStorage.setItem('film-diary-ui',JSON.stringify(o))}catch{}return o}
+function save(){const o={};FIELDS.forEach(i=>o[i]=$(i).value);ls('film-diary-ui',JSON.stringify(o));try{sessionStorage.setItem('film-diary-here','1')}catch{}return o}
 const over=()=>document.querySelector('.top').classList.toggle('over',scrollY<60);addEventListener('scroll',over,{passive:true});
 const hh=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px'));hh.observe(document.querySelector('.top'));
 const step=n=>{const [y,m]=S.m.split('-').map(Number),d=new Date(y,m-1+n,1);S.m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');S.d=60;draw.diary();stage()};
 $('c-p').onclick=()=>step(-1);$('c-x').onclick=()=>step(1);$('c-mo').onchange=$('c-yr').onchange=()=>{const w=$('c-yr').value+'-'+$('c-mo').value.padStart(2,'0'),now=new Date(),hi=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');S.m=w>hi?hi:w;S.d=60;draw.diary();stage()};
-function show(v,top){S.v=VIEWS.includes(v)?v:'home';VIEWS.forEach(x=>$(x).hidden=x!==S.v);document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+S.v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});draw[S.v]();stage();if(top)scrollTo(0,0);over()}
+function show(v){S.v=VIEWS.includes(v)?v:'home';VIEWS.forEach(x=>$(x).hidden=x!==S.v);document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+S.v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});draw[S.v]();stage();over()}
 function fill(){if(!S.m)S.m=D[0].w.slice(0,7);const ys=[...new Set(D.map(e=>e.w.slice(0,4)))].sort().reverse(),cy=String(new Date().getFullYear());$('c-mo').innerHTML=MON.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');$('c-yr').innerHTML=[...new Set([cy,...ys])].sort().reverse().map(x=>`<option>${E(x)}</option>`).join('');const ds=a=>[...new Set(a.map(x=>dec(x.y)).filter(Boolean))].sort((a,b)=>b-a).map(d=>[d,d+'s']);
   opts('d-y','All years',ys);opts('r-y','All years',[...new Set(D.filter(e=>e.t).map(e=>e.w.slice(0,4)))].sort().reverse());opts('f-r','All ratings',[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(r=>[r,star(r)]));opts('f-d','All decades',ds([...F.values()]));opts('w-d','All decades',ds(wl))}
 function status(s){if(!s)return;const t=new Date(s.checkedAt);if(isNaN(t))return;const d=new Date(),day=x=>x.toDateString(),y=new Date(d);y.setDate(d.getDate()-1);
   const when=(day(t)===day(d)?'today':day(t)===day(y)?'yesterday':t.getDate()+' '+MON[t.getMonth()])+' at '+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  $('sync').textContent=s.ok===false?`The last check, ${when}, could not read Letterboxd. It tries again the next morning.`:`Letterboxd checked ${when}. ${s.added>0?s.added+(s.added===1?' new entry':' new entries')+' added.':'Nothing new.'}`}
+  $('sync').textContent=s.ok===false?`The last check, ${when}, could not read Letterboxd. It tries again the next morning.`:d-t>2.5*DAY?`Letterboxd was last checked on ${when}, so newer films may be missing here.`:`Letterboxd checked ${when}. ${s.added>0?s.added+(s.added===1?' new entry':' new entries')+' added.':'Nothing new.'}`}
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-film],[data-list],[data-rate],[data-all],[data-month],[data-jump]');if(!b)return;
   if(b.dataset.month){S.m=b.dataset.month;S.d=60;for(const i of ['d-q','d-y','d-k'])$(i).value='';save();location.hash='diary'}
   else if('jump' in b.dataset)$('d-w').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  else if(b.dataset.film)open(b.dataset.film,b.dataset.f,b.dataset.y);
-  else if(b.dataset.list){L=b.dataset.list;$('dlg').close();if(S.v==='lists')show('lists',1);else location.hash='lists'}
+  else if(b.dataset.film)view(b.dataset.film,b.dataset.f,b.dataset.y);
+  else if(b.dataset.list){const h='lists/'+b.dataset.list;if(location.hash==='#'+h)$('dlg').close();else location.hash=h}
   else if(b.dataset.rate){$('f-r').value=b.dataset.rate;$('f-q').value='';$('f-d').value='';S.f=60;save();location.hash='films'}
-  else{b.previousElementSibling.classList.remove('clamp');b.remove()}});
+  else{wasRead.add(+b.dataset.all);b.previousElementSibling.classList.remove('clamp');b.hidden=true}});
 $('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-$('l-b').onclick=()=>{L=null;show('lists',1)};
-for(const [p,v,n] of [['d','diary',60],['f','films',60],['r','reviews',20],['w','watchlist',60]]){$(p+'-m').onclick=()=>{S[p]+=n*2;draw[v]()};FIELDS.filter(i=>i[0]===p).forEach(i=>$(i).addEventListener('input',()=>{S[p]=n;save();draw[v]()}))}
-document.querySelector('.top nav').addEventListener('click',e=>{if(e.target.hash==='#lists'){L=null;if(S.v==='lists')show('lists',1)}});
-addEventListener('hashchange',()=>show(location.hash.slice(1),1));
+$('l-b').onclick=()=>{if(history.state?.fl)history.back();else location.hash='lists'};
+for(const [p,v,n] of [['d','diary',60],['f','films',60],['r','reviews',20],['w','watchlist',60]]){$(p+'-m').onclick=()=>{S[p]+=n*2;draw[v]()};FIELDS.filter(i=>i[0]===p).forEach(i=>$(i).addEventListener('input',()=>{S[p]=n;save();draw[v]()}));
+  $(p+'-c').onclick=()=>{FIELDS.filter(i=>i[0]===p&&i!==p+'-s').forEach(i=>$(i).value='');S[p]=n;save();draw[v]();stage();if(p==='d')scrollTo(0,0);else $(p+'-q').focus({preventScroll:true})}}
+/* Every page, list and opened film is a step in the browser's history: Back closes a film, leaves a list, and returns to the same spot */
+const spot={},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);let cur='',quiet=0,goal=0;history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(cur)spot[cur]=scrollY},{passive:true});
+const shut=()=>{openAt='';if($('dlg').open){quiet=1;$('dlg').close()}};
+function route(){let s=history.state;const neu=!s?.id,[v0,id]=location.hash.slice(1).split('/'),v=VIEWS.includes(v0)?v0:'home',l=v==='lists'&&lists.some(x=>x.id===id)?id:null,same=cur&&S.v===v&&(v!=='lists'||L===l);
+  if(neu)history.replaceState(s={id:uid(),fl:!!l&&!!cur&&S.v==='lists'&&!L},'');if(s.id===cur)return;const y=goal=neu?0:spot[s.id]||0;cur=s.id;
+  if(!same){L=l;show(v);scrollTo(0,y)}else if(neu)scrollTo(0,0);
+  if(s.film)open(...s.film);else shut()}
+addEventListener('popstate',route);addEventListener('hashchange',()=>{route();scrollTo(0,goal)}); // the browser itself jumps to the section, after popstate
+function view(k,f,y){const s=history.state,d=($('dlg').open&&s?.dlg||0)+1,id=uid();spot[id]=scrollY;cur=id;history.pushState({id,dlg:d,film:[k,f||'',y||'']},'');open(k,f,y)}
+$('dlg').addEventListener('close',()=>{openAt='';if(quiet){quiet=0;return}const d=history.state?.dlg;if(d)history.go(-d)});
 
 const fresh=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
-async function live(){const [a,s]=await Promise.allSettled([fresh('new.json'),fresh('sync.json')]);if(a.status==='fulfilled'&&Array.isArray(a.value)){extra=a.value;merge();fill();draw[S.v]();stage()}if(s.status==='fulfilled')status(s.value)}
-async function boot(){
-  try{[base,lists,wl,rated]=await Promise.all(['entries.json','lists.json','watchlist.json','rated.json'].map(fresh))}
+/* the files are written by a daily job: a broken row or file must never take the rest down */
+const rows=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.f).map(x=>({...x,f:String(x.f),y:String(x.y??'')})),refOk=a=>(Array.isArray(a)?a:[]).filter(z=>Array.isArray(z)&&z[0]).map(z=>[String(z[0]),String(z[1]??''),...z.slice(2)]);
+let got='',day='';
+async function live(first){const [a,s]=await Promise.allSettled([fresh('new.json'),fresh('sync.json')]),ok=a.status==='fulfilled'&&Array.isArray(a.value),t=today(),j=ok?JSON.stringify(a.value):got;
+  if(ok)extra=a.value;if(!first&&(j!==got||t!==day)){merge();fill();draw[S.v]();if(S.v!=='home')heroPic(D[0]);stage()}got=j;day=t;
+  if(s.status==='fulfilled')status(s.value);if(!ok&&navigator.onLine)$('sync').textContent='The newest films could not be loaded just now, so the last few may be missing here.'}
+async function boot(){let li,wa,ra;
+  try{[base,li,wa,ra]=await Promise.all(['entries.json','lists.json','watchlist.json','rated.json'].map((f,i)=>i?fresh(f).catch(()=>[]):fresh(f)));base=rows(base).filter(e=>isDay(e.w));if(!base.length)throw 0}
   catch{$('wait').textContent='Your diary could not be loaded. Reload the page to try again.';return}
-  await Promise.all([fresh('picks.json').then(x=>{if(Array.isArray(x.picks))PK=x}),fresh('cinema.json').then(x=>{if(Array.isArray(x.films))CI=x}),fresh('analysis.json').then(x=>{if(Array.isArray(x.found))AN=x})].map(q=>q.catch(()=>{})));
-  tint(document.documentElement,T.last);merge();fill();let u={};try{u=JSON.parse(localStorage.getItem('film-diary-ui')||'{}')}catch{}
-  FIELDS.forEach(i=>{if(typeof u[i]==='string'){const o=$(i).value;$(i).value=u[i];if($(i).selectedIndex===-1)$(i).value=o}});
-  $('wait').hidden=true;keyUi();heroPic(D[0]);show(location.hash.slice(1)||'home');live().catch(()=>{})}
+  lists=(Array.isArray(li)?li:[]).filter(l=>l&&l.id&&l.name).map(l=>({...l,id:String(l.id),items:rows(l.items)}));wl=rows(wa);rated=rows(ra);
+  const films=a=>rows(a).map(x=>({...x,b:refOk(x.b)}));
+  await Promise.all([live(1),fresh('picks.json').then(x=>{if(Array.isArray(x?.picks)){PK={...x,groups:(Array.isArray(x.groups)?x.groups:[]).filter(g=>g&&g.id),picks:films(x.picks)};if(PK.picks.some(p=>!PK.groups.some(g=>g.id===p.g))){PK.picks.forEach(p=>{if(!PK.groups.some(g=>g.id===p.g))p.g='more'});PK.groups.push({id:'more',name:'More picks'})}}}),fresh('cinema.json').then(x=>{if(Array.isArray(x?.films))CI={...x,films:films(x.films).map(f=>({...f,d:isDay(f.d)?f.d:'',till:isDay(f.till)?f.till:isDay(f.d)||!f.d?'':'0'}))}}),fresh('analysis.json').then(x=>{if(Array.isArray(x?.found))AN={...x,lead:Array.isArray(x.lead)?x.lead:[],found:x.found.filter(Boolean).map(f=>({...f,b:refOk(f.b)})),scale:refOk(x.scale),second:refOk(x.second)}})].map(q=>q.catch(()=>{})));
+  tint(document.documentElement,T.last);merge();fill();let u={},here;try{u=JSON.parse(ls('film-diary-ui')||'{}')||{};here=sessionStorage.getItem('film-diary-here')}catch{}
+  /* the sort order is remembered for good, a search or filter only until the app is closed */
+  FIELDS.forEach(i=>{if(typeof u[i]==='string'&&(here||i.endsWith('-s'))){const o=$(i).value;$(i).value=u[i];if($(i).selectedIndex===-1)$(i).value=o}});
+  $('wait').hidden=true;keyUi();heroPic(D[0]);route()}
 boot();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.length)live().catch(()=>{})});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
