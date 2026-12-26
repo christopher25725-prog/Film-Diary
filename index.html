@@ -632,7 +632,8 @@ function route(){let s=history.state;const neu=!s?.id,[v0,id]=location.hash.slic
   if(neu)history.replaceState(s={id:uid(),fl:!!l&&!!cur&&S.v==='lists'&&!L},'');if(s.id===cur)return;const y=goal=neu?0:spot[s.id]||0;cur=s.id;
   if(!same){L=l;show(v);scrollTo(0,y)}else if(neu)scrollTo(0,0);
   if(s.film)open(...s.film);else shut()}
-addEventListener('popstate',route);addEventListener('hashchange',()=>{route();scrollTo(0,goal)}); // the browser itself jumps to the section, after popstate
+addEventListener('popstate',()=>{if(history.state?.id)route()}); // Back and Forward. A tapped link waits for hashchange: drawn any earlier, the browser would jump to the section itself
+addEventListener('hashchange',()=>{route();scrollTo(0,goal)});
 function view(k,f,y){const s=history.state,d=($('dlg').open&&s?.dlg||0)+1,id=uid();spot[id]=scrollY;cur=id;history.pushState({id,dlg:d,film:[k,f||'',y||'']},'');open(k,f,y)}
 $('dlg').addEventListener('close',()=>{openAt='';if(quiet){quiet=0;return}const d=history.state?.dlg;if(d)history.go(-d)});
 
