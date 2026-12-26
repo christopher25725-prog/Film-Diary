@@ -1,6 +1,6 @@
 // Film Diary offline helper: keeps a copy of the app and its data so it opens without internet.
 // Network first, so a new version or a new film on GitHub is picked up whenever you're online.
-const CACHE = "film-diary-shell-v7";
+const CACHE = "film-diary-shell-v8";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
   "./entries.json", "./new.json", "./lists.json", "./watchlist.json", "./rated.json", "./sync.json",
   "./picks.json", "./cinema.json", "./analysis.json",
@@ -21,16 +21,20 @@ self.addEventListener("activate", e => {
   })());
 });
 
+let weak = 0; // when a request last took too long
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || !req.url.startsWith(self.registration.scope)) return; // posters come straight from TMDB
-  e.respondWith(
-    fetch(req.mode === "navigate" ? new Request(req.url, {cache: "no-cache"}) : req, req.mode === "navigate" ? undefined : {cache: "no-cache"}) // always ask GitHub if there's something newer: it lets browsers keep files for 10 minutes
-      .then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-        return res;
-      })
-      .catch(() => caches.open(CACHE).then(c => c.match(req, {ignoreSearch: true})
-        .then(hit => hit || (req.mode === "navigate" ? c.match("./index.html") : Response.error()))))
-  );
+  const nav = req.mode === "navigate";
+  const net = fetch(nav ? new Request(req.url, {cache: "no-cache"}) : req, nav ? undefined : {cache: "no-cache"}) // always ask GitHub if there's something newer: it lets browsers keep files for 10 minutes
+    .then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    });
+  const saved = () => caches.open(CACHE).then(c => c.match(req, {ignoreSearch: true}).then(hit => hit || (nav ? c.match("./index.html") : undefined)));
+  let done = false;
+  const slow = new Promise((_, no) => setTimeout(() => { if (!done) weak = Date.now(); no(new Error("slow")); }, Date.now() - weak < 30000 ? 500 : 4000)); // a very weak connection: open with the saved copy instead of waiting
+  net.then(() => { done = true; weak = 0; }, () => { done = true; });
+  e.respondWith(Promise.race([net, slow]).catch(async () => (await saved()) || net.catch(() => Response.error())));
+  e.waitUntil(net.catch(() => {}));
 });
