@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-27",
  "groups": [
   {
    "id": "top",
@@ -36,15 +36,91 @@
  ],
  "picks": [
   {
-   "f": "Ready or Not: Here I Come",
-   "y": "2026",
-   "on": "d",
+   "f": "The Secret of NIMH",
+   "y": "1982",
+   "on": "p",
    "g": "top",
-   "why": "The sequel to the film you call your most rewatched of recent years. More families, more hunting, and the same mean sense of fun.",
+   "why": "On your watchlist since 2023, and on Prime from 1 January. A widowed mouse has to save her home, by the director of The Land Before Time. Small animals, real danger, much like Watership Down.",
    "b": [
     [
-     "Ready or Not",
+     "Watership Down",
+     "1978"
+    ],
+    [
+     "The Land Before Time",
+     "1988"
+    ]
+   ]
+  },
+  {
+   "f": "Paths of Glory",
+   "y": "1957",
+   "on": "p",
+   "g": "top",
+   "why": "On Prime from 1 January. Kubrick puts three soldiers on trial for a general’s mistake. Half trench war, half courtroom, and done in under ninety minutes.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ],
+    [
+     "1917",
      "2019"
+    ],
+    [
+     "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+     "1964"
+    ]
+   ]
+  },
+  {
+   "f": "No Other Choice",
+   "y": "2025",
+   "on": "h",
+   "g": "top",
+   "why": "A laid-off man starts removing the other applicants. Park Chan-wook, black comedy, and you were on board with Falling Down.",
+   "b": [
+    [
+     "Falling Down",
+     "1993"
+    ],
+    [
+     "Oldboy",
+     "2003"
+    ]
+   ]
+  },
+  {
+   "f": "Anatomy of a Fall",
+   "y": "2023",
+   "on": "n",
+   "g": "top",
+   "why": "A courtroom takes a marriage apart. Sandra Hüller again, in a far better film than Rose.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ],
+    [
+     "Rose",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "f": "Rental Family",
+   "y": "2025",
+   "on": "d",
+   "g": "top",
+   "why": "Brendan Fraser plays stand-in relatives for strangers in Tokyo. Wholesome in the way I Swear was.",
+   "b": [
+    [
+     "I Swear",
+     "2025"
+    ],
+    [
+     "Tampopo",
+     "1985"
     ]
    ]
   },
@@ -52,7 +128,7 @@
    "f": "Wind River",
    "y": "2017",
    "on": "hp",
-   "g": "top",
+   "g": "thriller",
    "why": "You keep saying nothing good and grimy came out after Prisoners. This did, four years later: a murder on a snowbound reservation, few words, real weight.",
    "b": [
     [
@@ -62,53 +138,6 @@
     [
      "Sicario",
      "2015"
-    ]
-   ]
-  },
-  {
-   "f": "Weapons",
-   "y": "2025",
-   "on": "h",
-   "g": "top",
-   "why": "A whole class of children vanishes one night. Small-town mystery, your favourite setting, from the director of Barbarian.",
-   "b": [
-    [
-     "Barbarian",
-     "2022"
-    ],
-    [
-     "Get Out",
-     "2017"
-    ]
-   ]
-  },
-  {
-   "f": "A Few Good Men",
-   "y": "1992",
-   "on": "h",
-   "g": "top",
-   "why": "People in rooms, arguing, until someone breaks. The closest thing on your services to what you loved about 12 Angry Men.",
-   "b": [
-    [
-     "12 Angry Men",
-     "1957"
-    ]
-   ]
-  },
-  {
-   "f": "Godzilla Minus One",
-   "y": "2023",
-   "on": "n",
-   "g": "top",
-   "why": "You like giant monsters, but none of the American Godzillas got past three stars. Here the people matter as much as the monster. Already on your watchlist.",
-   "b": [
-    [
-     "Godzilla",
-     "2014"
-    ],
-    [
-     "Godzilla vs. Kong",
-     "2021"
     ]
    ]
   },
@@ -139,23 +168,6 @@
     [
      "Prisoners",
      "2013"
-    ]
-   ]
-  },
-  {
-   "f": "No Other Choice",
-   "y": "2025",
-   "on": "h",
-   "g": "thriller",
-   "why": "A laid-off man starts removing the other applicants. Park Chan-wook, black comedy, and you were on board with Falling Down.",
-   "b": [
-    [
-     "Falling Down",
-     "1993"
-    ],
-    [
-     "Oldboy",
-     "2003"
     ]
    ]
   },
@@ -242,6 +254,66 @@
     [
      "Prisoners",
      "2013"
+    ]
+   ]
+  },
+  {
+   "f": "Runaway Train",
+   "y": "1985",
+   "on": "p",
+   "g": "thriller",
+   "why": "On Prime from 1 January. Two escaped convicts hide on a train in Alaska, and then nobody is driving it. It could surprise you the way Breakdown did.",
+   "b": [
+    [
+     "Breakdown",
+     "1997"
+    ]
+   ]
+  },
+  {
+   "f": "The Girl with the Dragon Tattoo",
+   "y": "2011",
+   "on": "",
+   "g": "thriller",
+   "why": "HBO Max gets it in the second half of January. An old disappearance, a cold island and a family with secrets, directed by David Fincher. You keep asking for thrillers like Prisoners, so here is one from two years earlier.",
+   "b": [
+    [
+     "Se7en",
+     "1995"
+    ],
+    [
+     "Prisoners",
+     "2013"
+    ]
+   ]
+  },
+  {
+   "f": "Ready or Not: Here I Come",
+   "y": "2026",
+   "on": "d",
+   "g": "horror",
+   "why": "The sequel to the film you call your most rewatched of recent years. More families, more hunting, and the same mean sense of fun.",
+   "b": [
+    [
+     "Ready or Not",
+     "2019"
+    ]
+   ]
+  },
+  {
+   "f": "Weapons",
+   "y": "2025",
+   "on": "h",
+   "g": "horror",
+   "why": "A whole class of children vanishes one night. Small-town mystery, your favourite setting, from the director of Barbarian.",
+   "b": [
+    [
+     "Barbarian",
+     "2022"
+    ],
+    [
+     "Get Out",
+     "2017"
     ]
    ]
   },
@@ -443,6 +515,19 @@
    ]
   },
   {
+   "f": "A Few Good Men",
+   "y": "1992",
+   "on": "h",
+   "g": "rooms",
+   "why": "People in rooms, arguing, until someone breaks. The closest thing on your services to what you loved about 12 Angry Men.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ]
+   ]
+  },
+  {
    "f": "Hallow Road",
    "y": "2025",
    "on": "p",
@@ -472,23 +557,6 @@
     ],
     [
      "The Invite",
-     "2026"
-    ]
-   ]
-  },
-  {
-   "f": "Anatomy of a Fall",
-   "y": "2023",
-   "on": "n",
-   "g": "rooms",
-   "why": "A courtroom takes a marriage apart. Sandra Hüller again, in a far better film than Rose.",
-   "b": [
-    [
-     "12 Angry Men",
-     "1957"
-    ],
-    [
-     "Rose",
      "2026"
     ]
    ]
@@ -533,6 +601,40 @@
     [
      "12 Angry Men",
      "1957"
+    ]
+   ]
+  },
+  {
+   "f": "Three Thousand Years of Longing",
+   "y": "2022",
+   "on": "p",
+   "g": "rooms",
+   "why": "On Prime from 1 January. A scholar and a djinn sit in a hotel room and tell stories. George Miller made it between two Mad Max films, and it is nothing like either.",
+   "b": [
+    [
+     "Mad Max: Fury Road",
+     "2015"
+    ],
+    [
+     "The Invite",
+     "2026"
+    ]
+   ]
+  },
+  {
+   "f": "Godzilla Minus One",
+   "y": "2023",
+   "on": "n",
+   "g": "worlds",
+   "why": "You like giant monsters, but none of the American Godzillas got past three stars. Here the people matter as much as the monster. Already on your watchlist.",
+   "b": [
+    [
+     "Godzilla",
+     "2014"
+    ],
+    [
+     "Godzilla vs. Kong",
+     "2021"
     ]
    ]
   },
@@ -679,6 +781,40 @@
     [
      "The Crow",
      "1994"
+    ]
+   ]
+  },
+  {
+   "f": "Good Luck, Have Fun, Don't Die",
+   "y": "2026",
+   "on": "",
+   "g": "worlds",
+   "why": "Netflix gets it on 13 January. A man from the future recruits the guests of a diner against an AI, over and over again. By Gore Verbinski, who made the first Pirates.",
+   "b": [
+    [
+     "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "2003"
+    ],
+    [
+     "Edge of Tomorrow",
+     "2014"
+    ]
+   ]
+  },
+  {
+   "f": "Battle Royale",
+   "y": "2000",
+   "on": "",
+   "g": "worlds",
+   "why": "A school class, an island, one survivor. You wanted The Hunger Games to hit harder. This one does, and it came first.",
+   "b": [
+    [
+     "The Hunger Games",
+     "2012"
+    ],
+    [
+     "The Long Walk",
+     "2025"
     ]
    ]
   },
@@ -885,23 +1021,6 @@
    ]
   },
   {
-   "f": "Rental Family",
-   "y": "2025",
-   "on": "d",
-   "g": "lane",
-   "why": "Brendan Fraser plays stand-in relatives for strangers in Tokyo. Wholesome in the way I Swear was.",
-   "b": [
-    [
-     "I Swear",
-     "2025"
-    ],
-    [
-     "Tampopo",
-     "1985"
-    ]
-   ]
-  },
-  {
    "f": "Monster",
    "y": "2023",
    "on": "p",
@@ -954,6 +1073,23 @@
     [
      "Warrior",
      "2011"
+    ]
+   ]
+  },
+  {
+   "f": "Once Upon a Time... in Hollywood",
+   "y": "2019",
+   "on": "",
+   "g": "lane",
+   "why": "HBO Max gets it on 5 January. The Tarantino that is missing from your diary. Slow and loose for a long time, but you gave Pulp Fiction and Jackie Brown four stars each.",
+   "b": [
+    [
+     "Pulp Fiction",
+     "1994"
+    ],
+    [
+     "Jackie Brown",
+     "1997"
     ]
    ]
   }

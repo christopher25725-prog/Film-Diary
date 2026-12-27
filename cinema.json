@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-27",
  "films": [
   {
    "f": "Dune: Part Three",
@@ -41,6 +41,28 @@
    ]
   },
   {
+   "f": "Ink",
+   "y": "2026",
+   "d": "2027-01-14",
+   "v": "maybe",
+   "why": "Rupert Murdoch buys The Sun in 1969 and lets an editor off the leash. It began as a stage play, and you liked The Invite for being basically one. The catch is Danny Boyle: Slumdog Millionaire got two and a half.",
+   "b": [
+    [
+     "The Invite",
+     "2026"
+    ],
+    [
+     "Nuremberg",
+     "2025"
+    ],
+    [
+     "Slumdog Millionaire",
+     "2008"
+    ]
+   ],
+   "soft": 1
+  },
+  {
    "f": "Witch on the Holy Night",
    "y": "2026",
    "d": "2027-01-26",
@@ -56,6 +78,25 @@
      "2025"
     ]
    ]
+  },
+  {
+   "f": "Manhunter",
+   "y": "1986",
+   "d": "2027-02-02",
+   "v": "maybe",
+   "why": "Michael Mann’s first go at the Red Dragon story, back in cinemas as a Final Cut. You gave the 2002 version three and a half. Only one source lists the date, so check your cinema before you put a coat on.",
+   "b": [
+    [
+     "Red Dragon",
+     "2002"
+    ],
+    [
+     "The Silence of the Lambs",
+     "1991"
+    ]
+   ],
+   "soft": 1,
+   "de": "Manhunter – Roter Drache"
   },
   {
    "f": "Remain",
@@ -203,6 +244,28 @@
    "soft": 1
   },
   {
+   "f": "Paper Tiger",
+   "y": "2026",
+   "d": "2027-04-08",
+   "v": "maybe",
+   "why": "Two brothers in 1980s New York get into business with the Russian mafia. Crime and family are your ground, but James Gray’s The Lost City of Z only got three stars.",
+   "b": [
+    [
+     "The Departed",
+     "2006"
+    ],
+    [
+     "Warrior",
+     "2011"
+    ],
+    [
+     "The Lost City of Z",
+     "2016"
+    ]
+   ],
+   "soft": 1
+  },
+  {
    "f": "Spaceballs: The New One",
    "y": "2027",
    "d": "2027-04-22",
@@ -282,6 +345,27 @@
    ]
   },
   {
+   "f": "Shrek 5",
+   "y": "2027",
+   "d": "2027-06-30",
+   "v": "maybe",
+   "why": "You watched the first three in one day last December and none fell below three stars that day. A late sequel all the same, and you know how those go.",
+   "b": [
+    [
+     "Shrek",
+     "2001"
+    ],
+    [
+     "Shrek 2",
+     "2004"
+    ],
+    [
+     "Shrek the Third",
+     "2007"
+    ]
+   ]
+  },
+  {
    "f": "Man of Tomorrow",
    "y": "2027",
    "d": "2027-07-08",
@@ -297,6 +381,42 @@
      "2021"
     ]
    ]
+  },
+  {
+   "f": "The Mummy: Book of the Dead",
+   "y": "2027",
+   "d": "2027-10-14",
+   "v": "maybe",
+   "why": "You love Egyptian mythology and gave the 1999 film three and a half. The second one already felt like a step down to you, so hope for the first and expect the second.",
+   "b": [
+    [
+     "The Mummy",
+     "1999"
+    ],
+    [
+     "The Mummy Returns",
+     "2001"
+    ]
+   ],
+   "de": "Die Mumie – Das Buch der Toten"
+  },
+  {
+   "f": "24 Jump Street",
+   "y": "2027",
+   "d": "2027-12-09",
+   "v": "maybe",
+   "why": "In 2024 you asked when the Men in Black crossover would come. This is probably not it, but both earlier films got three and a half from you.",
+   "b": [
+    [
+     "21 Jump Street",
+     "2012"
+    ],
+    [
+     "22 Jump Street",
+     "2014"
+    ]
+   ],
+   "soft": 1
   },
   {
    "f": "Avengers: Secret Wars",
