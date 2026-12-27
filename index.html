@@ -515,14 +515,16 @@ const known=(f,y)=>[0,1,-1].some(d=>F.has(key(f,y?+y+d:'')));
 async function where(k,f,y){const c=W[k];if(c&&Date.now()-c[0]<3*DAY)return c;if(!online())return c||null;await want(k,f,y);const p=P[k];if(!p||!p[2])return c||null;
   const r=(await TM.get('/'+(p[1]==='tv'?'tv':'movie')+'/'+(+p[2])+'/watch/providers')).results?.DE||{},s=[...new Set([...(r.flatrate||[]),...(r.free||[]),...(r.ads||[])].map(x=>svc(x.provider_name)))].filter(Boolean).join('');
   keepW();return W[k]=[Date.now(),s,safeUrl(r.link)]}
-const onOf=x=>{const c=W[key(x.f,x.y)];return c&&(online()||c[0]>(Date.parse(PK.updated)||0))?c[1]:x.on||''};
+/* a pick with "from" is not out yet: until that day the page says when it comes */
+const soonOn=x=>!!x.from&&today()<x.from,onAt=x=>names(x.on||'')+' from '+(+x.from.slice(8))+' '+MON[+x.from.slice(5,7)-1],label=(x,o)=>soonOn(x)&&!W[key(x.f,x.y)]?.[1]?onAt(x):names(o);
+const onOf=x=>{const c=W[key(x.f,x.y)];if(x.from&&(!c||c[0]<Date.parse(x.from)))return c?.[1]||x.on||'';return c&&(online()||c[0]>(Date.parse(PK.updated)||0))?c[1]:x.on||''};
 const names=s=>[...s].map(c=>SV[c]).filter(Boolean).join(', ');
 const refs=b=>{const a=(b||[]).filter(([f,y])=>F.has(key(f,y)));return a.length?`<div class="ref">${a.map(([f,y])=>`<button type="button" data-film="${E(key(f,y))}">${E(f)} <span class="stars">${star(F.get(key(f,y)).r)}</span></button>`).join('')}</div>`:''};
-const card=(x,o)=>`<article>${post(x.f,x.y)}<div><h3 ${at(x.f,x.y)}>${E(x.f)} <span class="muted small">${E(x.y)}</span></h3><span class="on">${E(names(o))}</span>${x.why?`<p>${E(x.why)}</p>`:''}${refs(x.b)}</div></article>`;
+const card=(x,o)=>`<article>${post(x.f,x.y)}<div><h3 ${at(x.f,x.y)}>${E(x.f)} <span class="muted small">${E(x.y)}</span></h3><span class="on">${E(label(x,o))}</span>${x.why?`<p>${E(x.why)}</p>`:''}${refs(x.b)}</div></article>`;
 let wAll=0,liveRun=0,liveMsg='';
 draw.discover=()=>{const pass=o=>o&&(!sv||o.includes(sv)),hid=x=>HD[key(x.f,x.y)],open_=PK.picks.filter(x=>!known(x.f,x.y)&&!hid(x)),pk=open_.map(x=>({x,o:onOf(x)}));
   $('v-s').innerHTML=[['','All four'],...Object.entries(SV)].map(([i,n])=>`<button type="button" data-sv="${i}" aria-pressed="${sv===i}">${n}</button>`).join('');
-  $('v-p').innerHTML=PK.groups.map(g=>{const a=pk.filter(p=>p.x.g===g.id&&pass(p.o));return a.length?`<h3 class="sh">${E(g.name)}</h3><div class="${g.id==='top'?'top5':'prow'}">${a.map(p=>g.id==='top'?`<article>${wd(p.x.f,p.x.y)}<h3 ${at(p.x.f,p.x.y)}>${E(p.x.f)} <span class="muted small">${E(p.x.y)}</span></h3><span class="on">${E(names(p.o))}</span><p>${E(p.x.why)}</p>${refs(p.x.b)}</article>`:card(p.x,p.o)).join('')}</div>`:''}).join('')||'<p class="muted" style="margin-top:28px">None of my picks are on this service right now.</p>';
+  $('v-p').innerHTML=PK.groups.map(g=>{const a=pk.filter(p=>p.x.g===g.id&&pass(p.o));return a.length?`<h3 class="sh">${E(g.name)}</h3><div class="${g.id==='top'?'top5':'prow'}">${a.map(p=>g.id==='top'?`<article>${wd(p.x.f,p.x.y)}<h3 ${at(p.x.f,p.x.y)}>${E(p.x.f)} <span class="muted small">${E(p.x.y)}</span></h3><span class="on">${E(label(p.x,p.o))}</span><p>${E(p.x.why)}</p>${refs(p.x.b)}</article>`:card(p.x,p.o)).join('')}</div>`:''}).join('')||'<p class="muted" style="margin-top:28px">None of my picks are on this service right now.</p>';
   const off=pk.filter(p=>!p.o).length;
   $('v-n').innerHTML=online()?E(liveMsg||'Checked for you in the last three days.')+(off?' '+N(off)+(off===1?' pick is':' picks are')+' not on your services at the moment and will appear when that changes.':''):`Checked on ${E(nice(PK.updated||'2026-12-24'))}. ${off?N(off)+' more picks wait for a live check. ':''}Add your TMDB key under <button type="button" class="link" id="v-k">Posters</button> and this page checks your services itself, searches your whole watchlist and finds more films like your favourites.`;
   if($('v-k'))$('v-k').onclick=()=>$('tm').click();
@@ -597,7 +599,7 @@ function extraFor(k,name,yr){const p=PK.picks.find(x=>key(x.f,x.y)===k),c=CI.fil
   if(!seenIt)h+=`<button type="button" class="link small" style="text-align:left" id="d-hide">${HD[k]?'Hidden from Discover. Show it again':'Seen it or not for me: hide it from Discover'}</button>`;return h}
 function extraRun(k,name,yr){if($('d-hide'))$('d-hide').onclick=()=>{if(HD[k])delete HD[k];else HD[k]=1;ls('film-diary-hide',JSON.stringify(HD));$('d-hide').textContent=HD[k]?'Hidden from Discover. Show it again':'Seen it or not for me: hide it from Discover';if(S.v==='discover')draw.discover()};
   const p=PK.picks.find(x=>key(x.f,x.y)===k),say=(s,l)=>{if(openAt===k&&$('d-on'))$('d-on').innerHTML=s?`Streaming on <b>${E(names(s))}</b>${l?` (<a href="${E(l)}" target="_blank" rel="noopener">details</a>)`:''}`:''};
-  if(p?.on&&!W[k])say(p.on);where(k,name,yr).then(c=>{if(!c)return;if(c[1])say(c[1],c[2]);else if(openAt===k&&$('d-on'))$('d-on').innerHTML='<span class="muted">Not on your four services right now.</span>'}).catch(()=>{})}
+  const wait=p&&soonOn(p)&&!W[k]?.[1];if(wait)$('d-on').textContent='On '+onAt(p);else if(p?.on&&!W[k])say(p.on);where(k,name,yr).then(c=>{if(!c)return;if(c[1])say(c[1],c[2]);else if(openAt===k&&$('d-on')&&!wait)$('d-on').innerHTML='<span class="muted">Not on your four services right now.</span>'}).catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv],[data-mv]');if(!b)return;const a='sv' in b.dataset;if(a)sv=b.dataset.sv;else mv=b.dataset.mv;draw[a?'discover':'cinema']();if(a)stage();document.querySelector(a?`[data-sv="${sv}"]`:`[data-mv="${mv}"]`)?.focus()});
 
 const VIEWS=['home','discover','cinema','analysis','diary','films','reviews','lists','watchlist','stats'],FIELDS=['d-q','d-y','d-k','f-q','f-r','f-d','f-s','r-q','r-y','r-s','w-q','w-d','w-s'];
