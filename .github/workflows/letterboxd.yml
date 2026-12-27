@@ -1,0 +1,30 @@
+name: Daily Letterboxd check
+on:
+  schedule:
+    - cron: "41 5 * * *" # 06:41 in German winter time, 07:41 in summer
+  workflow_dispatch:
+  push:
+    paths: ["tools/letterboxd.py", ".github/workflows/letterboxd.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency: letterboxd
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: lb
+        run: python3 tools/letterboxd.py
+      - name: Save
+        env:
+          FILMS: ${{ steps.lb.outputs.films }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add new.json sync.json
+          git commit -m "Letterboxd check $(date -u +%F)${FILMS:+: $FILMS}"
+          git push || { git pull --rebase && git push; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
