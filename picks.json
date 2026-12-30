@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "groups": [
   {
    "id": "top",
@@ -36,93 +36,49 @@
  ],
  "picks": [
   {
-   "f": "The Secret of NIMH",
-   "y": "1982",
-   "on": "p",
-   "g": "top",
-   "why": "On your watchlist since 2023. A widowed mouse has to save her home, by the director of The Land Before Time. Small animals, real danger, much like Watership Down.",
-   "b": [
-    [
-     "Watership Down",
-     "1978"
-    ],
-    [
-     "The Land Before Time",
-     "1988"
-    ]
-   ],
-   "from": "2027-01-01"
-  },
-  {
-   "f": "Paths of Glory",
-   "y": "1957",
-   "on": "p",
-   "g": "top",
-   "why": "Kubrick puts three soldiers on trial for a general’s mistake. Half trench war, half courtroom, and done in under ninety minutes.",
-   "b": [
-    [
-     "12 Angry Men",
-     "1957"
-    ],
-    [
-     "1917",
-     "2019"
-    ],
-    [
-     "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
-     "1964"
-    ]
-   ],
-   "from": "2027-01-01"
-  },
-  {
-   "f": "No Other Choice",
-   "y": "2025",
-   "on": "h",
-   "g": "top",
-   "why": "A laid-off man starts removing the other applicants. Park Chan-wook, black comedy, and you were on board with Falling Down.",
-   "b": [
-    [
-     "Falling Down",
-     "1993"
-    ],
-    [
-     "Oldboy",
-     "2003"
-    ]
-   ]
-  },
-  {
-   "f": "Anatomy of a Fall",
-   "y": "2023",
+   "f": "Under the Shadow",
+   "y": "2016",
    "on": "n",
    "g": "top",
-   "why": "A courtroom takes a marriage apart. Sandra Hüller again, in a far better film than Rose.",
+   "why": "A mother and daughter in one Tehran flat during the war, and something else is in the building. Netflix lists it only until 6 January, so this one first.",
    "b": [
     [
-     "12 Angry Men",
-     "1957"
-    ],
-    [
-     "Rose",
-     "2026"
+     "The Witch",
+     "2015"
     ]
    ]
   },
   {
-   "f": "Rental Family",
-   "y": "2025",
-   "on": "d",
+   "f": "Once Upon a Time... in Hollywood",
+   "y": "2019",
+   "on": "n",
    "g": "top",
-   "why": "Brendan Fraser plays stand-in relatives for strangers in Tokyo. Wholesome in the way I Swear was.",
+   "why": "The Tarantino that is missing from your diary. Slow and loose for a long time, but you gave Pulp Fiction and Jackie Brown four stars each.",
    "b": [
     [
-     "I Swear",
-     "2025"
+     "Pulp Fiction",
+     "1994"
     ],
     [
-     "Tampopo",
-     "1985"
+     "Jackie Brown",
+     "1997"
+    ]
+   ]
+  },
+  {
+   "f": "The Name of the Rose",
+   "y": "1986",
+   "on": "h",
+   "g": "top",
+   "why": "Murders in a medieval abbey, with Sean Connery as the monk who thinks. After The Devils this is the natural next stop.",
+   "b": [
+    [
+     "The Devils",
+     "1971"
+    ],
+    [
+     "The Last Duel",
+     "2021"
     ]
    ]
   },
@@ -130,7 +86,7 @@
    "f": "Wind River",
    "y": "2017",
    "on": "hp",
-   "g": "thriller",
+   "g": "top",
    "why": "You keep saying nothing good and grimy came out after Prisoners. This did, four years later: a murder on a snowbound reservation, few words, real weight.",
    "b": [
     [
@@ -140,6 +96,41 @@
     [
      "Sicario",
      "2015"
+    ]
+   ]
+  },
+  {
+   "f": "The Night of the Hunter",
+   "y": "1955",
+   "on": "p",
+   "g": "top",
+   "why": "Robert Mitchum as a preacher who is after two children and their dead father’s money. He was the villain in the first Cape Fear, and this is him at his worst.",
+   "b": [
+    [
+     "Cape Fear",
+     "1991"
+    ],
+    [
+     "Frailty",
+     "2001"
+    ]
+   ],
+   "from": "2027-01-01"
+  },
+  {
+   "f": "No Other Choice",
+   "y": "2025",
+   "on": "h",
+   "g": "thriller",
+   "why": "A laid-off man starts removing the other applicants. Park Chan-wook, black comedy, and you were on board with Falling Down.",
+   "b": [
+    [
+     "Falling Down",
+     "1993"
+    ],
+    [
+     "Oldboy",
+     "2003"
     ]
    ]
   },
@@ -276,9 +267,9 @@
   {
    "f": "The Girl with the Dragon Tattoo",
    "y": "2011",
-   "on": "",
+   "on": "h",
    "g": "thriller",
-   "why": "HBO Max gets it in the second half of January. An old disappearance, a cold island and a family with secrets, directed by David Fincher. You keep asking for thrillers like Prisoners, so here is one from two years earlier.",
+   "why": "An old disappearance, a cold island and a family with secrets, directed by David Fincher. You keep asking for thrillers like Prisoners, so here is one from two years earlier.",
    "b": [
     [
      "Se7en",
@@ -288,7 +279,26 @@
      "Prisoners",
      "2013"
     ]
-   ]
+   ],
+   "from": "2027-01-20"
+  },
+  {
+   "f": "River's Edge",
+   "y": "1986",
+   "on": "p",
+   "g": "thriller",
+   "why": "A boy shows his friends a dead girl, and nobody calls the police. You said small town mysteries are your jam while Cold Creek Manor was failing at it. Also Keanu Reeves, long before The Matrix.",
+   "b": [
+    [
+     "Cold Creek Manor",
+     "2003"
+    ],
+    [
+     "The Matrix",
+     "1999"
+    ]
+   ],
+   "from": "2027-01-01"
   },
   {
    "f": "Ready or Not: Here I Come",
@@ -334,19 +344,6 @@
     [
      "The Witch",
      "2015"
-    ]
-   ]
-  },
-  {
-   "f": "Krampus",
-   "y": "2015",
-   "on": "n",
-   "g": "horror",
-   "why": "A Christmas creature feature with practical monsters and proper gremlin energy.",
-   "b": [
-    [
-     "Gremlins",
-     "1984"
     ]
    ]
   },
@@ -428,19 +425,6 @@
    ]
   },
   {
-   "f": "Under the Shadow",
-   "y": "2016",
-   "on": "n",
-   "g": "horror",
-   "why": "A mother and daughter in one Tehran flat during the war, and something else is in the building.",
-   "b": [
-    [
-     "The Witch",
-     "2015"
-    ]
-   ]
-  },
-  {
    "f": "Overlord",
    "y": "2018",
    "on": "d",
@@ -514,6 +498,23 @@
     [
      "Alien",
      "1979"
+    ]
+   ]
+  },
+  {
+   "f": "Anatomy of a Fall",
+   "y": "2023",
+   "on": "n",
+   "g": "rooms",
+   "why": "A courtroom takes a marriage apart. Sandra Hüller again, in a far better film than Rose.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ],
+    [
+     "Rose",
+     "2026"
     ]
    ]
   },
@@ -626,6 +627,46 @@
    "from": "2027-01-01"
   },
   {
+   "f": "Mother Mary",
+   "y": "2026",
+   "on": "h",
+   "g": "rooms",
+   "why": "A pop star needs a dress and has to ask the old friend she left behind. Mostly two people in a barn, talking around the real subject. You called The Invite basically a play and meant it kindly.",
+   "b": [
+    [
+     "The Invite",
+     "2026"
+    ],
+    [
+     "Blue Moon",
+     "2025"
+    ]
+   ],
+   "from": "2027-01-29"
+  },
+  {
+   "f": "Paths of Glory",
+   "y": "1957",
+   "on": "p",
+   "g": "worlds",
+   "why": "Kubrick puts three soldiers on trial for a general’s mistake. Half trench war, half courtroom, and done in under ninety minutes.",
+   "b": [
+    [
+     "12 Angry Men",
+     "1957"
+    ],
+    [
+     "1917",
+     "2019"
+    ],
+    [
+     "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+     "1964"
+    ]
+   ],
+   "from": "2027-01-01"
+  },
+  {
    "f": "Godzilla Minus One",
    "y": "2023",
    "on": "n",
@@ -638,23 +679,6 @@
     ],
     [
      "Godzilla vs. Kong",
-     "2021"
-    ]
-   ]
-  },
-  {
-   "f": "The Name of the Rose",
-   "y": "1986",
-   "on": "h",
-   "g": "worlds",
-   "why": "Murders in a medieval abbey, with Sean Connery as the monk who thinks. After The Devils this is the natural next stop.",
-   "b": [
-    [
-     "The Devils",
-     "1971"
-    ],
-    [
-     "The Last Duel",
      "2021"
     ]
    ]
@@ -717,7 +741,8 @@
      "The Faculty",
      "1998"
     ]
-   ]
+   ],
+   "from": "2027-01-01"
   },
   {
    "f": "Constantine",
@@ -822,6 +847,41 @@
      "2025"
     ]
    ]
+  },
+  {
+   "f": "Pitch Black",
+   "y": "2000",
+   "on": "n",
+   "g": "worlds",
+   "why": "A ship crashes on a planet where something waits for the dark, and the most useful man on board is a murderer. Closer to Aliens than to Alien, which suits your ratings.",
+   "b": [
+    [
+     "Aliens",
+     "1986"
+    ],
+    [
+     "Alien",
+     "1979"
+    ]
+   ]
+  },
+  {
+   "f": "The Secret of NIMH",
+   "y": "1982",
+   "on": "p",
+   "g": "anim",
+   "why": "On your watchlist since 2023. A widowed mouse has to save her home, by the director of The Land Before Time. Small animals, real danger, much like Watership Down.",
+   "b": [
+    [
+     "Watership Down",
+     "1978"
+    ],
+    [
+     "The Land Before Time",
+     "1988"
+    ]
+   ],
+   "from": "2027-01-01"
   },
   {
    "f": "Ray Gunn",
@@ -974,19 +1034,6 @@
    ]
   },
   {
-   "f": "Nobody",
-   "y": "2021",
-   "on": "np",
-   "g": "fun",
-   "why": "A bored family man turns out to have a past. Ninety minutes, great bus fight, no ambitions beyond that.",
-   "b": [
-    [
-     "The Suicide Squad",
-     "2021"
-    ]
-   ]
-  },
-  {
    "f": "Hard Boiled",
    "y": "1992",
    "on": "h",
@@ -1022,6 +1069,37 @@
     [
      "Edge of Tomorrow",
      "2014"
+    ]
+   ]
+  },
+  {
+   "f": "Hackers",
+   "y": "1995",
+   "on": "p",
+   "g": "fun",
+   "why": "Teenagers on rollerblades save the world by typing. Strange Days got four stars for its cyberpunk and 90s mood. This is the silly cousin from the same year.",
+   "b": [
+    [
+     "Strange Days",
+     "1995"
+    ]
+   ],
+   "from": "2027-01-01"
+  },
+  {
+   "f": "Rental Family",
+   "y": "2025",
+   "on": "d",
+   "g": "lane",
+   "why": "Brendan Fraser plays stand-in relatives for strangers in Tokyo. Wholesome in the way I Swear was.",
+   "b": [
+    [
+     "I Swear",
+     "2025"
+    ],
+    [
+     "Tampopo",
+     "1985"
     ]
    ]
   },
@@ -1082,22 +1160,38 @@
    ]
   },
   {
-   "f": "Once Upon a Time... in Hollywood",
-   "y": "2019",
-   "on": "h",
+   "f": "The Fisher King",
+   "y": "1991",
+   "on": "n",
    "g": "lane",
-   "why": "The Tarantino that is missing from your diary. Slow and loose for a long time, but you gave Pulp Fiction and Jackie Brown four stars each.",
+   "why": "A ruined radio host and a homeless man look for the Holy Grail in New York. Robin Williams, directed by one half of the team behind the Monty Python one.",
+   "b": [
+    [
+     "Monty Python and the Holy Grail",
+     "1975"
+    ],
+    [
+     "Dead Poets Society",
+     "1989"
+    ]
+   ]
+  },
+  {
+   "f": "The Further Mis-Adventures of Cliff Booth",
+   "y": "2026",
+   "on": "n",
+   "g": "lane",
+   "why": "The sequel to Once Upon a Time... in Hollywood, so see that one first. Tarantino wrote it and David Fincher directed it. You gave Pulp Fiction and Fight Club four stars each.",
    "b": [
     [
      "Pulp Fiction",
      "1994"
     ],
     [
-     "Jackie Brown",
-     "1997"
+     "Fight Club",
+     "1999"
     ]
-   ],
-   "from": "2027-01-05"
+   ]
   }
  ]
 }

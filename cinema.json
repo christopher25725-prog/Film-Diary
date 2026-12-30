@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "films": [
   {
    "f": "Dune: Part Three",
@@ -41,6 +41,19 @@
    ]
   },
   {
+   "f": "Fjord",
+   "y": "2026",
+   "d": "2027-01-07",
+   "v": "maybe",
+   "why": "A devout family moves to a Norwegian village, and the village starts to wonder how they raise their children. The Hunt did something similar and got four stars. It runs almost two and a half hours, so bring patience.",
+   "b": [
+    [
+     "The Hunt",
+     "2012"
+    ]
+   ]
+  },
+  {
    "f": "Ink",
    "y": "2026",
    "d": "2027-01-14",
@@ -61,6 +74,23 @@
     ]
    ],
    "soft": 1
+  },
+  {
+   "f": "Musk",
+   "y": "2026",
+   "d": "2027-01-21",
+   "v": "maybe",
+   "why": "A documentary about the man you called a mediocre Bond villain with an oversized space laser. It lasts around four hours, but you got through three hours of You Can See Everything without a dull moment.",
+   "b": [
+    [
+     "Iron Man 2",
+     "2010"
+    ],
+    [
+     "You Can See Everything",
+     "2026"
+    ]
+   ]
   },
   {
    "f": "Witch on the Holy Night",
@@ -84,7 +114,7 @@
    "y": "1986",
    "d": "2027-02-02",
    "v": "maybe",
-   "why": "Michael Mann’s first go at the Red Dragon story, back in cinemas as a Final Cut. You gave the 2002 version three and a half. Only one source lists the date, so check your cinema before you put a coat on.",
+   "why": "Michael Mann’s first go at the Red Dragon story, back in cinemas as a Final Cut. You gave the 2002 version three and a half. It is a one-day screening on a Tuesday, so check early whether your cinema takes part.",
    "b": [
     [
      "Red Dragon",
@@ -95,7 +125,6 @@
      "1991"
     ]
    ],
-   "soft": 1,
    "de": "Manhunter – Roter Drache"
   },
   {
@@ -132,24 +161,6 @@
      "2015"
     ]
    ]
-  },
-  {
-   "f": "Narnia: The Magician’s Nephew",
-   "y": "2027",
-   "d": "2027-02-11",
-   "v": "wait",
-   "why": "The first Narnia film mostly made you want to rewatch The Lord of the Rings, and the second got two stars.",
-   "b": [
-    [
-     "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
-     "2005"
-    ],
-    [
-     "The Chronicles of Narnia: Prince Caspian",
-     "2008"
-    ]
-   ],
-   "de": "Das Wunder von Narnia"
   },
   {
    "f": "The Thomas Crown Affair",
@@ -190,23 +201,6 @@
     ]
    ],
    "de": "Der Exorzist: Märtyrer"
-  },
-  {
-   "f": "Sonic the Hedgehog 4",
-   "y": "2027",
-   "d": "2027-03-18",
-   "v": "wait",
-   "why": "You had a good time with the first two and gave both three stars. That is a sofa evening, not a cinema ticket.",
-   "b": [
-    [
-     "Sonic the Hedgehog",
-     "2020"
-    ],
-    [
-     "Sonic the Hedgehog 2",
-     "2022"
-    ]
-   ]
   },
   {
    "f": "Godzilla x Kong: Supernova",
